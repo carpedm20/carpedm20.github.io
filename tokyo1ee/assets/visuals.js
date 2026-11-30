@@ -11,11 +11,11 @@ function photoFigure(key,compact=false){const p=tripPhotos[key];if(!p)return '';
 function stopPhoto(s){
  if(s.photo)return s.photo;
  const name=s.title,place=s.place||'';
- if(/호텔|체크아웃|아침/.test(name)&&!/호텔 →/.test(name))return 'sumida';
+ if(/호텔|체크아웃|아침/.test(name)&&!/호텔 →/.test(name))return /Kamogawa/.test(place)?'':'sumida';
  if(/Tsukada/.test(name))return 'tsukada';if(/Kakehashi/.test(name))return 'tori';if(/HARMONY|시오도메/.test(name))return 'harmony';if(/Ore no/.test(name))return 'yakitori';
  if(/라디오회관/.test(name))return 'radio';if(/만다라케/.test(name))return 'mandarake';if(/코스프레/.test(name))return 'cosplay';if(/자유 탐방|입장 대기/.test(name))return 'comiket';if(/빅사이트/.test(name))return 'bigsight';
  if(/Kindal/.test(name))return 'kindal';if(/RAGTAG/.test(name))return 'ragtag';if(/캣스트리트/.test(name))return 'catstreet';if(/중고 디자이너/.test(name))return 'kindal-racks';if(/하라주쿠/.test(name))return 'catstreet';
- if(/스미다|기요스미/.test(name))return 'sumida';if(/플리마켓/.test(name))return 'fleamarket';if(/고탄다/.test(name))return 'gotanda';if(/하네다|입국/.test(name))return 'haneda';if(/아키하바라|M’s/.test(name))return 'akihabara';return 'sumida';
+ if(/스미다|기요스미/.test(name))return 'sumida';if(/플리마켓/.test(name))return 'fleamarket';if(/고탄다/.test(name))return 'gotanda';if(/하네다/.test(name))return 'haneda';if(/아키하바라|M’s/.test(name))return 'akihabara';return '';
 }
 function planScene(i){const original=sceneDays[i],d=plannedDay(i),id=selectedPlanId(i),stop=id?(d.stops.find(s=>s.roomPhoto)||d.stops.find(s=>s.shopCluster)||d.stops.find(s=>s.photo)):null;return {original,d,id,key:stop?.photo||original.photo,src:stop?.roomPhoto||tripPhotos[stop?.photo||original.photo].src}}
 function renderDayVisual(){const {original,d,id,key,src}=planScene(day);const photo=tripPhotos[key].src===src?photoFigure(key):`<figure class="trip-photo"><img src="${src}" alt="${photoEscape(d.head)} 객실 사진" loading="lazy" style="width:100%;height:auto"></figure>`;$('#dayVisual').innerHTML=`${photo}<div class="scene-copy"><span class="section-kicker">${original.tag}</span><h3>${id?d.head:original.title}</h3><p>${id?d.desc:original.text}</p><div class="experience-chips">${(id?[planLabels[id]||'선택한 일정','여행 구성에 반영됨']:original.chips).map(t=>`<span>${t}</span>`).join('')}</div></div>`}

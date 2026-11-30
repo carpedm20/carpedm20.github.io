@@ -554,5 +554,6 @@ twelvebooks와 VDS는 SKAC 한 건물 안의 두 매장, 에이신도는 가메�
 
 - `index.html` 안의 `days` 배열이 일정 데이터예요. 이동 stop 에는 `leg`(구글 길찾기 링크)와 `ride`(탑승 카드)가 있어요.
 - `assets/transit-rides.js` — `ride` 데이터를 탑승 카드로 그리는 코드와 노선 색(`LINES`). 새 이동을 추가할 땐 파일 맨 위 주석의 형식대로 `ride` 를 넣으면 돼요.
+- `assets/hip-index.js` / `.css` — "유명도 vs 힙 지수" 섹션. `PLACES` 배열에 pop·hip(1–5 주관 점수)을 넣으면 막대 그래프·정렬(힙한 순/숨은 곳 순/유명한 순/동선 순)에 자동 반영.
 - `assets/transit-rides.css`, `assets/readability.css` — 탑승 카드와 휴대폰에서 읽기 편한 글자 크기.
-- 테스트: `node tests/transit-rides.test.cjs` (모든 열차 구간에 타는 역·방향·다음 역·내리는 역이 있는지 확인), `node tests/meal-plans.test.cjs`, `node tests/jukebox.test.cjs`.
+- 테스트: `node tests/transit-rides.test.cjs`, `node tests/hip-index.test.cjs` (모든 열차 구간에 타는 역·방향·다음 역·내리는 역이 있는지 확인), `node tests/meal-plans.test.cjs`, `node tests/jukebox.test.cjs`.
