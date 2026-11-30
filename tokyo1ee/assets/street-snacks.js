@@ -120,7 +120,7 @@ const streetSnackStops=[
       }
     ],
     "why": "신바시에서 돌아가는 길에 한 번 더 앉고 싶을 때. 공식 안내상 1층 금연석이 31석이라 1층을 골라요. 케이크는 그날 진열을 보고 추가해요.",
-    "placementKo": "아키하바라 쇼핑·저녁 뒤 신바시에서 잠깐 내려, 다이몬 숙소로 돌아가기 전에.",
+    "placementKo": "아키하바라 쇼핑·저녁 뒤 신바시에서 잠깐 내려, 구라마에 숙소로 돌아가기 전에.",
     "walkKo": "신바시역 시오도메 출구에서 약 1–2분 · 역에서 잠깐 내리는 추가 경유",
     "slot": "return",
     "source": "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/minato-ku/nyc-shimbashi-shiodomeguchi-ekimae.html",

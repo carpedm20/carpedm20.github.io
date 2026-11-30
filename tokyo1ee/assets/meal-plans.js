@@ -5,7 +5,7 @@ const mealPlans = [
     dinner: {time:'18:00', end:'19:30', ids:['spice-palette','ichimi-reirei'], note:'아키하바라 카레 또는 숙소로 돌아오는 신바시 교자. 스파이스 팔레트는 연말연시 휴무 안내가 있어 12/30 영업 확인 후에만 선택해요.'}
   },
   {
-    lunch: {time:'10:30', end:'11:10', ids:['shinpachi-daimon','butadaigaku-shimbashi'], note:'코미케 출발 전에 이른 점심을 먹어요. 다이몬 생선구이 정식 또는 신바시 돼지고기 덮밥 중 한 곳. 대기가 길면 포장 식사로 바꾸고 11:30 이동을 지켜요.'},
+    lunch: {time:'10:30', end:'11:10', ids:['shinpachi-daimon','butadaigaku-shimbashi'], note:'코미케 출발 전에 이른 점심을 먹어요. 신바시 가는 길: 다이몬 생선구이 정식 또는 신바시 돼지고기 덮밥 중 한 곳. 대기가 길면 포장 식사로 바꾸고 11:30 이동을 지켜요.'},
     dinner: {time:'18:30', end:'20:00', ids:['kushikatsu-tanaka-shimbashi','lion-ginza-seven'], note:'행사 후 신바시 쿠시카츠 또는 긴자 7초메 라이온의 식사 메뉴. 라이온은 신바시에서 추가 도보 이동이 필요해요.'}
   },
   {
@@ -17,8 +17,8 @@ const mealPlans = [
     dinner: {time:'18:30', end:'20:00', ids:['kirin-shibuya','soffitta-shibuya'], note:'시부야에서 기린 시티 소시지 또는 라 소피타 피자·파스타. 점심과 다른 메뉴를 골라요.'}
   },
   {
-    lunch: {time:'14:10', end:'15:00', ids:['ariso-haneda','tsurutontan-haneda'], note:'고탄다에서는 가볍게 쉬고 하네다 T3 도착 후 늦은 점심. 보안검색 전 4층에서 초밥 또는 우동 중 한 곳을 골라요.'},
-    dinner: {time:'16:45', end:'17:30', ids:['hyakuzen-haneda','nanrinka-haneda'], note:'19:30 T3 출발을 가정한 이른 저녁. 보안검색 전 4층의 햐쿠젠 정식 또는 난린카 중화요리. 항공사 수속·보안검색 마감을 먼저 확인하고, 시간이 빠듯하면 식당 대기 대신 포장·출국장 식사로 바꿔요.'}
+    lunch: {time:'14:10', end:'15:00', ids:['ariso-haneda','tsurutontan-haneda'], note:'하네다 출발 대안(테마룸 코스)일 때의 하네다 T3 늦은 점심 후보. 기본 일정은 나리타 20:10 출발이라 구라마에·아사쿠사 쪽에서 점심을 먹어요.'},
+    dinner: {time:'16:45', end:'17:30', ids:['hyakuzen-haneda','nanrinka-haneda'], note:'하네다 출발 대안일 때의 T3 이른 저녁 후보. 기본 일정은 나리타 20:10 출발이라 나리타 공항에서 체크인 후 저녁을 먹어요.'}
   }
 ];
 const mealLabels = {lunch:'점심', dinner:'저녁'};
@@ -62,7 +62,7 @@ function applyDailyMeals(di,d) {
     if(i>=0)d.stops[i]=mealStop(di,'lunch',d.stops[i]);
     replace('kirin-shibuya','dinner');
   }
-  if(di===4) {
+  if(di===4 && planChoices.night!=='base') {
     replace('ariso-haneda','lunch');
     const snack=d.stops.find(s=>s.title==='고탄다에서 가벼운 간식');
     if(snack){snack.cat='휴식';snack.desc='공항에서 늦은 점심을 먹기 전 가볍게 쉬어요. 배고프면 작은 간식을 곁들여요.';}

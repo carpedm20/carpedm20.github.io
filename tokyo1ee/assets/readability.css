@@ -1,0 +1,14 @@
+/* readability.css — 여행 중 휴대폰으로 읽기 편하게: 본문 글자·줄간격 키우기 */
+.stop-title strong{font-size:14px}
+.stop-summary{font-size:12.5px;line-height:1.7;color:#5f5c55}
+.leg{font-size:11.5px}
+.stop-actions a{font-size:11.5px}
+.context-card p,.context-card li{font-size:12.5px}
+.day-head p{font-size:12.5px}
+.hotel-card p{font-size:12.5px}
+@media (max-width:640px){
+  .stop{grid-template-columns:48px 18px minmax(0,1fr);gap:9px}
+  .stop-time{font-size:13px}
+  .stop-title strong{font-size:15px}
+  .stop-summary{font-size:13.5px}
+}

@@ -1,0 +1,25 @@
+/* transit-rides.css — 탑승 카드 (transit-rides.js) */
+.ride-card{margin-top:10px;border:1px solid #e6e2d8;border-radius:10px;background:#fcfbf8;overflow:hidden}
+.ride-card summary{cursor:pointer;padding:9px 12px;font-size:12px;font-weight:800;color:#3d3c36;list-style:none}
+.ride-card summary::-webkit-details-marker{display:none}
+.ride-steps{list-style:none;margin:0;padding:0 12px 10px;display:grid;gap:10px}
+.ride-step{border-left:4px solid var(--line,#ccc);padding:8px 0 8px 11px;background:#fff;border-radius:0 8px 8px 0}
+.ride-walk{border-left-color:#c9c4b8;display:flex;gap:8px;align-items:center;font-size:12px;color:#5f5c54;padding-right:8px}
+.ride-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:#2f2e29}
+.ride-badge{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:50%;background:var(--line);color:var(--line-ink,#fff);font-size:11px;font-weight:800}
+.ride-ja{font-size:11px;color:#8a867c}
+.ride-count{margin-left:auto;margin-right:8px;font-size:11px;font-weight:800;background:#f1eee6;color:#5b574d;padding:3px 8px;border-radius:99px}
+.ride-grid{display:grid;grid-template-columns:66px minmax(0,1fr);gap:5px 8px;margin:8px 8px 0 0;font-size:13px;line-height:1.5}
+.ride-grid dt{color:#8a867c;font-size:11px;font-weight:800;padding-top:2px}
+.ride-grid dd{margin:0;color:#2f2e29}
+.ride-next{font-weight:800;color:var(--line,#2f2e29)}
+.ride-next small{display:block;font-weight:600;color:#8a867c;font-size:10px}
+.ride-tip{margin:8px 8px 0 0;padding:7px 9px;border-radius:7px;background:#fff6e8;color:#7a5b2a;font-size:11.5px;line-height:1.6}
+.ride-summary{margin:4px 0 14px;padding:12px 14px;border:1px solid #e6e2d8;border-radius:12px;background:#fcfbf8}
+.ride-summary-head{font-size:12px;font-weight:800;margin-bottom:8px;color:#3d3c36}
+.ride-summary ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ride-summary li{display:grid;grid-template-columns:26px 44px minmax(0,1fr);align-items:center;gap:6px;font-size:12.5px;color:#2f2e29}
+.ride-summary small{display:block;font-size:10.5px;color:#8a867c}
+.ride-sum-time{font-size:11px;font-weight:800;color:#6b675e;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.ride-grid{grid-template-columns:58px minmax(0,1fr);font-size:13.5px}.ride-card summary{font-size:13px}}
+@media print{.ride-card{break-inside:avoid}.ride-card[open] summary{display:none}}

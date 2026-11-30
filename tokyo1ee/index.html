@@ -93,6 +93,8 @@
 <link rel="stylesheet" href="assets/phrase-accordion.css?v=5319e56931">
 <link rel="stylesheet" href="assets/ryokan-guide.css?v=395ea01ec4">
 <link rel="stylesheet" href="assets/architecture-guide.css?v=bde319f5be">
+<link rel="stylesheet" href="assets/transit-rides.css?v=1">
+<link rel="stylesheet" href="assets/readability.css?v=1">
 </head>
 <body class="editorial-page">
 <script src="assets/jukebox.js?v=5a439ef4b4"></script>
@@ -103,7 +105,7 @@
 <div class="content"><header class="topbar"><div class="crumbs"><span>동경과 함께</span><svg class="ic sm"><use href="#i-chev"/></svg><b>첫 東京 · 2026 → 2027</b></div><div class="top-actions"><button class="pill-button" id="copyBtn"><svg class="ic sm"><use href="#i-copy"/></svg><span>공유하기</span></button><button class="pill-button primary" id="printBtn"><svg class="ic sm"><use href="#i-calendar"/></svg><span>PDF 저장</span></button></div></header>
 <main class="main">
 <section id="overview"><div class="eyebrow">동경의 첫 도쿄 · 우리의 겨울 여행</div><div class="hero"><div class="hero-heading"><h1><span class="hero-title-line">동경을 위한</span><span class="hero-title-line hero-title-city">東京 여행<span class="hero-title-dot">.</span></span></h1><p class="hero-desc">이름과 같은 도시를 처음 만나는 동경에게.<br>작은 가게를 구경하고, 맛있는 것에 맥주 한 잔을 곁들이고, 함께 새해를 맞이하는 4박 5일.</p><div class="hero-tags"><span class="tag">12.30 — 01.03</span><span class="tag">4박 5일</span><span class="tag">우리 둘</span><span class="tag">서울 ↔ 도쿄</span></div></div><div class="hero-poster"><div class="cover-imprint"><span>동경의 첫 도쿄</span><span>2026.12 — 2027.01</span></div><svg class="cover-diagram" viewBox="0 0 250 190" aria-hidden="true"><defs><filter id="coverGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter></defs><g fill="none" stroke-width="1.25"><path d="M70 75H180V135" stroke="#c2a4cb"/><g opacity=".4" filter="url(#coverGlow)"><rect x="29" y="39" width="81" height="81" stroke="#cd78a4" stroke-width="5"/><rect x="139" y="92" width="71" height="71" stroke="#77b7ad" stroke-width="5"/></g><rect x="29" y="39" width="81" height="81" stroke="#ce8eae" fill="#fff"/><rect x="139" y="92" width="71" height="71" stroke="#91beb6" fill="#fff"/><circle cx="180" cy="39" r="12" stroke="#baa2c6"/><circle cx="70" cy="153" r="5" stroke="#ce8eae"/></g><text x="70" y="84" text-anchor="middle" fill="#a45d7f">동경</text><text x="175" y="133" text-anchor="middle" fill="#528b83">東京</text><text x="30" y="22" fill="#b7a2b1" style="font-size:8px">01</text><text x="213" y="174" fill="#a0b8b0" style="font-size:8px">05</text></svg><p class="cover-note">동경과 함께,<br>처음 만나는 도쿄.</p></div></div>
-<div class="metrics"><div class="metric"><div class="metric-label"><svg class="ic sm"><use href="#i-calendar"/></svg> 여행 일정</div><div class="metric-value">4박 5일</div></div><div class="metric"><div class="metric-label"><svg class="ic sm"><use href="#i-pin"/></svg> 머무는 동네</div><div class="metric-value">다이몬</div></div><div class="metric"><div class="metric-label"><svg class="ic sm"><use href="#i-ticket"/></svg> 함께할 행사</div><div class="metric-value">2 <small>가지</small></div></div></div></section>
+<div class="metrics"><div class="metric"><div class="metric-label"><svg class="ic sm"><use href="#i-calendar"/></svg> 여행 일정</div><div class="metric-value">4박 5일</div></div><div class="metric"><div class="metric-label"><svg class="ic sm"><use href="#i-pin"/></svg> 머무는 동네</div><div class="metric-value">구라마에</div></div><div class="metric"><div class="metric-label"><svg class="ic sm"><use href="#i-ticket"/></svg> 함께할 행사</div><div class="metric-value">2 <small>가지</small></div></div></div></section>
 <div class="visual-intro"><h2>동경과 함께 보고 싶은 풍경</h2><p>사진을 누르면 그날의 일정으로 이동해요</p></div><div id="visualJourney" class="visual-journey" aria-label="사진으로 보는 5일 여행"></div>
 <div id="mobilePlanSlot"></div><p id="planStatus" class="plan-status" role="status"></p>
 <section id="schedule"><div class="section-line"><div><div class="section-kicker">01 / 함께 보낼 다섯 날</div><h2 class="section-title">동경의 첫 도쿄, 하루씩</h2></div><span class="section-aside">일자를 누르면 타임라인이 바뀝니다</span></div><div id="dayTabs" class="daytabs" role="tablist" aria-label="날짜 선택"></div><div id="dayVisual" class="day-visual"></div><div class="daypanel"><div class="timeline-wrap"><div id="dayHead" class="day-head"></div><div id="timeline" style="padding-top:17px"></div></div><div class="context-stack"><div class="context-card"><div class="context-head"><svg class="ic"><use href="#i-train"/></svg> 이날의 이동</div><div class="big-number" id="tripTransit">—</div><div class="small-caption">예상 교통 이동시간 합계 · 걷기·대기 포함</div><div class="tip" id="tripRouteNote"></div></div><div class="context-card soft-orange"><div class="context-head"><div class="weather-icon"><svg class="ic"><use href="#i-info"/></svg></div> 혼잡·휴무 체크</div><p id="tripWarning"></p></div><div class="context-card"><div class="context-head"><svg class="ic"><use href="#i-check"/></svg> 오늘의 체크리스트</div><div class="progress" id="dayProgress">—</div><p style="margin-top:10px">방문을 마치면 일정의 체크박스를 눌러 표시할 수 있어요. 이 브라우저에 자동 저장됩니다.</p></div><div class="context-card day-food-card"><div class="context-head">🍴 오늘 먹을 것</div><div id="dayFoodList"></div></div></div></div></section>
@@ -376,7 +378,7 @@
 <section id="architecture" aria-labelledby="architectureTitle"><div class="section-line"><div><div class="section-kicker">콘크리트 · 기하학 · 빛과 기도의 공간</div><h2 class="section-title" id="architectureTitle">고요한 건축을 찾아서</h2></div><span class="section-aside">방문 가능 5곳 · 조건부 4곳 · 다음 여행 3곳</span></div>
 <p class="architecture-intro">마코마나이의 언덕과 불상을 떠올리게 하는 <b>큰 형태와 작은 빛, 자연 속 고요함</b>을 기준으로 골랐어요. <b>법륭사보물관의 물과 빛</b>, <b>가도카와의 거대한 석재</b>, <b>오산바시의 접힌 지형</b>부터 비교해요. 1/2는 우에노·아사쿠사, 가도카와, 요코하마 중 한 코스를 쇼핑과 바꾸고, 도쿄 국제포럼은 도심 저녁 산책으로 넣기 좋아요.</p>
 <div id="architectureGuide"></div><p class="architecture-note">2026-11-05 공식 안내 확인. 추천 날짜와 체류 시간은 동선 제안이며 방문 예약을 뜻하지 않아요. 역에서의 도보·버스 시간은 공식 접근 안내이고, 실제 환승·대기·연말연시 시간표는 각 길찾기에서 출발 날짜를 지정해 확인해요. 종교·추모 시설에서는 참배와 유가족의 시간을 우선하고, 촬영·내부 출입은 현장 안내를 따라요. <a href="assets/ARCHITECTURE-SOURCES.md" target="_blank" rel="noopener">조사 출처·사진 크레딧 ↗</a></p></section>
-<section id="hotel"><div class="section-line"><div><div class="section-kicker">04 / 하루 끝에 쉬어갈 곳</div><h2 class="section-title">호텔은 다이몬·신바시에서</h2></div><span class="section-aside">이동 횟수 최소화 · 4박 연박</span></div><div class="hotelgrid" id="hotels"></div><div class="tip" style="margin-top:14px;padding:13px 16px"> <svg class="ic sm"><use href="#i-info"/></svg>연말연시에는 객실이 빠르게 마감됩니다. 예약 전 4박 연속 숙박 가능 여부를 확인하세요. <a href="#ryokan">마지막 1박·2박, 도심 숙소 9곳 비교하기 ↓</a></div></section>
+<section id="hotel"><div class="section-line"><div><div class="section-kicker">04 / 하루 끝에 쉬어갈 곳</div><h2 class="section-title">예약 완료 · 구라마에 3박 + 아사쿠사 료칸 1박</h2></div><span class="section-aside">두 숙소는 걸어서 15분 · 둘 다 나리타 직통 노선</span></div><div class="hotelgrid" id="hotels"></div><div class="tip" style="margin-top:14px;padding:13px 16px"> <svg class="ic sm"><use href="#i-info"/></svg>무료 취소 기한: APA 12/30 00:00 · 카모가와 12/30 23:59 (일본 시간). APA 결제는 12/28 자동 결제. <a href="#ryokan">마지막 1박·2박, 도심 숙소 9곳 비교하기 ↓</a></div></section>
 <section id="ryokan" aria-labelledby="ryokanTitle"><div class="section-line"><div><div class="section-kicker">작은 정원 · 목재 · 우리만의 노천탕</div><h2 class="section-title" id="ryokanTitle">하루쯤, 료칸에서 쉬어간다면</h2></div><span class="section-aside">새 후보 5곳 · 도심 1박 / 2박 비교</span></div>
 <p class="ryokan-intro">휴식 시간을 충분히 쓰려면 <b>1/1–1/3 두 밤</b>, 비용과 기존 일정을 균형 있게 맞추려면 <b>1/2–1/3 마지막 한 밤</b>이 좋아요. 현재 조회된 선택지는 <b>차시츠 Fusuma 1박</b>과 <b>가모가와 1박·2박</b>부터 비교해요. 모두 도쿄 안에서 고르고, TOKITO처럼 먼 교외 숙소는 제외했어요.</p>
 <div id="ryokanGuide"></div>
@@ -386,6 +388,7 @@
 </main></div></div>
 <nav class="mobile-nav" id="mobileNav"><button class="active" data-anchor="overview"><svg class="ic"><use href="#i-map"/></svg>개요</button><button data-anchor="schedule"><svg class="ic"><use href="#i-calendar"/></svg>일정</button><button data-anchor="mapSection"><svg class="ic"><use href="#i-map"/></svg>지도</button><button data-anchor="food"><svg class="ic"><use href="#i-coffee"/></svg>맛집·술</button><button data-anchor="discovery"><svg class="ic"><use href="#i-pin"/></svg>취향·숙소</button></nav><div class="toast" id="toast" role="status"></div>
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoDialogTitle"><button type="button" id="photoDialogClose" class="photo-close" aria-label="사진 닫기">×</button><img id="photoDialogImage" alt=""><div class="photo-dialog-copy"><h3 id="photoDialogTitle"></h3><p id="photoDialogCaption"></p><a id="photoDialogCredit" target="_blank" rel="noopener"></a> <a id="photoDialogLicense" target="_blank" rel="noopener" hidden></a></div></dialog>
+<script src="assets/transit-rides.js?v=1"></script>
 <script src="assets/visuals.js?v=7d18c3b186"></script>
 <script src="assets/discovery-guide.js?v=237aa28258"></script>
 <script src="assets/architecture-guide.js?v=f4d5895a59"></script>
@@ -410,8 +413,8 @@
 <script src="assets/meal-plans.js?v=b49a3f733c"></script>
 <script>
 const GOOGLE_MAPS_API_KEY = 'AIzaSyB-K-mZmCrA5RYP1-lPNrtxvzrmCNhGQHk'; // Browser key restricted to carpedm20.github.io and Maps/Routes APIs.
- const $=(s)=>document.querySelector(s);const money=v=>'₩'+Math.round(v||0).toLocaleString('ko-KR');const icon=(id,cls='')=>`<svg class="ic ${cls}"><use href="#i-${id}"/></svg>`;const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);const dir=(a,b,mode='transit')=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+mode;const HOTEL='Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo';
-const sourceLinks=[['도쿄빅사이트역 U11 안내','https://www.yurikamome.co.jp/station-timetable/u-11.html'],['C109 공식 일정','https://comiket.co.jp/info-a/C109/C109Schedule.html'],['C109 외국인 참가 안내','https://www2.comiket.co.jp/info-a/TAFO/C109TAFO/index.html'],['1/3 고탄다 플리마켓 공지','https://www.enjoytokyo.jp/event/2089530/'],['Kindal 하라주쿠 점포','https://www.kind.co.jp/en/harajuku/'],['RAGTAG 하라주쿠 영업 안내','https://www.ragtag.jp/english/harajuku.html'],['M’s 아키하바라 공식 안내','https://www.ms-online.co.jp/page/akihabara-store']];
+ const $=(s)=>document.querySelector(s);const money=v=>'₩'+Math.round(v||0).toLocaleString('ko-KR');const icon=(id,cls='')=>`<svg class="ic ${cls}"><use href="#i-${id}"/></svg>`;const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);const dir=(a,b,mode='transit')=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+mode;const HOTEL='APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo';
+const sourceLinks=[['도쿄빅사이트역 U11 안내','https://www.yurikamome.co.jp/station-timetable/u-11.html'],['C109 공식 일정','https://comiket.co.jp/info-a/C109/C109Schedule.html'],['C109 외국인 참가 안내','https://www2.comiket.co.jp/info-a/TAFO/C109TAFO/index.html'],['카키모리 연말연시 휴무 공지','https://kakimori.com/blogs/news/2026december'],['KONCENT 매장 안내','https://koncent.jp/'],['Kindal 하라주쿠 점포','https://www.kind.co.jp/en/harajuku/'],['RAGTAG 하라주쿠 영업 안내','https://www.ragtag.jp/english/harajuku.html'],['M’s 아키하바라 공식 안내','https://www.ms-online.co.jp/page/akihabara-store']];
 sourceLinks.push(...foods.map(f=>[f.name,f.url]),...Object.values(shopClusters).flatMap(c=>c.stores.map(s=>[s.name,s.source])));
 const days=[
  {
@@ -422,54 +425,88 @@ const days=[
   "desc": "비행 → 호텔 짐 맡기기 → 아키하바라 → 저녁",
   "crowd": "medium",
   "crowdText": "보통~높음",
-  "transit": "약 85~115분",
-  "tip": "하네다→다이몬 약 30~40분, 호텔→아키하바라 약 25~35분, 아키하바라→호텔 약 25~35분. 항공편은 예시이며 확정되지 않았어요.",
+  "transit": "약 110~130분",
+  "tip": "나리타공항→구라마에 액세스 특급(아사쿠사선 직통) 약 75~85분, 호텔→아키하바라 약 15~20분(아사쿠사선 1정거장 + JR 1정거장). 트리니티 인천 08:35 → 나리타 10:55 기준.",
   "warning": "12/30 매장별 연말 단축 영업 가능. 오전 입국 비행기라면 도착 지연에 대비해 첫 쇼핑을 14시 이후로 잡으세요.",
   "stops": [
    {
-    "t": "09:00",
-    "title": "김포 → 하네다",
-    "desc": "오전 직항편 기준 예시. 해당 날짜의 항공편은 예약 전 확인.",
+    "t": "08:35",
+    "title": "인천 → 나리타 · 트리니티 TW241",
+    "desc": "인천 T1 08:35 → 나리타 T2 10:55. 좌석 1A·1B, 위탁 15kg씩. 출발 2시간 반 전(06:05)까지 인천 T1 도착 목표 — 신논현 6009번 공항버스 시간표 확인.",
     "cat": "항공",
-    "place": "Haneda Airport Tokyo",
-    "end": "11:05"
+    "place": "Narita International Airport",
+    "end": "10:55"
    },
    {
-    "t": "11:05",
+    "t": "10:55",
     "title": "입국·수하물",
-    "desc": "입국 수속과 짐 수령에 70~85분 버퍼.",
+    "desc": "입국 수속과 짐 수령에 40~60분 버퍼. Visit Japan Web QR 미리 준비.",
     "cat": "여유",
-    "end": "12:20"
+    "end": "11:45"
    },
    {
-    "t": "12:20",
-    "title": "다이몬 호텔 이동·짐 보관",
-    "desc": "게이큐/도에이 아사쿠사선 직통 계통. 다이몬역 하차.",
+    "t": "11:45",
+    "title": "호텔(APA 구라마에키타) 이동·짐 맡기기",
+    "desc": "공항 제2빌딩역(空港第2ビル)에서 게이세이 액세스 특급(아사쿠사선 직통) 탑승 → 구라마에역 하차 → 호텔 도보 5분. 체크인 15:00 전이라 프런트에 짐만 맡겨요. 배차 약 40분 간격.",
     "cat": "교통",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "end": "13:15",
     "leg": {
-     "from": "Haneda Airport Terminal 3",
-     "to": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "from": "Narita Airport Terminal 2 Station",
+     "to": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "mode": "transit",
-     "min": "30~40분",
-     "how": "게이큐·도에이 아사쿠사선"
-    }
+     "min": "75~85분",
+     "how": "액세스 특급 · 아사쿠사선 직통"
+    },
+    "ride": [
+     {
+      "line": "access",
+      "from": "공항 제2빌딩 空港第2ビル (T2·T3 공용)",
+      "dir": "하네다공항·니시마고메·센가쿠지 행 (羽田空港・西馬込・泉岳寺行)",
+      "next": "나리타유카와 成田湯川",
+      "to": "구라마에 蔵前 (A17)",
+      "stops": "약 75분",
+      "tip": "행선지가 京成上野(게이세이 우에노)면 다른 노선 — 타지 마세요. 스카이라이너(우에노행)도 X. 오시아게에서 エアポート快特로 바뀌는 열차는 구라마에를 통과하니 그땐 아사쿠사 浅草(A18)에서 내려 걸어가요(약 10분)."
+     },
+     {
+      "walk": "구라마에역 → APA 호텔 아사쿠사 구라마에키타 (고마가타 2-4-10) 도보 약 5분"
+     }
+    ]
    },
    {
-    "t": "13:15",
+    "t": "13:30",
     "title": "호텔 → 아키하바라 이동",
-    "desc": "하마마츠초역까지 걸어 JR 야마노테선/게이힌도호쿠선 이용.",
+    "desc": "아사쿠사선 1정거장(아사쿠사바시) → JR 소부선 1정거장(아키하바라). 전기상가 출구로 나오면 라디오회관이 바로 앞.",
     "cat": "교통",
     "place": "Akihabara Station Tokyo",
     "end": "13:55",
     "leg": {
-     "from": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "from": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "to": "Akihabara Station Tokyo",
      "mode": "transit",
-     "min": "25~35분",
-     "how": "JR + 도보"
-    }
+     "min": "15~20분",
+     "how": "아사쿠사선 + JR 소부선"
+    },
+    "ride": [
+     {
+      "line": "asakusa",
+      "from": "구라마에 蔵前 (A17)",
+      "dir": "신바시·니시마고메·하네다공항 방면 (新橋・西馬込・羽田空港方面)",
+      "next": "아사쿠사바시 浅草橋",
+      "to": "아사쿠사바시 浅草橋 (A16)",
+      "stops": 1,
+      "tip": "내리면 노란색 JR 総武線 표지판 따라 환승 (JR역으로 한 번 나갔다 들어가요)."
+     },
+     {
+      "line": "jrsobu",
+      "from": "아사쿠사바시 浅草橋",
+      "dir": "오차노미즈·신주쿠·미타카 방면 (御茶ノ水・新宿・三鷹方面)",
+      "next": "아키하바라 秋葉原",
+      "to": "아키하바라 秋葉原",
+      "stops": 1,
+      "tip": "전기상가 출구(電気街口)로 나가요."
+     }
+    ]
    },
    {
     "t": "14:00",
@@ -540,17 +577,28 @@ const days=[
    {
     "t": "20:00",
     "title": "호텔 귀환",
-    "desc": "아키하바라역에서 하마마츠초 방면 JR 후 도보. 간식은 숙소 가는 길 편의점에서.",
+    "desc": "스파이스 팔레트에서 신오카치마치역(新御徒町)까지 도보 약 5분 → 오에도선 1정거장 → 구라마에. 간식은 호텔 가는 길 편의점에서.",
     "cat": "교통",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "end": "20:35",
     "leg": {
-     "from": "スパイスパレット 東京都台東区台東1-9-4 松浦ビル2F",
-     "to": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "from": "Shin-Okachimachi Station Tokyo",
+     "to": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "mode": "transit",
-     "min": "25~35분",
-     "how": "JR + 도보"
-    }
+     "min": "15~20분",
+     "how": "오에도선 1정거장 + 도보"
+    },
+    "ride": [
+     {
+      "line": "oedo",
+      "from": "신오카치마치 新御徒町 (E10)",
+      "dir": "료고쿠·다이몬 방면 (両国・大門方面)",
+      "next": "구라마에 蔵前",
+      "to": "구라마에 蔵前 (E11)",
+      "stops": 1,
+      "tip": "A6 출구 → 호텔 도보 3분."
+     }
+    ]
    }
   ]
  },
@@ -562,31 +610,51 @@ const days=[
   "desc": "오후 입장으로 오전 줄을 최대한 회피",
   "crowd": "high",
   "crowdText": "매우 높음",
-  "transit": "약 95~125분",
-  "tip": "다이몬→시오도메 한 정거장(오에도선), 시오도메→도쿄빅사이트역(유리카모메), 빅사이트 도보. 전시장 혼잡 시 추가 20분 이상 여유 필요.",
+  "transit": "약 100~130분",
+  "tip": "구라마에→신바시 아사쿠사선 7정거장(약 15분), 신바시→도쿄빅사이트 유리카모메 약 22분. 전시장 혼잡 시 20분 이상 여유.",
   "warning": "2026년 C109는 12/29~31 확정. 12/31 참가 서클 구성이 맞는지 11월 카탈로그 확인 필수. 오후 입장권은 미발매/미확정 상태.",
   "stops": [
    {
     "t": "09:30",
     "title": "느긋한 아침",
-    "desc": "호텔에서 조식, 체력 비축. 코미케의 긴 대기보다 오후 입장 선택.",
+    "desc": "호텔 근처에서 아침, 체력 비축. 코미케의 긴 대기보다 오후 입장 선택.",
     "cat": "휴식",
     "end": "11:15"
    },
    {
     "t": "11:30",
     "title": "도쿄 빅사이트로 출발",
-    "desc": "다이몬→시오도메(오에도선)→유리카모메 도쿄 빅사이트역.",
+    "desc": "구라마에→신바시(아사쿠사선)→유리카모메 도쿄빅사이트역.",
     "cat": "교통",
     "place": "Tokyo Big Sight, 3-11-1 Ariake Tokyo",
     "end": "12:20",
     "leg": {
-     "from": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "from": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "to": "Tokyo Big Sight Tokyo",
      "mode": "transit",
-     "min": "40~50분",
-     "how": "오에도선 + 유리카모메"
-    }
+     "min": "45~55분",
+     "how": "아사쿠사선 + 유리카모메"
+    },
+    "ride": [
+     {
+      "line": "asakusa",
+      "from": "구라마에 蔵前 (A17)",
+      "dir": "신바시·니시마고메·하네다공항 방면 (新橋・西馬込・羽田空港方面)",
+      "next": "아사쿠사바시 浅草橋",
+      "to": "신바시 新橋 (A10)",
+      "stops": 7,
+      "tip": "아사쿠사선 구라마에역은 호텔에서 도보 약 5분 (오에도선 구라마에역과 다른 역이에요)."
+     },
+     {
+      "line": "yurikamome",
+      "from": "신바시 新橋",
+      "dir": "도요스 행 (豊洲行) — 신바시가 출발역이라 방향은 하나",
+      "next": "시오도메 汐留",
+      "to": "도쿄빅사이트 東京ビッグサイト",
+      "stops": 10,
+      "tip": "아사쿠사선 신바시역에서 지상으로 올라와 유리카모메 2층 개찰구. Suica 그대로 OK. 약 22분."
+     }
+    ]
    },
    {
     "t": "12:20",
@@ -624,17 +692,37 @@ const days=[
    {
     "t": "16:15",
     "title": "호텔 귀환·잠깐 휴식",
-    "desc": "행사 종료 직후 열차가 혼잡하면 출발을 조금 늦추는 편이 나음.",
+    "desc": "행사 종료 직후 열차가 혼잡하면 출발을 조금 늦추는 편이 나음. 호텔에서 쉬고 신바시로 저녁 먹으러 다시 나가요.",
     "cat": "교통",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "end": "17:20",
     "leg": {
      "from": "Tokyo Big Sight Tokyo",
-     "to": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "to": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "mode": "transit",
-     "min": "45~65분",
-     "how": "유리카모메 + 오에도선"
-    }
+     "min": "50~60분",
+     "how": "유리카모메 + 아사쿠사선"
+    },
+    "ride": [
+     {
+      "line": "yurikamome",
+      "from": "도쿄빅사이트 東京ビッグサイト",
+      "dir": "신바시 행 (新橋行)",
+      "next": "아오미 青海",
+      "to": "신바시 新橋 (종점)",
+      "stops": 10,
+      "tip": "행사 끝난 직후는 혼잡 — 10~20분 늦게 출발하면 편해요."
+     },
+     {
+      "line": "asakusa",
+      "from": "신바시 新橋 (A10)",
+      "dir": "아사쿠사·오시아게 방면 (浅草・押上方面)",
+      "next": "히가시긴자 東銀座",
+      "to": "구라마에 蔵前 (A17)",
+      "stops": 7,
+      "tip": "エアポート快特 표시 열차는 구라마에를 통과해요. 그 열차를 탔다면 아사쿠사 浅草(A18)에서 내려 호텔까지 걸어가요(약 10분)."
+     }
+    ]
    },
    {
     "t": "18:30",
@@ -645,29 +733,54 @@ const days=[
     "end": "20:00",
     "book": "https://kushi-tanaka.com/menu/",
     "leg": {
-     "from": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "from": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "to": "串カツ田中 新橋駅前店 東京都港区新橋3-26-3",
-     "mode": "walking",
-     "min": "경로 확인",
-     "how": "도보 · 실제 경로 확인"
+     "mode": "transit",
+     "min": "20~25분",
+     "how": "아사쿠사선 7정거장 + 도보"
     },
     "photo": "food-kushikatsu-tanaka",
-    "foodId": "kushikatsu-tanaka-shimbashi"
+    "foodId": "kushikatsu-tanaka-shimbashi",
+    "ride": [
+     {
+      "line": "asakusa",
+      "from": "구라마에 蔵前 (A17)",
+      "dir": "신바시·니시마고메·하네다공항 방면 (新橋・西馬込・羽田空港方面)",
+      "next": "아사쿠사바시 浅草橋",
+      "to": "신바시 新橋 (A10)",
+      "stops": 7,
+      "tip": "아사쿠사선 구라마에역은 호텔에서 도보 약 5분 (오에도선 구라마에역과 다른 역이에요)."
+     },
+     {
+      "walk": "신바시역 → 쿠시카츠 다나카 신바시역앞점 도보 약 3분"
+     }
+    ]
    },
    {
     "t": "20:20",
     "title": "호텔 복귀",
-    "desc": "카운트다운 인파 회피. 도보로 숙소까지.",
+    "desc": "카운트다운 인파 회피. 신바시역에서 아사쿠사선으로 구라마에.",
     "cat": "휴식",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "end": "20:50",
     "leg": {
      "from": "串カツ田中 新橋駅前店 東京都港区新橋3-26-3",
-     "to": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-     "mode": "walking",
-     "min": "15~20분",
-     "how": "도보"
-    }
+     "to": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
+     "mode": "transit",
+     "min": "20~25분",
+     "how": "아사쿠사선 7정거장"
+    },
+    "ride": [
+     {
+      "line": "asakusa",
+      "from": "신바시 新橋 (A10)",
+      "dir": "아사쿠사·오시아게 방면 (浅草・押上方面)",
+      "next": "히가시긴자 東銀座",
+      "to": "구라마에 蔵前 (A17)",
+      "stops": 7,
+      "tip": "エアポート快特 표시 열차는 구라마에를 통과해요. 그 열차를 탔다면 아사쿠사 浅草(A18)에서 내려 호텔까지 걸어가요(약 10분)."
+     }
+    ]
    }
   ]
  },
@@ -679,24 +792,34 @@ const days=[
   "desc": "참배 인파 대신 산책, 미리 예약한 신년 식사",
   "crowd": "low",
   "crowdText": "낮음",
-  "transit": "약 45~65분",
-  "tip": "다이몬↔기요스미시라카와는 도에이 오에도선 직통. 강변까지 도보 포함 편도 약 20~30분. 연말연시 배차는 다시 확인하세요.",
+  "transit": "약 40~60분",
+  "tip": "구라마에→기요스미시라카와 오에도선 3정거장(약 7분), 기요스미시라카와→시오도메 5정거장, 시오도메→구라마에 8정거장. 연말연시 배차는 다시 확인하세요.",
   "warning": "1월 1일은 작은 카페와 식당이 닫을 확률이 높습니다. 사전 예약이 불가능하면 영업이 확인된 호텔 레스토랑을 우선하세요.",
   "stops": [
    {
     "t": "10:30",
     "title": "기요스미시라카와 이동",
-    "desc": "오에도선 한 번에 이동. 번화가 대신 조용한 동네로.",
+    "desc": "오에도선으로 3정거장. 번화가 대신 조용한 동네로. 호텔에서 오에도선 구라마에역 A6 출구까지 도보 3분.",
     "cat": "교통",
     "place": "Kiyosumi-shirakawa Station Tokyo",
-    "end": "11:00",
+    "end": "10:45",
     "leg": {
-     "from": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "from": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "to": "Kiyosumi-shirakawa Station Tokyo",
      "mode": "transit",
-     "min": "20~30분",
-     "how": "오에도선 직통"
-    }
+     "min": "10~15분",
+     "how": "오에도선 3정거장"
+    },
+    "ride": [
+     {
+      "line": "oedo",
+      "from": "구라마에 蔵前 (E11)",
+      "dir": "료고쿠·몬젠나카초 방면 (両国・門前仲町方面)",
+      "next": "료고쿠 両国",
+      "to": "기요스미시라카와 清澄白河 (E14)",
+      "stops": 3
+     }
+    ]
    },
    {
     "t": "11:00",
@@ -713,7 +836,7 @@ const days=[
    {
     "t": "12:45",
     "title": "시오도메로 이동",
-    "desc": "다이몬/시오도메 방향 오에도선. 식당까지 도보 포함.",
+    "desc": "오에도선으로 5정거장. 시오도메역에서 로열파크호텔까지 지하 통로로 연결.",
     "cat": "교통",
     "place": "The Royal Park Hotel Iconic Tokyo Shiodome",
     "end": "13:30",
@@ -723,7 +846,17 @@ const days=[
      "mode": "transit",
      "min": "25~35분",
      "how": "오에도선 + 도보"
-    }
+    },
+    "ride": [
+     {
+      "line": "oedo",
+      "from": "기요스미시라카와 清澄白河 (E14)",
+      "dir": "몬젠나카초·다이몬 방면 (門前仲町・大門方面)",
+      "next": "몬젠나카초 門前仲町",
+      "to": "시오도메 汐留 (E19)",
+      "stops": 5
+     }
+    ]
    },
    {
     "t": "14:00",
@@ -738,17 +871,28 @@ const days=[
    {
     "t": "16:00",
     "title": "호텔 휴식·저녁 자유식",
-    "desc": "긴 쇼핑 하루 전에 충분히 쉬기. 신바시 주변 영업 식당 확인.",
+    "desc": "긴 쇼핑 하루 전에 충분히 쉬기. 저녁은 구라마에·아사쿠사 쪽 영업 식당 확인.",
     "cat": "휴식",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "end": "20:00",
     "leg": {
-     "from": "The Royal Park Hotel Iconic Tokyo Shiodome",
-     "to": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-     "mode": "walking",
-     "min": "13~18분",
-     "how": "도보"
-    }
+     "from": "Shiodome Station Tokyo",
+     "to": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
+     "mode": "transit",
+     "min": "25~30분",
+     "how": "오에도선 8정거장"
+    },
+    "ride": [
+     {
+      "line": "oedo",
+      "from": "시오도메 汐留 (E19)",
+      "dir": "쓰키지시조·료고쿠 방면 (築地市場・両国方面)",
+      "next": "쓰키지시조 築地市場",
+      "to": "구라마에 蔵前 (E11)",
+      "stops": 8,
+      "tip": "A6 출구 → 호텔 도보 3분."
+     }
+    ]
    }
   ]
  },
@@ -760,24 +904,58 @@ const days=[
   "desc": "하라주쿠에서 출발해 캣스트리트로 내려오기",
   "crowd": "medium",
   "crowdText": "보통~높음",
-  "transit": "약 60~80분",
-  "tip": "호텔→하라주쿠는 하마마츠초역에서 JR 야마노테선. 하라주쿠→시부야는 매장들을 따라 걸어서 이동하므로 열차가 필요 없습니다.",
-  "warning": "1/2는 후쿠부쿠로·신년 세일 인파가 있습니다. RAGTAG는 공식적으로 연말연시 휴업을 안내하므로 1/2 영업 확정 전에는 고정 코스로 생각하면 안 됩니다.",
+  "transit": "약 75~95분",
+  "tip": "아침에 APA → 료칸 카모가와로 짐 옮기기(도보 약 15분). 아사쿠사역 긴자선이 오모테산도·시부야까지 갈아타지 않고 한 번에. 카모가와 체크인은 21:00까지!",
+  "warning": "료칸 카모가와 체크인 마감 21:00 — 시부야에서 늦어도 20:00에는 출발. 1/2는 후쿠부쿠로·신년 세일 인파가 있습니다. RAGTAG는 공식적으로 연말연시 휴업을 안내하므로 1/2 영업 확정 전에는 고정 코스로 생각하면 안 됩니다.",
   "stops": [
    {
-    "t": "10:15",
-    "title": "하라주쿠로 이동",
-    "desc": "호텔→하마마츠초 도보→JR 야마노테선 하라주쿠역.",
-    "cat": "교통",
-    "place": "Meiji-jingumae Station Tokyo",
-    "end": "10:55",
+    "t": "09:30",
+    "title": "APA 체크아웃 → 료칸 카모가와에 짐 맡기기",
+    "cat": "숙소",
+    "place": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
+    "end": "09:55",
+    "desc": "APA는 12시 레이트 체크아웃이지만 일찍 나와 캐리어를 끌고 카모가와로(짐 많으면 택시 5분). 체크인 전이라 짐만 맡기고, 전세탕(30분 무료) 시간도 이때 예약.",
     "leg": {
-     "from": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "from": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
+     "to": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
+     "mode": "walking",
+     "min": "약 15분",
+     "how": "도보"
+    },
+    "ride": [
+     {
+      "walk": "APA → 에도도리(江戸通り) 따라 북쪽으로 → 카미나리몬 지나 료칸 카모가와 (약 1.1km)"
+     }
+    ]
+   },
+   {
+    "t": "10:00",
+    "title": "하라주쿠로 이동",
+    "desc": "아사쿠사역(긴자선 출발역) → 오모테산도역, A1 출구에서 Kindal까지 도보 약 8분.",
+    "cat": "교통",
+    "place": "Omotesando Station Tokyo",
+    "end": "10:45",
+    "leg": {
+     "from": "Asakusa Station Ginza Line Tokyo",
      "to": "Kindal Harajuku Tokyo",
      "mode": "transit",
-     "min": "32~40분",
-     "how": "JR + 도보"
-    }
+     "min": "35~45분",
+     "how": "긴자선 + 도보"
+    },
+    "ride": [
+     {
+      "walk": "료칸 카모가와 → 긴자선 아사쿠사역 도보 약 5분"
+     },
+     {
+      "line": "ginza",
+      "from": "아사쿠사 浅草 (G19)",
+      "dir": "시부야 행 (渋谷行) — 출발역이라 방향은 하나",
+      "next": "다와라마치 田原町",
+      "to": "오모테산도 表参道 (G02)",
+      "stops": 17,
+      "tip": "약 30분. A1 출구 → 오모테산도 거리 따라 하라주쿠 쪽으로."
+     }
+    ]
    },
    {
     "t": "11:00",
@@ -868,7 +1046,7 @@ const days=[
     "desc": "점심 돈카츠 다음에는 소시지 3종 모둠 + CITY 포테이토. 기린 브라우마이스터 또는 이치방시보리 쿠로나마 중 취향에 맞는 맥주를 골라요. 튀김 메뉴는 반복하지 않기.",
     "cat": "식사",
     "place": "キリンシティ 渋谷道玄坂店 東京都渋谷区道玄坂2-25-13 松原ビル1F",
-    "end": "20:15",
+    "end": "19:50",
     "book": "https://www.kirincity.co.jp/menu/index.html",
     "leg": {
      "from": "Jinnan Shibuya Tokyo",
@@ -881,131 +1059,177 @@ const days=[
     "foodId": "kirin-shibuya"
    },
    {
-    "t": "20:30",
-    "title": "호텔 복귀",
-    "desc": "시부야역→JR 야마노테선 하마마츠초→호텔 도보.",
-    "cat": "교통",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-    "end": "21:10",
+    "t": "20:00",
+    "title": "료칸 카모가와 체크인 · 전세탕",
+    "desc": "시부야역 긴자선 浅草行 종점까지 약 33분 → 아사쿠사역에서 도보 5분. 21:00 체크인 마감이라 늦으면 미리 전화(+81-3-3843-2681). 전세탕 30분 무료(예약제).",
+    "cat": "숙소",
+    "place": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
+    "end": "21:00",
     "leg": {
      "from": "Shibuya Station Tokyo",
-     "to": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+     "to": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
      "mode": "transit",
-     "min": "32~40분",
-     "how": "JR + 도보"
-    }
+     "min": "40~45분",
+     "how": "긴자선 + 도보"
+    },
+    "ride": [
+     {
+      "line": "ginza",
+      "from": "시부야 渋谷 (G01)",
+      "dir": "아사쿠사 행 (浅草行) — 출발역이라 방향은 하나",
+      "next": "오모테산도 表参道",
+      "to": "아사쿠사 浅草 (G19, 종점)",
+      "stops": 18,
+      "tip": "1번 출구 쪽 → 카미나리몬 방향으로 도보 5분."
+     }
+    ]
    }
   ]
  },
  {
   "date": "01/03 SUN",
-  "tab": "플리마켓",
-  "sub": "고탄다 → 귀국",
-  "head": "플리마켓과 마지막 도쿄",
-  "desc": "고탄다 TOC 구경, 짐을 찾아 하네다로",
+  "tab": "구라마에",
+  "sub": "구라마에 → 귀국",
+  "head": "구라마에 디자인 산책과 마지막 도쿄",
+  "desc": "만드는 동네 구라마에를 걷고, 짐을 찾아 나리타로",
   "crowd": "medium",
   "crowdText": "보통",
-  "transit": "약 110~145분",
-  "tip": "짐은 호텔에 맡긴 뒤 고탄다 왕복. 바로 하네다로 가면 역 사물함 확보가 필요해 리스크가 큽니다. 귀국편은 18시 이후 출발로 가정.",
-  "warning": "고탄다 TOC MOTTAINAI 플리마켓 1/3 10:00–16:00, 약 200개 부스·무료 입장 공지. 귀국편이 17시 이전이면 플리마켓 생략.",
+  "transit": "약 90~110분",
+  "tip": "료칸 카모가와에 짐 맡기고 구라마에는 걸어서. 16:00 아사쿠사역에서 액세스 특급(成田空港行) → 공항 제2빌딩역 약 65~75분. 귀국편 트리니티 나리타 T2 20:10.",
+  "warning": "카키모리는 2026.12.30–2027.1.4 휴무 공지(방문 불가). KONCENT는 예년에 1/1–3 12:00–18:00 단축 영업, 댄디라이언 초콜릿은 평소 10:00–19:00 — 2027 연초 영업 공지는 아직 없어요.",
   "stops": [
    {
-    "t": "08:30",
-    "title": "체크아웃·짐 맡기기",
-    "desc": "호텔 리셉션에 수하물 보관 요청. 항공권·여권 확인.",
-    "cat": "숙소",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-    "end": "09:15"
-   },
-   {
-    "t": "09:15",
-    "title": "고탄다 TOC로 이동",
-    "desc": "다이몬→도에이 아사쿠사선 고탄다→도보 8~10분.",
-    "cat": "교통",
-    "place": "Gotanda TOC Building, 7-22-17 Nishigotanda Tokyo",
-    "end": "09:55",
-    "leg": {
-     "from": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-     "to": "Gotanda TOC Building Tokyo",
-     "mode": "transit",
-     "min": "30~40분",
-     "how": "아사쿠사선 + 도보"
-    }
-   },
-   {
     "t": "10:00",
-    "title": "MOTTAINAI 플리마켓",
-    "desc": "1월 3일 개최 공지된 실내 마켓. 사람이 많으면 1시간 내 퇴장.",
-    "cat": "행사",
-    "place": "Gotanda TOC Building Tokyo",
-    "end": "11:20",
+    "title": "체크아웃·짐 맡기기",
+    "desc": "료칸 카모가와 프런트에 수하물 보관(오후 4시쯤까지 맡아준다고 안내된 적 있음 — 16:00 전 픽업이라고 미리 말하기). 여권·항공권 확인.",
+    "cat": "숙소",
+    "place": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
+    "end": "10:10"
+   },
+   {
+    "t": "10:30",
+    "title": "댄디라이언 초콜릿 팩토리&카페 구라마에",
+    "desc": "쇼와 시대 창고를 고친 Bean to Bar 공장 카페. 2층에서 공장을 내려다보며 구라마에 한정 호지차 핫초콜릿으로 늦은 아침.",
+    "cat": "식사",
+    "place": "ダンデライオン・チョコレート ファクトリー&カフェ蔵前 東京都台東区蔵前4-14-6",
+    "end": "11:40",
     "feature": 1,
-    "book": "https://www.enjoytokyo.jp/event/2089530/",
-    "gallery": [
-     "fleamarket",
-     "gotanda"
+    "book": "https://www.timeout.jp/tokyo/ja/レストラン/ダンデライオン-チョコレート-ファクトリー-ストア蔵前",
+    "leg": {
+     "from": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
+     "to": "ダンデライオン・チョコレート ファクトリー&カフェ蔵前 東京都台東区蔵前4-14-6",
+     "mode": "walking",
+     "min": "약 15~20분",
+     "how": "도보"
+    },
+    "ride": [
+     {
+      "walk": "카모가와 → 에도도리(江戸通り) 남쪽으로 → 구라마에 (약 1.3km, 스미다강 따라 걸어도 좋아요)"
+     }
     ]
    },
    {
-    "t": "11:30",
-    "title": "고탄다에서 가벼운 간식",
-    "desc": "점심을 크게 먹기보다 가볍게 쉬기. 오늘의 메인 식사는 공항의 초밥으로 남겨둬요.",
-    "cat": "식사",
-    "place": "Gotanda Station Tokyo",
-    "end": "12:20"
+    "t": "11:40",
+    "title": "구라마에 골목 산책",
+    "desc": "도매상·작은 공방 사이를 걸으며 문 연 가게만 가볍게. 연초라 닫힌 곳이 많으니 무리해서 찾지 않기.",
+    "cat": "쇼핑",
+    "place": "Kuramae Tokyo",
+    "end": "12:00"
    },
    {
-    "t": "12:20",
-    "title": "호텔로 돌아가 짐 찾기",
-    "desc": "아사쿠사선 직통. 짐 보관한 호텔로.",
-    "cat": "교통",
-    "place": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-    "end": "13:05",
+    "t": "12:00",
+    "title": "KONCENT 고마가타 본점",
+    "desc": "디자인 회사 h concept의 직영 디자인 잡화점. 문구·생활용품·+d 제품. 매장 안 SOL'S COFFEE도 있어요.",
+    "cat": "쇼핑",
+    "place": "KONCENT 駒形本店 東京都台東区駒形2-6-10",
+    "end": "13:15",
+    "feature": 1,
+    "book": "https://koncent.jp/",
     "leg": {
-     "from": "Gotanda Station Tokyo",
-     "to": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-     "mode": "transit",
-     "min": "25~35분",
-     "how": "아사쿠사선 + 도보"
+     "from": "ダンデライオン・チョコレート ファクトリー&カフェ蔵前 東京都台東区蔵前4-14-6",
+     "to": "KONCENT 駒形本店 東京都台東区駒形2-6-10",
+     "mode": "walking",
+     "min": "10~15분",
+     "how": "도보"
     }
    },
    {
-    "t": "13:10",
-    "title": "하네다공항 이동",
-    "desc": "다이몬→아사쿠사선·게이큐 직통 계통. 하네다 T3/T2 항공사 터미널 확인.",
-    "cat": "교통",
-    "place": "Haneda Airport Tokyo",
-    "end": "14:10",
-    "leg": {
-     "from": "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
-     "to": "Haneda Airport Tokyo",
-     "mode": "transit",
-     "min": "35~50분",
-     "how": "아사쿠사선·게이큐 직통"
-    }
-   },
-   {
-    "t": "14:10",
-    "title": "출국 전 초밥 · 아리소 에도코지점",
-    "desc": "T3 이용 시 4층 보안검색 전. 참다랑어·단새우·오늘의 추천 생선으로 마지막 식사. 항공사 수속 마감과 대기열부터 확인하고 빠듯하면 생략.",
+    "t": "13:15",
+    "title": "구라마에·아사쿠사 쪽에서 점심",
+    "desc": "KONCENT에서 아사쿠사역이 가까워요. 줄이 짧은 곳으로 가볍게 먹고, 공항 저녁을 남겨둬요.",
     "cat": "식사",
-    "place": "ありそ鮨し 江戸小路店 羽田空港第3ターミナル",
-    "end": "15:00",
-    "photo": "menu-ariso-sushi",
-    "book": "https://tokyo-haneda.com/shop_and_dine/detail/tenant_00053.html",
-    "foodId": "ariso-haneda"
+    "place": "Asakusa Station Tokyo",
+    "end": "14:30"
    },
    {
-    "t": "19:30",
-    "title": "하네다 → 김포",
-    "desc": "저녁 직항 항공편 예시. 확정 티켓 시각에 맞춰 마지막 날 조정.",
+    "t": "14:30",
+    "title": "아사쿠사 산책 · 센소지·나카미세",
+    "cat": "산책",
+    "place": "Sensoji Temple Tokyo",
+    "end": "15:45",
+    "desc": "공항 가기 전 마지막 산책. 1/3은 참배객이 많아 센소지가 붐벼요 — 줄이 길면 뒷골목(오쿠아사쿠사)이나 카페로."
+   },
+   {
+    "t": "15:50",
+    "title": "료칸 카모가와에서 짐 찾기",
+    "cat": "숙소",
+    "place": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
+    "end": "15:55",
+    "desc": "짐 찾고 아사쿠사역(도에이 아사쿠사선)까지 도보 약 5분."
+   },
+   {
+    "t": "16:00",
+    "title": "나리타공항 이동",
+    "desc": "도에이 아사쿠사선 아사쿠사역(A18) 오시아게·나리타공항 방면 승강장에서 액세스 특급 成田空港行 탑승 → 공항 제2빌딩역(트리니티 T2). 배차 약 40분이라 한 대 놓치면 크게 밀려요.",
+    "cat": "교통",
+    "place": "Narita International Airport",
+    "end": "17:15",
+    "leg": {
+     "from": "Asakusa Station Toei Asakusa Line Tokyo",
+     "to": "Narita Airport Terminal 2 Station",
+     "mode": "transit",
+     "min": "65~75분",
+     "how": "액세스 특급 · 아사쿠사선 직통"
+    },
+    "ride": [
+     {
+      "line": "access",
+      "from": "아사쿠사 浅草 (A18, 도에이 아사쿠사선)",
+      "dir": "오시아게·나리타공항 방면 (押上・成田空港方面)",
+      "next": "혼조아즈마바시 本所吾妻橋",
+      "to": "공항 제2빌딩 空港第2ビル (T2)",
+      "stops": "약 70분",
+      "tip": "행선지가 成田空港 이고 アクセス特急 또는 エアポート快特(成田スカイアクセス線 経由)인 열차만 타요. 京成成田·芝山千代田·印西牧の原 행은 공항에 안 가요."
+     }
+    ]
+   },
+   {
+    "t": "17:15",
+    "title": "체크인·수하물·공항 저녁",
+    "desc": "저가항공 수속 마감이 이르니 체크인과 수하물부터. 플리마켓·쇼핑 짐은 위탁수하물로. 남는 시간에 나리타 공항 식당가에서 저녁.",
+    "cat": "여유",
+    "place": "Narita International Airport",
+    "end": "19:20"
+   },
+   {
+    "t": "20:10",
+    "title": "나리타 → 인천 · 트리니티 TW238",
+    "desc": "트리니티항공 나리타 T2 20:10 → 인천 22:45. 좌석 1A·1B.",
     "cat": "항공",
-    "end": "22:05"
+    "end": "22:45"
    }
   ]
  }
 ];
-const hotels=[{name:'Sotetsu Fresa Inn Daimon',area:'다이몬역 도보 2~4분',desc:'추천 기준점. 하네다공항 아사쿠사선 직통 계통, 고탄다 이동 쉬움. 두 명이면 16㎡ 전후 객실 확인.',url:'https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Daimon' },{name:'Super Hotel Shimbashi Karasumoriguchi',area:'신바시역 도보 5~10분',desc:'실속형. 아키하바라·시부야 JR이 편리하나 방이 좁고 빅사이트 유리카모메 환승 이동은 약간 길어질 수 있음.',url:'https://www.google.com/maps/search/?api=1&query=Super+Hotel+Shimbashi+Karasumoriguchi'}];
+// 예약 완료된 숙소 (2026.11.30 예약). 순서 = 묵는 순서.
+const hotels=[
+ {name:'APA Hotel Asakusa Kuramaekita', ja:'アパホテル 浅草 蔵前北', nights:'12/30–1/2 · 3박', area:'오에도선 구라마에역 A6 도보 3분 · 아사쿠사선 구라마에역 도보 5분',
+  desc:'스탠다드 더블(140cm) 금연 · 체크인 15:00 / 레이트 체크아웃 12:00. 나리타 액세스 특급이 구라마에에 서요(エアポート快特 제외).',
+  booking:'아고다 1804211756 · ¥65,500 (12/28 자동 결제)', address:'2-4-10 Komagata, Taito, Tokyo'},
+ {name:'Ryokan Kamogawa Asakusa', ja:'旅館 加茂川', nights:'1/2–1/3 · 1박', area:'아사쿠사역 도보 5분 · 센소지 도보 3분',
+  desc:'화실 이코노미(이불 2) · 전세탕 30분 무료(체크인 때 예약) · 체크인 15:00–21:00 · 체크아웃 10:00 · 체크아웃 후 짐 보관.',
+  booking:'트립닷컴 1400831221118730 · ₩429,049 결제 완료', address:'1-30-10 Asakusa, Taito, Tokyo'}
+];
 
 // Coordinates are approximate visual anchors (not a geocoding or navigation service).
 const routeDays=[
@@ -1015,19 +1239,19 @@ const routeDays=[
   "short": "12/30",
   "points": [
    [
-    "하네다공항 T3",
-    "11:05",
-    35.5445,
-    139.7682,
-    "Haneda Airport Terminal 3 Tokyo",
+    "나리타공항",
+    "10:15",
+    35.772,
+    140.3929,
+    "Narita International Airport",
     "공항"
    ],
    [
-    "호텔 · 다이몬",
+    "호텔 · 구라마에",
     "12:20",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ],
    [
@@ -1063,22 +1287,22 @@ const routeDays=[
     "식사"
    ],
    [
-    "호텔 · 다이몬",
+    "호텔 · 구라마에",
     "20:00",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ]
   ],
   "legs": [
    [
     "transit",
-    "30~40분 · 게이큐·아사쿠사선"
+    "75~85분 · 액세스 특급(아사쿠사선 직통)"
    ],
    [
     "transit",
-    "25~35분 · JR"
+    "15~20분 · 아사쿠사선 + JR"
    ],
    [
     "walking",
@@ -1094,7 +1318,7 @@ const routeDays=[
    ],
    [
     "transit",
-    "25~35분 · JR"
+    "15~20분 · 오에도선 1정거장"
    ]
   ]
  },
@@ -1104,11 +1328,11 @@ const routeDays=[
   "short": "12/31",
   "points": [
    [
-    "호텔 · 다이몬",
+    "호텔 · 구라마에",
     "11:30",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ],
    [
@@ -1120,11 +1344,11 @@ const routeDays=[
     "행사"
    ],
    [
-    "호텔 · 휴식",
+    "호텔 · 구라마에",
     "16:15",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ],
    [
@@ -1136,30 +1360,30 @@ const routeDays=[
     "식사"
    ],
    [
-    "호텔 · 다이몬",
+    "호텔 · 구라마에",
     "20:20",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ]
   ],
   "legs": [
    [
     "transit",
-    "40~50분 · 오에도선 + 유리카모메"
+    "45~55분 · 아사쿠사선 + 유리카모메"
    ],
    [
     "transit",
-    "45~65분 · 유리카모메"
+    "50~60분 · 유리카모메 + 아사쿠사선"
    ],
    [
-    "walking",
-    "도보 · 경로 확인"
+    "transit",
+    "20~25분 · 아사쿠사선"
    ],
    [
-    "walking",
-    "15~20분 · 도보"
+    "transit",
+    "20~25분 · 아사쿠사선"
    ]
   ]
  },
@@ -1169,11 +1393,11 @@ const routeDays=[
   "short": "01/01",
   "points": [
    [
-    "호텔 · 다이몬",
+    "호텔 · 구라마에",
     "10:30",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ],
    [
@@ -1201,18 +1425,18 @@ const routeDays=[
     "식사"
    ],
    [
-    "호텔 · 다이몬",
+    "호텔 · 구라마에",
     "16:00",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ]
   ],
   "legs": [
    [
     "transit",
-    "20~30분 · 오에도선"
+    "10~15분 · 오에도선 3정거장"
    ],
    [
     "walking",
@@ -1223,8 +1447,8 @@ const routeDays=[
     "25~35분 · 오에도선"
    ],
    [
-    "walking",
-    "13~18분 · 도보"
+    "transit",
+    "25~30분 · 오에도선 8정거장"
    ]
   ]
  },
@@ -1234,11 +1458,11 @@ const routeDays=[
   "short": "01/02",
   "points": [
    [
-    "호텔 · 다이몬",
+    "호텔 · 구라마에",
     "10:15",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7058,
+    139.7957,
+    "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
     "호텔"
    ],
    [
@@ -1282,18 +1506,18 @@ const routeDays=[
     "식사"
    ],
    [
-    "호텔 · 다이몬",
+    "료칸 카모가와",
     "20:30",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    35.7117,
+    139.7956,
+    "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
     "호텔"
    ]
   ],
   "legs": [
    [
     "transit",
-    "32~40분 · JR"
+    "40~55분 · 도보 + 긴자선"
    ],
    [
     "walking",
@@ -1313,72 +1537,72 @@ const routeDays=[
    ],
    [
     "transit",
-    "32~40분 · JR"
+    "40~45분 · 긴자선"
    ]
   ]
  },
  {
   "color": "#bb9a4b",
-  "name": "01/03 · 플리마켓",
+  "name": "01/03 · 구라마에",
   "short": "01/03",
   "points": [
    [
-    "호텔 · 체크아웃",
-    "09:15",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    "료칸 카모가와",
+    "09:30",
+    35.7117,
+    139.7956,
+    "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
     "호텔"
    ],
    [
-    "고탄다 TOC · 플리마켓",
-    "10:00",
-    35.6253,
-    139.717,
-    "Gotanda TOC Building Tokyo",
-    "행사"
+    "댄디라이언 초콜릿 구라마에",
+    "10:30",
+    35.7058,
+    139.7917,
+    "ダンデライオン・チョコレート ファクトリー&カフェ蔵前 東京都台東区蔵前4-14-6",
+    "식사"
    ],
    [
-    "고탄다역 · 간식·휴식",
-    "11:30",
-    35.6265,
-    139.7238,
-    "Gotanda Station Tokyo",
-    "휴식"
+    "KONCENT 고마가타 본점",
+    "12:00",
+    35.7087,
+    139.7951,
+    "KONCENT 駒形本店 東京都台東区駒形2-6-10",
+    "쇼핑"
    ],
    [
-    "호텔 · 짐 찾기",
-    "12:20",
-    35.6565,
-    139.7541,
-    "Sotetsu Fresa Inn Daimon, 2-6-2 Shibadaimon, Minato, Tokyo",
+    "료칸 카모가와",
+    "14:15",
+    35.7117,
+    139.7956,
+    "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
     "호텔"
    ],
    [
-    "하네다 T3 · 아리소 초밥 (4층)",
-    "14:10",
-    35.5445,
-    139.7682,
-    "ありそ鮨し 江戸小路店 羽田空港第3ターミナル",
-    "공항·식사"
+    "나리타공항",
+    "16:45",
+    35.772,
+    140.3929,
+    "Narita International Airport",
+    "공항"
    ]
   ],
   "legs": [
    [
-    "transit",
-    "30~40분 · 아사쿠사선 + 도보"
+    "walking",
+    "15~20분 · 도보"
    ],
    [
     "walking",
-    "8~12분 · 도보"
+    "10~15분 · 도보"
+   ],
+   [
+    "walking",
+    "10~15분 · 도보"
    ],
    [
     "transit",
-    "25~35분 · 아사쿠사선"
-   ],
-   [
-    "transit",
-    "35~50분 · 게이큐선"
+    "65~75분 · 액세스 특급"
    ]
   ]
  }
@@ -1500,7 +1724,7 @@ function renderMapList(){if(activeMapOption()){renderAlternativeMapList(activeMa
  }
  function renderMapCanvas(){if(googleMap){paintGoogle();return}renderGoogleEmbed()}
  function focusMapPoint(di,pi){const p=getMapRoute(di).points[pi];if(googleMap){googleMap.panTo({lat:p[2],lng:p[3]});googleMap.setZoom(16)}else{const frame=$('#routeMap iframe');if(frame){frame.src='https://maps.google.com/maps?q='+encodeURIComponent(p[2]+','+p[3])+'&z=16&hl=ko&output=embed'}}toast(p[0]+' · 지도 위치로 이동했습니다')}
- function syncHotelMap(){const alternate=selectedHotel===1;routePathCache.clear();for(const r of routeDays){for(const p of r.points){if(p[5]!=='호텔')continue;p[2]=alternate?35.6630:35.6565;p[3]=alternate?139.7530:139.7541;p[4]=alternate?'Super Hotel Shimbashi Karasumoriguchi Tokyo':HOTEL;p[0]=alternate?'호텔 · 신바시':'호텔 · 다이몬'}}if($('#mapDayFilters').children.length){renderMapList();renderMapCanvas()}}
+ function syncHotelMap(){routePathCache.clear();if($('#mapDayFilters').children.length){renderMapList();renderMapCanvas()}}
  function initRouteExplorer(){
    syncHotelMap();mapDay=0;day=0;foodFilter=0;mapOptionId=selectedPlanId(mapDay);
    $('#mapWalk').checked=routeShowWalk;$('#mapTransit').checked=routeShowTransit;$('#mapShowHotel').checked=routeShowHotel;$('#mapLiveRoutes').checked=routeLive;
@@ -1513,10 +1737,18 @@ function renderMapList(){if(activeMapOption()){renderAlternativeMapList(activeMa
    let remembered='';try{remembered=sessionStorage.getItem('tokyo-google-api-key')||''}catch{}
    if(GOOGLE_MAPS_API_KEY || remembered){$('#googleMapApiKey').value=remembered||GOOGLE_MAPS_API_KEY;loadGoogleMaps()}
  }
-let selectedHotel=getStore('tokyo-hotel',0),day=0,showCompleted=true,done=getStore('tokyo-check',{});
+let selectedHotel=0,day=0,showCompleted=true,done=getStore('tokyo-check',{});
 function getStore(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('visible');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('visible'),2200)}
-function renderDays(){renderSidebarDayFilters();const r=$('#dayTabs');r.innerHTML=days.map((d,i)=>`<button class="day-tab ${i===day?'active':''}" role="tab" aria-selected="${i===day}" data-day="${i}"><span class="tab-date">DAY ${String(i+1).padStart(2,'0')} / ${d.date}</span><strong>${selectedPlanId(i)?planLabels[selectedPlanId(i)]:d.tab}</strong><span class="tab-sub">${selectedPlanId(i)?planLabels[selectedPlanId(i)]:d.sub}</span></button>`).join('');r.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;foodFilter=day;renderFoods();renderDays();if(mapOptionId||mapDay!==-1)setMapDay(day,{fromSchedule:true});document.querySelector('#schedule').scrollIntoView({behavior:'smooth',block:'start'})});const d=plannedDay(day);renderDayVisual();renderDayFood();$('#dayHead').innerHTML=`<div><h3>${d.head}</h3><p>${d.desc}</p></div><span class="crowd ${d.crowd}"><span class="dot"></span>${d.crowdText}</span>`;$('#tripTransit').textContent=d.transit;$('#tripRouteNote').innerHTML=`${icon('train','sm')}<span>${d.tip}</span>`;$('#tripWarning').textContent=d.warning;$('#timeline').innerHTML=planFlow(day)+d.stops.map((s,i)=>{const checked=done[planChecklistKey(day,s,i)]||false;return `<div class="stop ${s.feature?'featured':''} ${s.shopCluster?'shopping-block':''} ${checked?'done':''}" data-stop="${i}" ${s.shopCluster?`id="shop-activity-${s.shopCluster}"`:""}><div class="stop-time">${s.t}</div><div class="rail"><span></span></div><div class="stop-body"><div class="stop-title"><input class="checker" type="checkbox" aria-label="${s.title} 완료" data-check="${i}" ${checked?'checked':''}/><strong>${s.title}</strong><span class="mini-badge ${s.cat==='확인'?'warning':s.cat==='예약'?'book':''}">${s.cat}</span></div><div class="stop-summary">${s.desc}${s.end?` <span style="color:#b8b1a5">· ~${s.end}</span>`:''}</div>${s.leg?`<a class="leg" target="_blank" rel="noopener" href="${dir(s.leg.from,s.leg.to,s.leg.mode)}">${icon(s.leg.mode==='walking'?'walk':'train','sm')}<b>${s.leg.min}</b> · ${s.leg.how} ${icon('out','sm')}</a>`:''}${s.roomPhoto?`<figure class="trip-photo"><img src="${s.roomPhoto}" alt="${photoEscape(s.title)} 객실" loading="lazy" style="width:100%;height:auto"><figcaption><a href="${s.book}" target="_blank" rel="noopener">공식 객실 사진 ↗</a></figcaption></figure>`:renderTimelinePhotos(s)}${s.sourcePlace?discoveryBadge(s.sourcePlace):''}${renderStopShopping(s)}${renderStreetSnackStops(s,i,d.stops)}${renderNearbyHorseStop(s)}<div class="stop-actions">${s.place?`<a target="_blank" rel="noopener" href="${maps(s.place)}">${icon('pin','sm')}지도에서 보기</a>`:''}${s.book?`<a class="booklink" target="_blank" rel="noopener" href="${s.book}">${icon('out','sm')} ${s.cat==='예약'?'예약 페이지':'공식 확인'}</a>`:''}</div></div></div>`}).join('')+renderTimelineSnacks();$('#timeline').querySelectorAll('[data-check]').forEach(el=>el.onchange=e=>{done[planChecklistKey(day,d.stops[+e.target.dataset.check],+e.target.dataset.check)]=e.target.checked;save('tokyo-check',done);renderDays()});const count=d.stops.filter((s,i)=>done[planChecklistKey(day,s,i)]).length;$('#dayProgress').innerHTML=`${icon('check','sm')} ${count} / ${d.stops.length} 완료`}
-function renderHotels(){$('#hotels').innerHTML=hotels.map((h,i)=>`<article class="hotel-card ${selectedHotel===i?'selected':''}"><div class="hotel-photo-grid">${photoFigure(i===0?'daimon':'super1')}${photoFigure(i===0?'daimon-twin':'super2')}</div><div class="hotel-header"><span class="restaurant-pill">${i===0?'BEST LOCATION':'BEST VALUE'}</span><span class="mini-badge">4박 · 2인</span></div><h3>${h.name}</h3><div class="place" style="color:#817f78;font-size:11px">${icon('pin','sm')} ${h.area}</div><p>${h.desc}</p><div class="hotel-bottom"><span>${selectedHotel===i?'✓ 여행 구성에서 선택한 본숙소':'본숙소 비교 후보'}</span><a href="${maps(h.name+' Tokyo')}" target="_blank" rel="noopener">위치 보기 ${icon('out','sm')}</a></div></article>`).join('');$('#hotels').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{selectedHotel=+b.dataset.select;save('tokyo-hotel',selectedHotel);renderHotels();renderDays();syncHotelMap();toast('지도에서 호텔 위치를 변경했습니다. 예상 이동시간은 기본 호텔 기준입니다')})}
+function renderDays(){renderSidebarDayFilters();const r=$('#dayTabs');r.innerHTML=days.map((d,i)=>`<button class="day-tab ${i===day?'active':''}" role="tab" aria-selected="${i===day}" data-day="${i}"><span class="tab-date">DAY ${String(i+1).padStart(2,'0')} / ${d.date}</span><strong>${selectedPlanId(i)?planLabels[selectedPlanId(i)]:d.tab}</strong><span class="tab-sub">${selectedPlanId(i)?planLabels[selectedPlanId(i)]:d.sub}</span></button>`).join('');r.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;foodFilter=day;renderFoods();renderDays();if(mapOptionId||mapDay!==-1)setMapDay(day,{fromSchedule:true});document.querySelector('#schedule').scrollIntoView({behavior:'smooth',block:'start'})});const d=plannedDay(day);renderDayVisual();renderDayFood();$('#dayHead').innerHTML=`<div><h3>${d.head}</h3><p>${d.desc}</p></div><span class="crowd ${d.crowd}"><span class="dot"></span>${d.crowdText}</span>`;$('#tripTransit').textContent=d.transit;$('#tripRouteNote').innerHTML=`${icon('train','sm')}<span>${d.tip}</span>`;$('#tripWarning').textContent=d.warning;$('#timeline').innerHTML=planFlow(day)+(window.renderDayRides?renderDayRides(d):'')+d.stops.map((s,i)=>{const checked=done[planChecklistKey(day,s,i)]||false;return `<div class="stop ${s.feature?'featured':''} ${s.shopCluster?'shopping-block':''} ${checked?'done':''}" data-stop="${i}" ${s.shopCluster?`id="shop-activity-${s.shopCluster}"`:""}><div class="stop-time">${s.t}</div><div class="rail"><span></span></div><div class="stop-body"><div class="stop-title"><input class="checker" type="checkbox" aria-label="${s.title} 완료" data-check="${i}" ${checked?'checked':''}/><strong>${s.title}</strong><span class="mini-badge ${s.cat==='확인'?'warning':s.cat==='예약'?'book':''}">${s.cat}</span></div><div class="stop-summary">${s.desc}${s.end?` <span style="color:#b8b1a5">· ~${s.end}</span>`:''}</div>${s.leg?`<a class="leg" target="_blank" rel="noopener" href="${dir(s.leg.from,s.leg.to,s.leg.mode)}">${icon(s.leg.mode==='walking'?'walk':'train','sm')}<b>${s.leg.min}</b> · ${s.leg.how} ${icon('out','sm')}</a>`:''}${window.renderRide?renderRide(s):''}${s.roomPhoto?`<figure class="trip-photo"><img src="${s.roomPhoto}" alt="${photoEscape(s.title)} 객실" loading="lazy" style="width:100%;height:auto"><figcaption><a href="${s.book}" target="_blank" rel="noopener">공식 객실 사진 ↗</a></figcaption></figure>`:renderTimelinePhotos(s)}${s.sourcePlace?discoveryBadge(s.sourcePlace):''}${renderStopShopping(s)}${renderStreetSnackStops(s,i,d.stops)}${renderNearbyHorseStop(s)}<div class="stop-actions">${s.place?`<a target="_blank" rel="noopener" href="${maps(s.place)}">${icon('pin','sm')}지도에서 보기</a>`:''}${s.book?`<a class="booklink" target="_blank" rel="noopener" href="${s.book}">${icon('out','sm')} ${s.cat==='예약'?'예약 페이지':'공식 확인'}</a>`:''}</div></div></div>`}).join('')+renderTimelineSnacks();$('#timeline').querySelectorAll('[data-check]').forEach(el=>el.onchange=e=>{done[planChecklistKey(day,d.stops[+e.target.dataset.check],+e.target.dataset.check)]=e.target.checked;save('tokyo-check',done);renderDays()});const count=d.stops.filter((s,i)=>done[planChecklistKey(day,s,i)]).length;$('#dayProgress').innerHTML=`${icon('check','sm')} ${count} / ${d.stops.length} 완료`}
+function renderHotels(){
+  $('#hotels').innerHTML=hotels.map((h,i)=>`<article class="hotel-card selected">
+    <div class="hotel-header"><span class="restaurant-pill">${i===0?'1~3박째':'마지막 밤'}</span><span class="mini-badge book">예약 완료 · ${h.nights}</span></div>
+    <h3>${h.name} <small style="font-weight:600;color:#8a867c">${h.ja}</small></h3>
+    <div class="place" style="color:#817f78;font-size:12px">${icon('pin','sm')} ${h.area}</div>
+    <p>${h.desc}</p>
+    <div class="hotel-bottom"><span>${h.booking}</span><a href="${maps(h.name+', '+h.address)}" target="_blank" rel="noopener">위치 보기 ${icon('out','sm')}</a></div>
+  </article>`).join('');
+}
 function navTo(anchor){document.querySelector('#'+anchor).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('[data-anchor]').forEach(b=>b.classList.toggle('active',b.dataset.anchor===anchor))}document.querySelectorAll('[data-anchor]').forEach(b=>b.onclick=()=>navTo(b.dataset.anchor));$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('웹사이트 주소를 복사했습니다')}catch{toast('주소창의 URL을 복사해 주세요')}};$('#printBtn').onclick=()=>window.print();$('#sourceLinks').innerHTML=sourceLinks.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name} ${icon('out','sm')}</a>`).join('');renderDays();renderFoods();renderHotels();initRouteExplorer();renderVisualJourney();renderKonbini();renderDiscoveryGuide();renderOvernightGuide();renderRyokanGuide();renderArchitectureGuide();renderPlanPanel();attachPlanPanel();refreshPlanViews();window.addEventListener('resize',()=>{const p=document.querySelector('#tripPlanPanel');const desired=matchMedia('(max-width:760px)').matches?'mobilePlanSlot':'sidebarPlanSlot';if(p.parentElement.id!==desired)attachPlanPanel()});
 </script>
 <script src="assets/hover-minimap.js?v=a2ec74118b"></script>

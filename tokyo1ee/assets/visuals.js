@@ -4,18 +4,18 @@ const sceneDays=[
  {photo:'bigsight',tag:'02 / 함께 보내는 올해의 마지막 날',title:'좋아하는 것들 사이에서, 한 해의 끝',text:'빅사이트의 거대한 전시장, 직접 만든 책과 그림, 코스프레. 서두르지 않고 좋아하는 부스를 찾아봐요.',chips:['동인지 & 창작','코스프레','전시장 탐방']},
  {photo:'sumida',tag:'03 / 도쿄에서 맞는 새해',title:'새해 첫날도, 동경과 함께',text:'강바람을 쐬며 걷고, 창밖 풍경과 함께 식사하고, 숙소에서 쉬어가는 하루예요.',chips:['강변 걷기','호텔 다이닝','충분한 휴식']},
  {photo:'catstreet',tag:'04 / 마음에 드는 골목 하나',title:'우리 취향으로 채우는 하루',text:'하라주쿠와 시부야에서 각각 후보 매장을 보고, 마음에 드는 몇 곳만 느슨하게 둘러봐요.',chips:['구역마다 2–3곳 선택','사진으로 분위기 보기','시부야의 저녁']},
- {photo:'fleamarket',tag:'05 / 첫 도쿄를 기억하며',title:'좋았던 장면들을 담아, 집으로',text:'고탄다에서 오래된 물건과 뜻밖의 발견을 구경한 뒤, 짐을 찾아 하네다로 향해요.',chips:['플리마켓','동네 구경','하네다 출발']}
+ {photo:'sumida',tag:'05 / 첫 도쿄를 기억하며',title:'좋았던 장면들을 담아, 집으로',text:'스미다강 옆 만드는 동네 구라마에를 천천히 걸은 뒤, 짐을 찾아 나리타로 향해요.',chips:['구라마에','디자인 잡화','나리타 출발']}
 ];
 const photoEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function photoFigure(key,compact=false){const p=tripPhotos[key];if(!p)return '';return `<figure class="trip-photo ${compact?'compact-photo':''}"><button type="button" class="photo-open" data-photo="${key}" aria-label="${photoEscape(p.title)} 사진 크게 보기"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${photoEscape(p.title+' · '+p.caption)}" loading="lazy" decoding="async"><span class="photo-enlarge" aria-hidden="true">⤢</span></button><figcaption><strong>${photoEscape(p.title)}</strong><span>${photoEscape(p.caption)}</span><a href="${photoEscape(p.source)}" target="_blank" rel="noopener">사진 출처 ↗</a></figcaption></figure>`}
 function stopPhoto(s){
  if(s.photo)return s.photo;
  const name=s.title,place=s.place||'';
- if(/호텔|체크아웃|아침/.test(name)&&!/호텔 →/.test(name))return selectedHotel===1?'super1':'daimon';
+ if(/호텔|체크아웃|아침/.test(name)&&!/호텔 →/.test(name))return 'sumida';
  if(/Tsukada/.test(name))return 'tsukada';if(/Kakehashi/.test(name))return 'tori';if(/HARMONY|시오도메/.test(name))return 'harmony';if(/Ore no/.test(name))return 'yakitori';
  if(/라디오회관/.test(name))return 'radio';if(/만다라케/.test(name))return 'mandarake';if(/코스프레/.test(name))return 'cosplay';if(/자유 탐방|입장 대기/.test(name))return 'comiket';if(/빅사이트/.test(name))return 'bigsight';
  if(/Kindal/.test(name))return 'kindal';if(/RAGTAG/.test(name))return 'ragtag';if(/캣스트리트/.test(name))return 'catstreet';if(/중고 디자이너/.test(name))return 'kindal-racks';if(/하라주쿠/.test(name))return 'catstreet';
- if(/스미다|기요스미/.test(name))return 'sumida';if(/플리마켓/.test(name))return 'fleamarket';if(/고탄다/.test(name))return 'gotanda';if(/하네다|입국/.test(name))return 'haneda';if(/아키하바라|M’s/.test(name))return 'akihabara';return selectedHotel===1?'super1':'daimon';
+ if(/스미다|기요스미/.test(name))return 'sumida';if(/플리마켓/.test(name))return 'fleamarket';if(/고탄다/.test(name))return 'gotanda';if(/하네다|입국/.test(name))return 'haneda';if(/아키하바라|M’s/.test(name))return 'akihabara';return 'sumida';
 }
 function planScene(i){const original=sceneDays[i],d=plannedDay(i),id=selectedPlanId(i),stop=id?(d.stops.find(s=>s.roomPhoto)||d.stops.find(s=>s.shopCluster)||d.stops.find(s=>s.photo)):null;return {original,d,id,key:stop?.photo||original.photo,src:stop?.roomPhoto||tripPhotos[stop?.photo||original.photo].src}}
 function renderDayVisual(){const {original,d,id,key,src}=planScene(day);const photo=tripPhotos[key].src===src?photoFigure(key):`<figure class="trip-photo"><img src="${src}" alt="${photoEscape(d.head)} 객실 사진" loading="lazy" style="width:100%;height:auto"></figure>`;$('#dayVisual').innerHTML=`${photo}<div class="scene-copy"><span class="section-kicker">${original.tag}</span><h3>${id?d.head:original.title}</h3><p>${id?d.desc:original.text}</p><div class="experience-chips">${(id?[planLabels[id]||'선택한 일정','여행 구성에 반영됨']:original.chips).map(t=>`<span>${t}</span>`).join('')}</div></div>`}
