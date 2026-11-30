@@ -2,23 +2,23 @@
 const mealPlans = [
   {
     lunch: {time:'14:00', end:'14:50', ids:['tamagoken-akihabara','nakau-akihabara'], note:'도착 후 아키하바라에서 늦은 점심. 오므라이스 또는 오야코동 중 한 곳을 고르고 쇼핑을 시작해요.'},
-    dinner: {time:'18:00', end:'19:30', ids:['spice-palette','ichimi-reirei'], note:'아키하바라 카레 또는 숙소로 돌아오는 신바시 교자. 스파이스 팔레트는 연말연시 휴무 안내가 있어 12/30 영업 확인 후에만 선택해요.'}
+    dinner: {time:'18:00', end:'19:30', ids:['spice-palette','ichimi-reirei'], note:'아키하바라 카레 또는 신바시 교자(호텔과 반대 방향이라 휴무 때만). 스파이스 팔레트는 연말연시 휴무 안내가 있어 12/30 영업 확인 후에만 선택해요.'}
   },
   {
-    lunch: {time:'10:30', end:'11:10', ids:['shinpachi-daimon','butadaigaku-shimbashi'], note:'코미케 출발 전에 이른 점심을 먹어요. 신바시 가는 길: 다이몬 생선구이 정식 또는 신바시 돼지고기 덮밥 중 한 곳. 대기가 길면 포장 식사로 바꾸고 11:30 이동을 지켜요.'},
+    lunch: {time:'10:30', end:'11:10', ids:['butadaigaku-shimbashi','shinpachi-daimon'], note:'코미케 출발 전에 이른 점심을 먹어요. 신바시(유리카모메 환승역) 돼지고기 덮밥 또는 한 정거장 더 간 다이몬 생선구이 정식 중 한 곳. 대기가 길면 포장 식사로 바꾸고 11:30 이동을 지켜요.'},
     dinner: {time:'18:30', end:'20:00', ids:['kushikatsu-tanaka-shimbashi','lion-ginza-seven'], note:'행사 후 신바시 쿠시카츠 또는 긴자 7초메 라이온의 식사 메뉴. 라이온은 신바시에서 추가 도보 이동이 필요해요.'}
   },
   {
     lunch: {time:'14:00', end:'15:30', ids:['harmony','bubbys-shiodome'], note:'시오도메에서 HARMONY 뷔페 또는 Bubby’s 브런치. HARMONY는 2027년 신년 회차와 예약을 확인하고, Bubby’s는 시설의 1/1 영업을 확인해요.'},
-    dinner: {time:'18:30', end:'19:45', ids:['ootoya-fresa-shimbashi','kisoji-shimbashi'], note:'호텔 휴식 후 신바시에서 오오토야 정식 또는 기소지 샤부샤부. 기소지는 신년 특별시간·서비스료와 예약을 확인해요.'}
+    dinner: {time:'18:30', end:'19:45', ids:['ootoya-fresa-shimbashi','kisoji-shimbashi'], note:'호텔 휴식 후 신바시(아사쿠사선 15분)에서 오오토야 정식 또는 기소지 샤부샤부. 기소지는 신년 특별시간·서비스료와 예약을 확인해요.'}
   },
   {
     lunch: {time:'점심', ids:['harakado','ohno-harajuku'], note:'하라주쿠에서 돈카츠 또는 로스트비프 덮밥. 쇼핑 전에 한 곳을 고르고, 줄이 길면 다른 후보로 바꿔요.'},
     dinner: {time:'18:30', end:'20:00', ids:['kirin-shibuya','soffitta-shibuya'], note:'시부야에서 기린 시티 소시지 또는 라 소피타 피자·파스타. 점심과 다른 메뉴를 골라요.'}
   },
   {
-    lunch: {time:'14:10', end:'15:00', ids:['ariso-haneda','tsurutontan-haneda'], note:'하네다 출발 대안(테마룸 코스)일 때의 하네다 T3 늦은 점심 후보. 기본 일정은 나리타 20:10 출발이라 구라마에·아사쿠사 쪽에서 점심을 먹어요.'},
-    dinner: {time:'16:45', end:'17:30', ids:['hyakuzen-haneda','nanrinka-haneda'], note:'하네다 출발 대안일 때의 T3 이른 저녁 후보. 기본 일정은 나리타 20:10 출발이라 나리타 공항에서 체크인 후 저녁을 먹어요.'}
+    lunch: {time:'13:15', end:'14:30', ids:['yuwaeru-kuramae','sugita-kuramae'], note:'구라마에에서 점심. 1/2 점심이 돈카츠면 현미 정식(유와에루), 아니면 돈카츠 스기타. 정월·일요일 영업은 구글 지도로 확인해요.'},
+    dinner: {time:'17:30', end:'18:40', ids:['sojibo-narita','ganso-sushi-narita'], note:'나리타 T2 도착 → 트리니티 체크인·짐 부치기 먼저 → 4층(보안검색 전)에서 소바 또는 초밥.'}
   }
 ];
 const mealLabels = {lunch:'점심', dinner:'저녁'};
@@ -55,18 +55,23 @@ function applyDailyMeals(di,d) {
   }
   if(di===3) {
     if(['books','east'].includes(planChoices.shops)) {
-      d.stops[0].title='점심을 먹으러 시부야로 이동';
-      d.stops[0].desc='시부야에서 점심 후 선택한 탐방 동네로 이동해요. 동쪽 도쿄를 고르면 이동이 길어지므로 오후에는 한 구역만 방문해요.';
+      const dep=d.stops.find(s=>s.checkId==='shopping-start')||d.stops[0];
+      dep.title='점심을 먹으러 시부야로 이동';
+      dep.desc='시부야에서 점심 후 선택한 탐방 동네로 이동해요. 동쪽 도쿄를 고르면 이동이 길어지므로 오후에는 한 구역만 방문해요.';
     }
     const i=d.stops.findIndex(s=>s.t==='점심');
     if(i>=0)d.stops[i]=mealStop(di,'lunch',d.stops[i]);
     replace('kirin-shibuya','dinner');
   }
-  if(di===4 && planChoices.night!=='base') {
-    replace('ariso-haneda','lunch');
-    const snack=d.stops.find(s=>s.title==='고탄다에서 가벼운 간식');
-    if(snack){snack.cat='휴식';snack.desc='공항에서 늦은 점심을 먹기 전 가볍게 쉬어요. 배고프면 작은 간식을 곁들여요.';}
-    d.stops.splice(d.stops.findIndex(s=>s.cat==='항공'),0,mealStop(di,'dinner'));
+  if(di===4) {
+    // 1/3: 구라마에 점심 → 나리타 T2 체크인 후 저녁
+    const lunch=d.stops.findIndex(s=>s.title.startsWith('구라마에·아사쿠사 쪽에서 점심'));
+    if(lunch>=0)d.stops[lunch]=mealStop(di,'lunch',{...d.stops[lunch],checkId:'meal-lunch'});
+    const check=d.stops.findIndex(s=>s.title.startsWith('체크인·수하물'));
+    if(check>=0){
+      d.stops[check]={...d.stops[check],title:'체크인·수하물',end:'17:30',desc:'트리니티 카운터에서 체크인·위탁수하물 먼저. 쇼핑 짐은 위탁으로.'};
+      d.stops.splice(check+1,0,mealStop(di,'dinner'));
+    }
   }
   return d;
 }

@@ -1,0 +1,42 @@
+/* mobile-qol.css — 접기 버튼, 떠 있는 버튼, 택시 카드, 휴대폰 레이아웃 */
+.qol-hidden{display:none!important}
+.qol-toggle{display:block;width:100%;margin:10px 0 6px;padding:10px 12px;border:1px dashed #d8d3c6;border-radius:10px;background:#faf8f3;color:#5c584e;font-size:12.5px;font-weight:800;text-align:left}
+.qol-section-bar{margin:-4px 0 14px}
+.qol-section-bar p{margin:0 0 6px;font-size:12.5px;color:#7a766c}
+.qol-fab{position:fixed;right:14px;bottom:84px;z-index:40;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.qol-fab.show{opacity:1;pointer-events:auto}
+.qol-fab button{border:0;border-radius:99px;box-shadow:0 6px 16px #0002;font-weight:800}
+.qol-fab-today{background:#e0663d;color:#fff;padding:11px 14px;font-size:12.5px}
+.qol-fab-top{background:#2a2b25;color:#fff;width:42px;height:42px;font-size:17px;align-self:flex-end}
+@media (min-width:761px){.qol-fab{bottom:24px}}
+.stop.qol-flash{animation:qolFlash 2.2s ease}
+@keyframes qolFlash{0%,60%{background:#fff1e6}100%{background:transparent}}
+.qol-taxi{position:fixed;inset:0;z-index:80;background:#000a;display:grid;place-items:center;padding:16px}
+.qol-taxi-card{background:#fff;border-radius:18px;padding:26px 22px;max-width:520px;width:100%;text-align:center}
+.qol-taxi-ask{font-size:18px;margin:0 0 12px;color:#555}
+.qol-taxi-name{font-size:30px;font-weight:800;margin:0 0 10px;line-height:1.3}
+.qol-taxi-addr{font-size:26px;font-weight:700;margin:0 0 12px;line-height:1.4}
+.qol-taxi-tel{font-size:18px;margin:0 0 18px;color:#555}
+.qol-taxi-card button{border:0;border-radius:10px;background:#2a2b25;color:#fff;padding:12px 26px;font-size:15px;font-weight:800}
+
+/* essentials 섹션 */
+.ess-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ess-card{background:var(--paper,#fff);border:1px solid var(--border,#e8e5dd);border-radius:14px;padding:16px}
+.ess-card h3{margin:0 0 8px;font-size:15px}
+.ess-card ul{margin:0;padding-left:17px}
+.ess-card li{font-size:12.5px;line-height:1.75;color:#5f5c55}
+.ess-card .ess-big{font-size:13.5px;color:#2f2e29;font-weight:700}
+.ess-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ess-actions a,.ess-actions button{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:9px;border:1px solid #e3dfd4;background:#faf8f3;color:#3d3b34;font-size:12px;font-weight:800;text-decoration:none}
+.ess-actions .ess-primary{background:#2a2b25;color:#fff;border-color:#2a2b25}
+.ess-emergency{background:#fff6f2;border-color:#f3d6ca}
+
+@media (max-width:760px){
+  .ess-grid{grid-template-columns:1fr}
+  .daytabs{position:sticky;top:0;z-index:30;background:var(--bg,#f7f6f2);padding-top:8px;box-shadow:0 6px 8px -8px #0003}
+  .day-tab{min-width:118px;padding:10px 12px}
+  .mobile-nav button{font-size:10.5px}
+  .restaurant-card{min-height:0}
+  .trip-photo.compact-photo img{max-height:180px;object-fit:cover}
+  .section-title{font-size:21px}
+}

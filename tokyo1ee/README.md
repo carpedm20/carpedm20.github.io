@@ -52,9 +52,9 @@
 
 | 날짜 | 장소 | 메모 | Google Maps |
 | --- | --- | --- | --- |
-| 12/30 → 1/3 | 트리니티 TW241 인천 T1 08:35 → 나리타 T2 10:55 / TW238 나리타 T2 20:10 → 인천 22:45 | 아고다 1804204375·1804204374 · 좌석 1A·1B · 위탁 15kg | [나리타](https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2) |
-| 12/30–1/2 (3박) | APA Hotel Asakusa Kuramaekita · アパホテル 浅草 蔵前北 | 아고다 1804211756 · 레이트 체크아웃 12:00 · 12/30 00:00까지 무료 취소 | [지도](https://www.google.com/maps/search/?api=1&query=APA+Hotel+Asakusa+Kuramaekita) |
-| 1/2–1/3 (1박) | Ryokan Kamogawa Asakusa · 旅館 加茂川 | 트립닷컴 1400831221118730 · 전세탕 30분 무료 · 체크인 21:00 마감 · 짐 보관 | [지도](https://www.google.com/maps/search/?api=1&query=Ryokan+Kamogawa+Asakusa) |
+| 12/30 → 1/3 | 트리니티 TW241 인천 T1 08:35 → 나리타 T2 10:55 / TW238 나리타 T2 20:10 → 인천 22:45 | 아고다 예약 · 좌석 1A·1B · 위탁 15kg | [나리타](https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2) |
+| 12/30–1/2 (3박) | APA Hotel Asakusa Kuramaekita · アパホテル 浅草 蔵前北 | 아고다 예약 · 레이트 체크아웃 12:00 · 12/30 00:00까지 무료 취소 | [지도](https://www.google.com/maps/search/?api=1&query=APA+Hotel+Asakusa+Kuramaekita) |
+| 1/2–1/3 (1박) | Ryokan Kamogawa Asakusa · 旅館 加茂川 | 트립닷컴 예약 · 전세탕 30분 무료 · 체크인 21:00 마감 · 짐 보관 | [지도](https://www.google.com/maps/search/?api=1&query=Ryokan+Kamogawa+Asakusa) |
 
 ## 지하철 타는 법 (사이트 일정 카드에 그대로 나와요)
 
@@ -461,6 +461,8 @@ twelvebooks와 VDS는 SKAC 한 건물 안의 두 매장, 에이신도는 가메�
 
 ## 1/3 · 구라마에·나리타
 
+식사: 점심 구라마에 유와에루(현미 정식) 또는 돈카츠 스기타 · 저녁 나리타 T2 4층 소지보(소바) 또는 간소즈시.
+
 기본 일정: 10:00 료칸 카모가와 체크아웃·짐 맡기기 → 걸어서 구라마에 → 댄디라이언 초콜릿 → KONCENT 고마가타 본점 → 점심 → 아사쿠사 산책 → 15:50 카모가와에서 짐 찾기 → **16:00 아사쿠사역 액세스 특급(成田空港行)** → 17:15 나리타 T2 → **트리니티 나리타 20:10 → 인천 22:45**.
 
 카키모리는 2026.12.30–2027.1.4 휴무 공지가 있어 제외했어요. KONCENT는 예년 1/1–3 12:00–18:00 단축 영업, 댄디라이언은 평소 10:00–19:00이며 2027 연초 공지는 2026-11-30 기준 아직 없어요.
@@ -555,5 +557,6 @@ twelvebooks와 VDS는 SKAC 한 건물 안의 두 매장, 에이신도는 가메�
 - `index.html` 안의 `days` 배열이 일정 데이터예요. 이동 stop 에는 `leg`(구글 길찾기 링크)와 `ride`(탑승 카드)가 있어요.
 - `assets/transit-rides.js` — `ride` 데이터를 탑승 카드로 그리는 코드와 노선 색(`LINES`). 새 이동을 추가할 땐 파일 맨 위 주석의 형식대로 `ride` 를 넣으면 돼요.
 - `assets/hip-index.js` / `.css` — "유명도 vs 힙 지수" 섹션. `PLACES` 배열에 pop·hip(1–5 주관 점수)을 넣으면 막대 그래프·정렬(힙한 순/숨은 곳 순/유명한 순/동선 순)에 자동 반영.
+- `assets/mobile-qol.js` / `.css` — 휴대폰용 편의 기능: 긴 블록(매장·간식·메뉴 사진·편의점) 접기, 참고 섹션 접기, 떠 있는 [오늘/D-day]·[맨 위로] 버튼, 숙소 일본어 주소 택시 카드, 숙소·공항·긴급 연락처 섹션 스타일.
 - `assets/transit-rides.css`, `assets/readability.css` — 탑승 카드와 휴대폰에서 읽기 편한 글자 크기.
 - 테스트: `node tests/transit-rides.test.cjs`, `node tests/hip-index.test.cjs` (모든 열차 구간에 타는 역·방향·다음 역·내리는 역이 있는지 확인), `node tests/meal-plans.test.cjs`, `node tests/jukebox.test.cjs`.
