@@ -1,0 +1,492 @@
+/* tokyo-map-engine.css — 도쿄 전체 오버뷰 지도 & 모바일/데스크톱 동선 가시성 업그레이드 */
+
+.map-engine-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f4f1ea;
+  border-bottom: 1.5px solid #141412;
+}
+
+.map-engine-tabs,
+.map-zoom-tabs {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.map-engine-tabs button,
+.map-zoom-tabs button {
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1.5px solid #141412;
+  background: #fffdf9;
+  color: #141412;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.map-engine-tabs button.active {
+  background: #161614;
+  color: #ffd07a;
+  box-shadow: 2px 2px 0 #e64227;
+}
+
+.map-zoom-tabs button.active {
+  background: #e64227;
+  color: #fffdf9;
+}
+
+/* Center Map Canvas switching between Crisp Tokyo Overview SVG and Live Google Maps */
+#mapSection .map-canvas {
+  display: flex;
+  flex-direction: column;
+  background: #f5f1e6 !important;
+  height: auto !important;
+  min-height: 460px !important;
+  overflow: hidden;
+}
+
+#mapSection .map-canvas[data-engine='overview'] #routeMap,
+#mapSection .map-canvas[data-engine='overview'] #mapApiOverlay,
+#mapSection .map-canvas[data-engine='overview'] #mapFloatingLabel,
+#mapSection .map-canvas[data-engine='overview'] #mapZoomBtn {
+  display: none !important;
+}
+
+#mapSection .map-canvas[data-engine='google'] #tokyoOverviewWrap {
+  display: none !important;
+}
+
+#mapSection .map-canvas[data-engine='google'] #routeMap {
+  flex: 1;
+  min-height: 440px;
+}
+
+#mapSection .route-explorer:has(.map-canvas[data-engine='overview']) .map-live-label,
+#mapSection .route-explorer:has(.map-canvas[data-engine='overview']) #mapFitBtn {
+  display: none !important;
+}
+
+#tokyoOverviewWrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: #f5f1e6;
+}
+
+#tokyoOverviewMap {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6px;
+  background: #f5f1e6;
+}
+
+.tm-svg {
+  width: 100%;
+  height: auto;
+  max-height: 490px;
+  display: block;
+  user-select: none;
+}
+
+.tm-svg.is-compact {
+  max-height: none;
+  height: 100%;
+}
+
+.tm-district {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  fill: #4f4b43;
+  paint-order: stroke;
+  stroke: #f5f1e6;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.tm-svg.is-compact .tm-district {
+  font-size: 11px;
+}
+
+.tm-district.is-sub {
+  font-size: 9px;
+  font-weight: 700;
+  fill: #7a756b;
+}
+
+.tm-base-label {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  fill: #161614;
+  paint-order: stroke;
+  stroke: #ffd07a;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.tm-pin {
+  cursor: pointer;
+}
+
+.tm-pin:hover circle {
+  stroke-width: 3.2;
+}
+
+.tm-pin-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  fill: #fffdf9;
+  pointer-events: none;
+}
+
+.tm-svg.is-compact .tm-pin-num {
+  font-size: 8.5px;
+}
+
+.tm-beacon-label {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  fill: #ffd07a;
+  pointer-events: none;
+}
+
+.tm-airport-txt {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.tm-scale-txt {
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: #4f4b43;
+}
+
+.tm-pulse {
+  fill: rgba(230, 66, 39, 0.24);
+  stroke: #e64227;
+  stroke-width: 2;
+  animation: tmBeaconPulse 1.6s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes tmBeaconPulse {
+  0% { transform: scale(0.65); opacity: 0.95; }
+  75% { transform: scale(1.25); opacity: 0.15; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.tm-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  background: #161614;
+  color: #fffdf9;
+  border-top: 2px solid #141412;
+}
+
+.tm-callout-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tm-callout-copy strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffd07a;
+}
+
+.tm-callout-copy span {
+  font-size: 12px;
+  color: #e4ded2;
+}
+
+.tm-callout-btns {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.tm-cbtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  min-height: 34px;
+  border: 1.5px solid #ffd07a;
+  background: #272622;
+  color: #ffd07a !important;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.tm-cbtn.is-red {
+  background: #e64227;
+  border-color: #e64227;
+  color: #fffdf9 !important;
+}
+
+.editorial-page .route-point.is-highlighted {
+  background: #ffefe9 !important;
+  border-color: #e64227 !important;
+  box-shadow: 3px 3px 0 #e64227 !important;
+}
+
+/* Always-on-top Minimap & Mobile Radar Drawer Upgrade */
+.hover-minimap-mode {
+  display: flex;
+  gap: 4px;
+  padding: 5px 8px;
+  background: #f4f1ea;
+  border-bottom: 1.5px solid #141412;
+}
+
+.hover-minimap-mode button {
+  flex: 1;
+  min-height: 28px;
+  border: 1.5px solid #141412;
+  background: #fffdf9;
+  color: #141412;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hover-minimap-mode button.active {
+  background: #161614;
+  color: #ffd07a;
+}
+
+.hover-minimap-radar {
+  position: absolute;
+  inset: 0;
+  background: #f5f1e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hover-minimap[data-mm-view='radar'] iframe {
+  display: none !important;
+}
+
+.hover-minimap[data-mm-view='google'] .hover-minimap-radar {
+  display: none !important;
+}
+
+.hover-minimap[data-mm-view='google'] iframe {
+  display: block !important;
+}
+
+.hover-minimap-rel {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #e64227;
+}
+
+/* Mobile Radar Trigger Pill & Clean Bottom Sheet */
+.mobile-radar-fab {
+  display: none;
+}
+
+.mobile-radar-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mobile-radar-sheet[hidden] {
+  display: none !important;
+}
+
+.mobile-radar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 18, 0.65);
+}
+
+.mobile-radar-panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  background: #fffdf9;
+  border-top: 2.5px solid #141412;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh;
+}
+
+.mobile-radar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: #161614;
+  color: #fffdf9;
+  border-bottom: 2px solid #141412;
+}
+
+.mobile-radar-head strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffd07a;
+}
+
+.mobile-radar-close {
+  border: 1.5px solid #ffd07a;
+  background: #272622;
+  color: #ffd07a;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 11px;
+  min-height: 34px;
+}
+
+.mobile-radar-svg {
+  background: #f5f1e6;
+  padding: 4px;
+}
+
+.mobile-radar-info {
+  padding: 11px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #fffdf9;
+  border-top: 1.5px solid #141412;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-radar-info strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #141412;
+}
+
+.mobile-radar-info span {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #e64227;
+}
+
+.mobile-radar-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.mobile-radar-btns a,
+.mobile-radar-btns button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 1.5px solid #141412;
+  background: #f8f5ee;
+  color: #141412;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mobile-radar-btns .is-red {
+  background: #e64227;
+  color: #fffdf9;
+}
+
+@media (max-width: 760px) {
+  #mapSection .route-header {
+    padding: 12px 12px 10px !important;
+  }
+  #mapSection #mapProviderStatus {
+    display: none !important;
+  }
+  /* In Overview mode, SVG map sits cleanly above the route list with zero scroll-trap -> hide redundant view switch! */
+  #mapSection .route-explorer:has(.map-canvas[data-engine='overview']) .mobile-map-switch {
+    display: none !important;
+  }
+  /* Show Crisp Tokyo Overview Map RIGHT ABOVE the route list on mobile (zero scroll-trapping!) */
+  #mapSection .map-body[data-mobile-view='list'] .map-canvas {
+    display: flex !important;
+    min-height: 0 !important;
+    height: auto !important;
+    border-bottom: 2px solid #141412;
+  }
+  #mapSection .map-body[data-mobile-view='list'] .map-canvas[data-engine='google'] {
+    display: none !important;
+  }
+  #tokyoOverviewWrap {
+    min-height: 0 !important;
+  }
+  #tokyoOverviewMap .tm-svg {
+    max-height: 255px;
+  }
+  .map-engine-bar {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .map-engine-tabs button,
+  .map-zoom-tabs button {
+    font-size: 11px;
+    padding: 5px 8px;
+    min-height: 32px;
+  }
+  .tm-callout {
+    padding: 9px 11px;
+  }
+  .tm-callout-copy strong {
+    font-size: 13px;
+  }
+  .tm-callout-copy span {
+    font-size: 11.5px;
+  }
+
+  /* Sleek mobile floating Tokyo Radar button (bottom-left, opposite D-day FAB) */
+  .mobile-radar-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    position: fixed;
+    left: 10px;
+    bottom: calc(var(--jukebox-bottom, 58px) + var(--jukebox-height, 70px) + 12px);
+    z-index: 45;
+    padding: 7px 11px;
+    min-height: 35px;
+    border: 1.5px solid #141412;
+    background: #161614;
+    color: #ffd07a;
+    font-size: 11.5px;
+    font-weight: 800;
+    box-shadow: 2px 2px 0 #e64227;
+  }
+}

@@ -500,51 +500,9 @@
     grid-column: 1 / -1;
   }
 
-  /* Compact horizontal Day Visual banner on mobile so Route Flow & Timeline show immediately! */
+  /* Hide duplicate #dayVisual block on phones so #dayRouteFlow flows directly into #dayHead without double titles! */
   .editorial-page .day-visual {
-    grid-template-columns: 92px minmax(0, 1fr) !important;
-    gap: 10px !important;
-    padding: 10px !important;
-    border: 1.5px solid #141412 !important;
-    border-radius: 0 !important;
-    background: #f8f5ee !important;
-    align-items: center !important;
-  }
-  .editorial-page .day-visual .trip-photo {
-    margin: 0 !important;
-    border: 1.5px solid #141412 !important;
-    border-radius: 0 !important;
-    overflow: hidden;
-  }
-  .editorial-page .day-visual .trip-photo img {
-    width: 92px !important;
-    height: 92px !important;
-    object-fit: cover !important;
-    display: block;
-  }
-  .editorial-page .day-visual .trip-photo figcaption {
     display: none !important;
-  }
-  .editorial-page .day-visual .scene-copy h3 {
-    font-size: 15px !important;
-    margin: 2px 0 4px !important;
-    line-height: 1.3 !important;
-  }
-  .editorial-page .day-visual .scene-copy p {
-    font-size: 12px !important;
-    line-height: 1.5 !important;
-    margin: 0 0 6px !important;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .editorial-page .day-visual .experience-chips {
-    gap: 4px !important;
-  }
-  .editorial-page .day-visual .experience-chips span {
-    font-size: 10.5px !important;
-    padding: 2px 6px !important;
   }
 
   /* Mobile Map Section Toggle: avoid touch scroll trapping on map iframe */

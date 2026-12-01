@@ -133,7 +133,8 @@
     if (mapBtn) {
       mapBtn.addEventListener('click', () => {
         if (typeof setMapDay === 'function') setMapDay(di, { fromSchedule: true });
-        setMobileMapMode('map');
+        if (window.TokyoMapEngine?.setCenterMapEngine) window.TokyoMapEngine.setCenterMapEngine('overview');
+        setMobileMapMode('list');
         document.getElementById('mapSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }

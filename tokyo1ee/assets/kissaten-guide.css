@@ -1,129 +1,120 @@
-/* kissaten-guide.css — 흡연 킷사텐 & 스케치 가이드 (홍대 진·쇼와 앰버 톤) */
+/* kissaten-guide.css — 흡연 킷사텐 & 그림 그리기 가이드 (사진 중심 · 홍대 진 스타일) */
 .kis-banner {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.9fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 18px;
+  padding: 22px 24px;
   background: #161614;
   color: #f7f4ee;
-  border: 2px solid #161614;
-  box-shadow: 5px 5px 0 #d98a1c;
-  padding: 24px 24px;
-  margin-bottom: 18px;
+  border: 2px solid #141412;
+  box-shadow: 6px 6px 0 #d98a1c;
+  margin-bottom: 16px;
 }
-.kis-kicker {
-  display: inline-block;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+.kis-banner-tag {
+  font-family: 'IBM Plex Mono', 'Space Grotesk', monospace;
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #f6b84c;
+  letter-spacing: 0.1em;
+  color: #ffd07a;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 .kis-banner h3 {
   margin: 0 0 10px;
-  font-size: 20px;
-  line-height: 1.4;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.38;
   font-weight: 800;
   color: #fffdf9;
   letter-spacing: -0.02em;
 }
 .kis-banner p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: #dcd6ca;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #e4ded2;
 }
 .kis-banner strong { color: #ffd07a; }
 .kis-kit {
-  background: #22211e;
-  border: 1px solid #3c3830;
-  padding: 16px 18px;
+  background: #23221e;
+  border: 1px solid #403d35;
+  padding: 15px 16px;
 }
-.kis-kit h4 {
-  margin: 0 0 10px;
-  font-size: 13.5px;
-  font-weight: 800;
+.kis-kit > strong {
+  display: block;
+  font-size: 13px;
   color: #ffd07a;
+  margin-bottom: 8px;
 }
 .kis-kit ul {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 17px;
   display: grid;
   gap: 6px;
-}
-.kis-kit li {
-  font-size: 13px;
-  line-height: 1.55;
-  color: #e4ded2;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #e8e2d6;
 }
 .kis-kit b { color: #fff; }
 
 .kis-phrases {
-  background: #fff8e8;
-  border: 1.5px solid #161614;
+  background: #fffdf9;
+  border: 1.5px solid #141412;
   padding: 14px 16px;
   margin-bottom: 16px;
 }
 .kis-phrases-head {
-  font-size: 13px;
-  font-weight: 800;
-  color: #161614;
-  margin-bottom: 10px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 10px;
 }
-.kis-phrases-head span {
-  font-size: 11px;
-  font-weight: 600;
-  color: #8a5610;
-}
+.kis-phrases-head strong { font-size: 13.5px; color: #141412; }
+.kis-phrases-head span { font-size: 11.5px; color: #7a7366; font-weight: 700; }
 .kis-phrase-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
-.kis-phrase-pill {
+.kis-phrase-btn {
   text-align: left;
-  background: #fffdf9;
-  border: 1.5px solid #161614;
   padding: 10px 11px;
+  border: 1.5px solid #141412;
+  background: #f8f5ee;
+  color: #141412;
   display: flex;
   flex-direction: column;
   gap: 3px;
   transition: transform 0.12s, box-shadow 0.12s;
-  min-height: 44px;
+  cursor: pointer;
 }
-.kis-phrase-pill:hover {
+.kis-phrase-btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #161614;
+  box-shadow: 3px 3px 0 #141412;
+  background: #fff6e0;
 }
-.kis-phrase-pill strong { font-size: 12.5px; color: #161614; line-height: 1.35; }
-.kis-phrase-pill span { font-size: 13px; color: #9c4a12; font-weight: 700; }
-.kis-phrase-pill small { font-size: 11px; color: #5b554a; }
+.kis-phrase-btn b { font-size: 12px; font-weight: 800; line-height: 1.35; }
+.kis-phrase-btn span { font-size: 13px; font-weight: 700; color: #2b2924; }
+.kis-phrase-btn small { font-size: 11px; color: #e64227; font-weight: 700; }
 
 .kis-filters {
   display: flex;
-  gap: 7px;
   flex-wrap: wrap;
+  gap: 7px;
   margin-bottom: 16px;
 }
-.kis-chip {
-  border: 1.5px solid #161614;
-  background: #fffdf9;
-  color: #161614;
+.kis-filter {
   padding: 8px 12px;
+  min-height: 40px;
+  border: 1.5px solid #141412;
+  background: #fffdf9;
+  color: #141412;
   font-size: 12.5px;
   font-weight: 700;
-  min-height: 40px;
-  transition: all 0.12s;
+  cursor: pointer;
 }
-.kis-chip:hover { background: #fef3db; }
-.kis-chip.active {
+.kis-filter.active {
   background: #161614;
   color: #ffd07a;
-  box-shadow: 2px 2px 0 #d98a1c;
+  box-shadow: 3px 3px 0 #e64227;
 }
 
 .kis-grid {
@@ -133,82 +124,137 @@
 }
 .kis-card {
   background: #fffdf9;
-  border: 1.5px solid #161614;
-  box-shadow: 4px 4px 0 #161614;
-  padding: 18px;
+  border: 1.5px solid #141412;
+  box-shadow: 4px 4px 0 #141412;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Full-bleed atmospheric kissaten photo */
+.kis-photo-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #161614;
+  border-bottom: 1.5px solid #141412;
+  overflow: hidden;
+}
+.kis-photo-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  position: relative;
+}
+.kis-photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.kis-card:hover .kis-photo-btn img {
+  transform: scale(1.03);
+}
+.kis-photo-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  background: rgba(20, 20, 18, 0.78);
+  color: #f4f1ea;
+  border: 1px solid rgba(255, 208, 122, 0.45);
+}
+.kis-photo-wrap .kis-tier {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  box-shadow: 2px 2px 0 #141412;
+}
+.kis-photo-wrap .kis-day-pill {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  background: rgba(255, 253, 249, 0.94);
+  color: #141412;
+  border: 1.5px solid #141412;
+  padding: 3px 7px;
+}
+
+.kis-body {
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 9px;
+  flex: 1;
 }
-.kis-card.is-best {
-  border-color: #161614;
-  box-shadow: 4px 4px 0 #e64227;
-}
-.kis-card-top {
+.kis-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
-.kis-badge-smoke {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+.kis-tier {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
   background: #161614;
   color: #ffd07a;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 8px;
-  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
-}
-.kis-badge-day {
-  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  color: #e64227;
-  background: #ffece8;
-  border: 1px solid #f4b7ab;
   padding: 3px 8px;
 }
-.kis-title-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
+.kis-day-pill {
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e64227;
 }
-.kis-title-row h3 {
+.kis-name {
   margin: 0;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
-  color: #161614;
-  letter-spacing: -0.02em;
+  color: #141412;
+  line-height: 1.3;
 }
-.kis-ja {
+.kis-name small {
+  display: block;
+  margin-top: 2px;
   font-size: 12px;
-  color: #6b6459;
   font-weight: 600;
+  color: #6b665c;
 }
-.kis-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 12.5px;
-  color: #4a463f;
-  font-weight: 600;
-}
-.kis-sketch-score {
-  color: #b45309;
-  font-weight: 800;
-  font-size: 12px;
-}
-.kis-vibe {
+.kis-area {
   margin: 0;
   font-size: 12.5px;
   font-weight: 700;
-  color: #1d4ed8;
+  color: #36342f;
+}
+.kis-area span { font-weight: 500; color: #6b665c; }
+.kis-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kis-smoke {
+  font-size: 11.5px;
+  font-weight: 800;
+  background: #fff2d8;
+  color: #8a4b00;
+  border: 1px solid #d98a1c;
+  padding: 3px 8px;
+}
+.kis-sketch {
+  font-size: 11.5px;
+  font-weight: 800;
+  background: #eef6f0;
+  color: #185c42;
+  border: 1px solid #1f6f54;
+  padding: 3px 8px;
 }
 .kis-why {
   margin: 0;
@@ -216,89 +262,107 @@
   line-height: 1.65;
   color: #2c2a26;
 }
-.kis-walk {
+.kis-meta {
+  padding: 9px 11px;
   background: #f4f1ea;
-  border-left: 3px solid #161614;
-  padding: 8px 10px;
-  font-size: 12.5px;
-  color: #2b2924;
-  line-height: 1.5;
-}
-.kis-menu {
-  border-top: 1px dashed #ccc5b7;
-  padding-top: 8px;
-}
-.kis-menu strong {
-  display: block;
-  font-size: 11.5px;
-  color: #6a645a;
-  margin-bottom: 4px;
-}
-.kis-menu ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.kis-menu li {
-  background: #f9f6ef;
-  border: 1px solid #d5cec0;
-  padding: 4px 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #252420;
-}
-.kis-hours {
+  border-left: 3px solid #141412;
+  display: grid;
+  gap: 4px;
   font-size: 12px;
   line-height: 1.55;
-  color: #5b564e;
+  color: #3a3832;
 }
-.kis-hol { color: #b93822; font-weight: 600; }
+.kis-meta b { color: #141412; margin-right: 4px; }
 .kis-actions {
   margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid #e2dccf;
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 4px;
 }
-.kis-map-btn,
-.kis-jump-day {
-  flex: 1;
-  min-height: 42px;
+.kis-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 12.5px;
-  font-weight: 800;
-  padding: 8px 12px;
-  border: 1.5px solid #161614;
-  text-decoration: none !important;
-}
-.kis-map-btn {
-  background: #161614;
-  color: #fffdf9 !important;
-}
-.kis-map-btn:hover { background: #e64227; border-color: #e64227; }
-.kis-jump-day {
+  padding: 8px 11px;
+  min-height: 38px;
+  border: 1.5px solid #141412;
   background: #fffdf9;
-  color: #161614;
+  color: #141412;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
 }
-.kis-jump-day:hover { background: #f4f1ea; }
+.kis-btn.is-primary {
+  background: #161614;
+  color: #fffdf9;
+}
+.kis-btn.is-radar {
+  background: #ffefe9;
+  color: #c23018;
+  border-color: #e64227;
+}
+.kis-btn:hover {
+  background: #e64227;
+  color: #fff;
+  border-color: #141412;
+}
 
-@media (max-width: 960px) {
-  .kis-banner { grid-template-columns: 1fr; }
-  .kis-phrase-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Inline Gamdo vs Popularity Meter (reused across Kissaten, Food, Shops & Timeline!) */
+.gamdo-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 9px;
+  background: #faf7f0;
+  border: 1px solid #d8d2c5;
+  font-size: 11px;
 }
-@media (max-width: 760px) {
-  .kis-banner { padding: 18px 16px; box-shadow: 4px 4px 0 #d98a1c; }
-  .kis-banner h3 { font-size: 17px; }
-  .kis-grid { grid-template-columns: 1fr; gap: 14px; }
-  .kis-card { padding: 16px; box-shadow: 3px 3px 0 #161614; }
-  .kis-phrase-row { grid-template-columns: 1fr; }
+.gamdo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: #36342f;
+}
+.gamdo-pill i {
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+}
+.gamdo-pill.is-hip b,
+.gamdo-pill.is-hip i {
+  color: #e64227;
+}
+.gamdo-pill.is-pop b,
+.gamdo-pill.is-pop i {
+  color: #64748b;
+}
+.gamdo-verdict {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  background: #161614;
+  color: #ffd07a;
+}
+.gamdo-verdict.is-gem {
+  background: #e64227;
+  color: #fffdf9;
+}
+
+@media (max-width: 900px) {
+  .kis-banner { grid-template-columns: 1fr; padding: 18px 16px; }
+  .kis-phrase-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kis-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
   .kis-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .kis-filters::-webkit-scrollbar { display: none; }
-  .kis-chip { flex: 0 0 auto; white-space: nowrap; }
+  .kis-filter { flex: 0 0 auto; white-space: nowrap; }
+  .kis-phrase-row { grid-template-columns: 1fr; }
+  .kis-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kis-actions .is-radar { grid-column: 1 / -1; }
 }

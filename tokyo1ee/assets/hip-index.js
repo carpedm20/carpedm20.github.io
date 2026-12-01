@@ -81,16 +81,119 @@
     if (t) t.classList.toggle('active', onlyNew);
   }
 
+  // Inline Gamdo vs Popularity lookup for any place card across the site!
+  const INLINE_SCORES = [
+    { match: /트로와|trois|トロワ/i, hip: 5, pop: 3 },
+    { match: /간다 브라질|神田伯剌西爾/i, hip: 5, pop: 3 },
+    { match: /coffee shop らい|らい|라이/i, hip: 5, pop: 1 },
+    { match: /smoco|スモコ/i, hip: 4, pop: 2 },
+    { match: /뉴라이트|ニューライト/i, hip: 5, pop: 2 },
+    { match: /갤런|ギャラン/i, hip: 5, pop: 4 },
+    { match: /긴자 란즈|和蘭豆/i, hip: 5, pop: 3 },
+    { match: /코조|古城/i, hip: 5, pop: 3 },
+    { match: /샤르망|シャルマン/i, hip: 4, pop: 2 },
+    { match: /카요|カヨ/i, hip: 5, pop: 2 },
+    { match: /교에이도|共栄堂/i, hip: 5, pop: 4 },
+    { match: /마츠야|まつや/i, hip: 4, pop: 4 },
+    { match: /cloudy/i, hip: 5, pop: 2 },
+    { match: /dochaku|ドチャク/i, hip: 5, pop: 2 },
+    { match: /nui\./i, hip: 5, pop: 3 },
+    { match: /가미야|神谷バー/i, hip: 5, pop: 4 },
+    { match: /나미키|並木藪/i, hip: 4, pop: 4 },
+    { match: /madei|마데이/i, hip: 4, pop: 2 },
+    { match: /몬블랑|モンブラン/i, hip: 4, pop: 4 },
+    { match: /harmony|하모니/i, hip: 3, pop: 3 },
+    { match: /dialogue|디아로그/i, hip: 5, pop: 3 },
+    { match: /\bpath\b|패스.*도미가야|도미가야.*path/i, hip: 5, pop: 4 },
+    { match: /라 소피타|soffitta/i, hip: 4, pop: 3 },
+    { match: /cheese stand|치즈 스탠드/i, hip: 4, pop: 3 },
+    { match: /유와에루|結わえる/i, hip: 4, pop: 3 },
+    { match: /스기타|すぎ田/i, hip: 5, pop: 4 },
+    { match: /법륭사보물관|法隆寺/i, hip: 5, pop: 3 },
+    { match: /문화관광센터|구마 겐고/i, hip: 4, pop: 4 },
+    { match: /bonus track|本屋b&b|日記屋|pianola/i, hip: 5, pop: 3 },
+    { match: /ccx|noill|new york joe|jet set/i, hip: 5, pop: 2 },
+    { match: /fuglen|spbs|camelback|monocle/i, hip: 5, pop: 3 },
+    { match: /kitazawa|passage|echo records|donato/i, hip: 5, pop: 2 },
+    { match: /koncent|半月|シノノメ|leaves coffee|lucent/i, hip: 5, pop: 2 },
+    { match: /kindal|ragtag|berberjin|sullen|archive/i, hip: 4, pop: 3 },
+    { match: /yoke|niceness|bullpen|ella records|skac|cow books|salt and pepper/i, hip: 5, pop: 2 }
+  ];
+
+  const bars = (n) => '■'.repeat(n) + '□'.repeat(Math.max(0, 5 - n));
+
+  function lookupGamdo(text) {
+    if (!text) return null;
+    for (const row of INLINE_SCORES) {
+      if (row.match.test(text)) return row;
+    }
+    return null;
+  }
+
+  function gamdoHtml(score) {
+    const isGem = score.hip >= 5 && score.pop <= 3;
+    const verdict = isGem ? '🔥 숨은 감도' : score.hip >= 5 && score.pop >= 4 ? '⚡ 레전드 인기' : score.hip >= 4 && score.pop <= 2 ? '✨ 로컬 픽' : '⭐ 추천';
+    return `<div class="gamdo-inline" data-gamdo-badge="1" aria-label="감도 ${score.hip}/5, 유명도 ${score.pop}/5">
+      <span class="gamdo-pill is-hip">감도 <b>${score.hip}/5</b> <i aria-hidden="true">${bars(score.hip)}</i></span>
+      <span class="gamdo-pill is-pop">유명도 <b>${score.pop}/5</b> <i aria-hidden="true">${bars(score.pop)}</i></span>
+      <span class="gamdo-verdict ${isGem ? 'is-gem' : ''}">${verdict}</span>
+    </div>`;
+  }
+
+  function injectInlineGamdo() {
+    if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+    // 1. Restaurant cards
+    document.querySelectorAll('.restaurant-card').forEach((card) => {
+      if (card.querySelector('[data-gamdo-badge]')) return;
+      const title = card.querySelector('h3')?.textContent || '';
+      const score = lookupGamdo(title);
+      if (!score) return;
+      const anchor = card.querySelector('h3');
+      if (anchor) anchor.insertAdjacentHTML('afterend', gamdoHtml(score));
+    });
+    // 2. Shop option cards
+    document.querySelectorAll('.store-option-card').forEach((card) => {
+      if (card.querySelector('[data-gamdo-badge]')) return;
+      const title = card.querySelector('h4, strong')?.textContent || '';
+      const score = lookupGamdo(title);
+      if (!score) return;
+      const anchor = card.querySelector('h4, strong');
+      if (anchor) anchor.insertAdjacentHTML('afterend', gamdoHtml(score));
+    });
+    // 3. Timeline stops (non-transit featured places)
+    document.querySelectorAll('#timeline .stop').forEach((stop) => {
+      if (stop.querySelector('[data-gamdo-badge]')) return;
+      const title = stop.querySelector('.stop-title strong')?.textContent || '';
+      if (/이동|체크아웃|체크인|입국|인천|나리타|짐 찾기|복귀/.test(title)) return;
+      const score = lookupGamdo(title);
+      if (!score) return;
+      const anchor = stop.querySelector('.stop-title');
+      if (anchor) anchor.insertAdjacentHTML('afterend', gamdoHtml(score));
+    });
+  }
+
   function mount() {
     const box = document.getElementById('hipControls');
-    if (!box) return;
-    box.innerHTML = Object.entries(SORTS).map(([k, s]) => `<button type="button" class="smallbtn" data-hip-sort="${k}">${s.label}</button>`).join('') +
-      '<button type="button" class="smallbtn" data-hip-new>확장 옵션만</button>';
-    box.querySelectorAll('[data-hip-sort]').forEach((b) => b.addEventListener('click', () => { sortKey = b.dataset.hipSort; render(); }));
-    box.querySelector('[data-hip-new]').addEventListener('click', () => { onlyNew = !onlyNew; render(); });
-    render();
+    if (box) {
+      box.innerHTML = Object.entries(SORTS).map(([k, s]) => `<button type="button" class="smallbtn" data-hip-sort="${k}">${s.label}</button>`).join('') +
+        '<button type="button" class="smallbtn" data-hip-new>확장 옵션만</button>';
+      box.querySelectorAll('[data-hip-sort]').forEach((b) => b.addEventListener('click', () => { sortKey = b.dataset.hipSort; render(); }));
+      box.querySelector('[data-hip-new]').addEventListener('click', () => { onlyNew = !onlyNew; render(); });
+      render();
+    }
+    injectInlineGamdo();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        Promise.resolve().then(() => { queued = false; injectInlineGamdo(); });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
   }
 
   window.HIP_PLACES = PLACES;
+  window.lookupGamdo = lookupGamdo;
+  window.injectInlineGamdo = injectInlineGamdo;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
