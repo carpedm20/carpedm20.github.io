@@ -608,17 +608,17 @@ const shopClusters={
       {
         "id": "jinbocho-echo",
         "name": "ECHO RECORDS · 에코 레코드",
-        "area": "진보초 골목 · 도보 3분",
-        "tag": "재즈·월드·록 바이닐 디깅",
-        "query": "ECHO RECORDS 神保町 東京都千代田区神田神保町",
+        "area": "니시칸다 3-8-5 2F · 진보초역 도보 5분",
+        "tag": "사이키·크라우트록·월드 중고 바이닐 · 커피·맥주 카운터",
+        "query": "ECHO RECORDS 東京都千代田区西神田3-8-5",
         "source": "https://maps.google.com/?q=ECHO+RECORDS+%E7%A5%9E%E4%BF%9D%E7%94%BA"
       },
       {
         "id": "jinbocho-donato",
         "name": "Donato · 도나토 레코드",
-        "area": "진보초 · 친절한 손글씨 해설 팝",
-        "tag": "재즈·인디 LP 셀렉트",
-        "query": "Donato レコード 神保町 東京都千代田区神田神保町",
+        "area": "진보초 1-39-8 2F (2025 이전) · 14–19시 · 일 휴무",
+        "tag": "재즈·인디 LP 셀렉트 · 손글씨 해설 팝",
+        "query": "Donato レコード 東京都千代田区神田神保町1-39-8",
         "source": "https://maps.google.com/?q=Donato+%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89+%E7%A5%9E%E4%BF%9D%E7%94%BA"
       },
       {
