@@ -13,12 +13,12 @@ function context() {
   vm.runInContext(html.slice(html.indexOf('const days=['),html.indexOf('const hotels=')),ctx);
   vm.runInContext(read('assets/trip-plan.js'),ctx);
   vm.runInContext(read('assets/meal-plans.js'),ctx);
-  vm.runInContext("['test','other','akiba-culture','akiba-adult'].forEach(id=>shopClusters[id]={title:'Shops'})",ctx);
+  vm.runInContext("['test','other','jinbocho-books','shimokita-indie','okushibuya-select','harajuku-vintage','shibuya-vintage'].forEach(id=>shopClusters[id]={title:'Shops'})",ctx);
   return ctx;
 }
 test('every date and alternative route keeps two real candidates per meal',()=>{
   const ctx=context();
-  for(const shops of ['base','fashion','local','books','east']) for(const night of ['base']) {
+  for(const shops of ['base','harajuku','fashion','local','books','east']) for(const night of ['base']) {
     vm.runInContext(`planChoices.shops=${JSON.stringify(shops)};planChoices.night=${JSON.stringify(night)}`,ctx);
     for(let day=0;day<5;day++) {
       const result=JSON.parse(vm.runInContext(`JSON.stringify({plan:mealsForDay(${day}),stops:plannedDay(${day}).stops,foods:foods})`,ctx));

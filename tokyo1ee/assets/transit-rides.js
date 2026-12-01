@@ -27,7 +27,9 @@
     access:     { name: '게이세이 액세스 특급', ja: '京成アクセス特急', badge: 'KS', color: '#F06A00' },
     asakusa:    { name: '도에이 아사쿠사선',   ja: '都営浅草線',       badge: 'A',  color: '#E85298' },
     oedo:       { name: '도에이 오에도선',     ja: '都営大江戸線',     badge: 'E',  color: '#B6007A' },
+    shinjuku:   { name: '도에이 신주쿠선',     ja: '都営新宿線',       badge: 'S',  color: '#6CBB5A' },
     ginza:      { name: '도쿄메트로 긴자선',   ja: '東京メトロ銀座線', badge: 'G',  color: '#F39700' },
+    inokashira: { name: '게이오 이노카시라선', ja: '京王井の頭線',     badge: 'IN', color: '#1C539E' },
     jrsobu:     { name: 'JR 소부선 각역정차',  ja: 'JR総武線各駅停車', badge: 'JB', color: '#FFD400', dark: true },
     yurikamome: { name: '유리카모메',          ja: 'ゆりかもめ',       badge: 'U',  color: '#1C9BD6' }
   };

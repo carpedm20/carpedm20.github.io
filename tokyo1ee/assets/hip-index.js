@@ -1,52 +1,61 @@
 /*
- * hip-index.js — "유명도 vs 힙 지수" 비교 섹션
+ * hip-index.js — "유명도 vs 홍대 감도 지수" 비교 섹션
  *
- * PLACES 의 pop(유명도)·hip(힙 지수)은 1–5 주관 점수예요.
- *   pop 5 = 관광객 누구나 아는 곳 · 1 = 동네 사람·패션 피플 위주
- *   hip 5 = 홍대·연남/망원 감성으로 '아는 사람만 아는' 느낌 · 1 = 대중적
- * day: 일정상 가까운 날 (0=12/30 … 4=1/3, 'opt'=일정 밖 선택지)
- * inPlan: 이미 일정에 들어있는 곳
+ * PLACES 의 pop(유명도)·hip(감도/힙 지수)은 1–5 주관 점수예요.
+ *   pop 5 = 관광객 누구나 아는 곳 · 1 = 로컬·디자이너·크리에이터 위주
+ *   hip 5 = 홍대·연남/망원/상수 인디 감성으로 '감도 최상' · 1 = 대중적
+ * day: 일정상 가까운 날 (0=12/30 … 4=1/3, 'opt'=선택 코스)
+ * inPlan: 새 도보 루프 일정에 직접 반영된 곳
  */
 (function () {
   'use strict';
 
-  const DAY_LABEL = ['12/30 아키하바라', '12/31 코미케', '1/1 기요스미', '1/2 하라주쿠·시부야', '1/3 구라마에', '선택 코스'];
+  const DAY_LABEL = ['12/30 진보초·구라마에', '12/31 코미케·아사쿠사', '1/1 우에노·스미다', '1/2 시모키타·오쿠시부야', '1/3 아사쿠사·구라마에', '확장 코스'];
   const dayIndex = (d) => (d === 'opt' ? 5 : d);
 
   const PLACES = [
-    // --- 이미 일정에 있는 곳 (비교 기준)
-    { name: '아키하바라 라디오회관', ja: 'ラジオ会館', area: '아키하바라', day: 0, pop: 5, hip: 2, inPlan: true, why: '피규어·카드의 성지. 재밌지만 완전 관광 코스.' },
-    { name: '만다라케 컴플렉스', ja: 'まんだらけ', area: '아키하바라', day: 0, pop: 4, hip: 3, inPlan: true, why: '8층짜리 중고 만화·레트로 토이. 깊이 파면 꽤 덕후 감성.' },
-    { name: '캣스트리트', ja: 'キャットストリート', area: '하라주쿠', day: 3, pop: 5, hip: 3, inPlan: true, why: '골목 자체는 유명하지만 사이사이 편집숍이 좋아요.' },
-    { name: 'RAGTAG 하라주쿠', ja: 'ラグタグ', area: '하라주쿠', day: 3, pop: 3, hip: 3, inPlan: true, why: '디자이너 중고의 정석. 연말연시 휴업 확인 필요.' },
-    { name: 'Kindal 하라주쿠', ja: 'カインドオル', area: '하라주쿠', day: 3, pop: 3, hip: 4, inPlan: true, why: '꼼데·요지 같은 일본 디자이너 중고가 강한 곳.' },
-    { name: '댄디라이언 초콜릿 구라마에', ja: 'ダンデライオン・チョコレート', area: '구라마에', day: 4, pop: 4, hip: 3, inPlan: true, why: '창고 개조 빈투바 공장. 구라마에 대표 스폿이라 사람 많음.' },
-    { name: 'KONCENT 고마가타 본점', ja: 'KONCENT 駒形本店', area: '구라마에', day: 4, pop: 3, hip: 4, inPlan: true, why: 'h concept 직영 디자인 잡화. 문구·소품 감도 좋음.' },
+    // --- Day 1: 12/30 진보초 & 구라마에 나이트
+    { name: '🚬 간다 브라질', ja: '神田伯剌西爾', area: '진보초 고서점 거리 · 지하 1F', day: 0, pop: 3, hip: 5, inPlan: true, why: '1972년 지하 목조 킷사텐. 분연 흡연석 지류흡연 OK, 고서점 산책 뒤 첫 스케치 스폿.', addr: '千代田区神田神保町1-7 小宮山ビルB1F' },
+    { name: 'cloudy · 타코 & 내추럴 와인', ja: 'cloudy 蔵前', area: '구라마에 · APA 호텔 도보 8분', day: 0, pop: 2, hip: 5, inPlan: true, why: '2025년 10월 오픈. 공원 앞 카운터에서 즐기는 비스트로 타코와 내추럴 와인.', addr: '台東区蔵前1-4-8' },
+    { name: '🚬 Coffee Shop らい', ja: 'コーヒーショップ らい', area: '구라마에 · APA 호텔 도보 6분', day: 0, pop: 1, hip: 5, inPlan: true, why: '스테인드글라스 반지하/2층 비밀기지. 전석 지류흡연 OK, 밤엔 바 타임(17–24시).', addr: '台東区三筋2-24-10' },
+    { name: 'KITAZAWA · PASSAGE · ECHO RECORDS', ja: '神保町 古書店・レコード', area: '진보초 스즈란도리 도보 5분 루프', day: 0, pop: 3, hip: 5, inPlan: true, why: '양서·공유독립서점·재즈 바이닐 숍이 촘촘히 붙은 도쿄 지성+인디 골목.', addr: '千代田区神田神保町2-5' },
+    { name: 'Dochaku · 고민가 와인 비스트로', ja: 'Dochaku 浅草', area: '니시아사쿠사 · APA 도보 12분', day: 0, pop: 2, hip: 5, inPlan: true, why: '오래된 목조 주택 개조 3층 내추럴 와인 바. 1층 스탠딩·2층 유기농 채소 오븐요리.', addr: '台東区西浅草2-17-11' },
 
-    // --- 새로 추가한 힙한 곳 (숙소 근처 구라마에·아사쿠사)
-    { name: 'Nui. HOSTEL & BAR LOUNGE', ja: 'ヌイ ホステル', area: '구라마에 · 호텔에서 도보 5분', day: 0, pop: 3, hip: 5, why: '여행자와 동네 사람이 섞이는 1층 라운지 바. 첫날 밤이나 12/31 저녁 한잔에 딱.', addr: '台東区蔵前2-14-13' },
-    { name: 'LUCENT COFFEE', ja: 'ルーセントコーヒー', area: '구라마에', day: 2, pop: 2, hip: 4, why: '아침 7:30부터 여는 라이트 로스트 로스터리. 호텔 근처 아침 커피로.', addr: '蔵前 Lucent Coffee' },
-    { name: '菓子屋シノノメ · 喫茶半月', ja: '菓子屋シノノメ・喫茶半月', area: '구라마에역 도보 5분', day: 4, pop: 2, hip: 4, why: '시크한 2층 찻집 + 1층 과자점. 계절 슈와 스콘.', addr: '蔵前 菓子屋シノノメ' },
-    { name: 'KAWA KITCHEN', ja: 'カワキッチン', area: '구라마에 · 스미다강변', day: 4, pop: 2, hip: 4, why: '구마 겐고 디자인의 강변 카페 레스토랑. 1층은 라이프스타일 숍.', addr: '蔵前 KAWA KITCHEN' },
-    { name: 'Leaves Coffee Roasters', ja: 'リーブスコーヒー', area: '혼조 · 구라마에에서 다리 건너', day: 4, pop: 3, hip: 4, why: '로스터리 겸 커피 스탠드. 통유리 매장, 스미다강 산책 코스.', addr: '墨田区本所1-8-8' },
+    // --- Day 2: 12/31 코미케 뒤 & 아사쿠사 송년
+    { name: '🚬 긴자 란즈 본점', ja: '銀座 和蘭豆 本店', area: '긴자 7초메 · 신바시 도보 6분', day: 1, pop: 3, hip: 5, inPlan: true, why: '1972년 어른의 순킷사, 전석 지류흡연 OK. 코미케 소음 뒤 넬드립 커피와 스케치.', addr: '中央区銀座7-3-13' },
+    { name: '가미야 바 · 덴키브란', ja: '神谷バー', area: '아사쿠사 · APA 호텔 도보 10분', day: 1, pop: 4, hip: 5, inPlan: true, why: '1880년 일본 최초의 바. 식권 끊어 덴키브란+생맥주로 맞는 아사쿠사 송년의 밤.', addr: '台東区浅草1-1-1' },
+    { name: '나미키 야부소바', ja: '並木藪蕎麦', area: '아사쿠사 가미나리몬 · APA 8분', day: 1, pop: 4, hip: 4, inPlan: true, why: '에도 3대 야부소바 본산. 12/31 오미소카에 따뜻한 사케와 토시코시 소바.', addr: '台東区雷門2-11-9' },
 
-    // --- 1/2 오쿠시부야 (시부야 북쪽, 캣스트리트에서 걸어서)
-    { name: 'FUGLEN TOKYO', ja: 'フグレン トウキョウ', area: '오쿠시부야 · 도미가야', day: 3, pop: 4, hip: 4, why: '오슬로 카페의 해외 1호점. 북유럽 빈티지 가구 + 라이트 로스트.', addr: '渋谷区富ヶ谷1-16-11' },
-    { name: 'SPBS 본점', ja: 'SHIBUYA PUBLISHING & BOOKSELLERS', area: '오쿠시부야 · 가미야마초', day: 3, pop: 3, hip: 4, why: '편집부가 붙은 셀렉트 서점. 잡지·굿즈·전시.', addr: '渋谷区神山町17-3' },
-    { name: 'CAMELBACK sandwich & espresso', ja: 'キャメルバック', area: '오쿠시부야 · 가미야마초', day: 3, pop: 3, hip: 4, why: '스시 장인 출신이 만드는 계란 샌드. 작은 스탠드.', addr: '渋谷区神山町42-2' },
-    { name: 'The Monocle Shop Tokyo', ja: 'モノクル ショップ', area: '오쿠시부야', day: 3, pop: 2, hip: 4, why: '잡지 Monocle 의 편집숍. 노트·향수 콜라보.', addr: '渋谷 Monocle Shop Tokyo' },
+    // --- Day 3: 1/1 스미다강 · 우에노 건축 · 쇼와 킷사텐
+    { name: '도쿄국립박물관 법륭사보물관', ja: '法隆寺宝物館', area: '우에노 공원 · 1/1 12:00 개관', day: 2, pop: 3, hip: 5, inPlan: true, why: '다니구치 요시오 설계. 수공간과 트래버틴 빛이 압도적인 정월 건축 성지.', addr: '台東区上野公園13-9' },
+    { name: '🚬 Coffee Shop 갤런', ja: 'コーヒーショップ ギャラン', area: '우에노 · 박물관 도보 10분', day: 2, pop: 4, hip: 5, inPlan: true, why: '1977년 네온·벨벳·가요곡 전석 지류흡연 순킷사. 정월 영업 확률 높음!', addr: '台東区上野6-14-4' },
+    { name: 'Nui. HOSTEL & BAR LOUNGE', ja: 'ヌイ ホステル', area: '구라마에 · APA 호텔 도보 5분', day: 2, pop: 3, hip: 5, inPlan: true, why: '여행자와 도쿄 로컬이 섞이는 오픈 라운지 바. 1/1 밤에도 가장 힙한 아지트.', addr: '台東区蔵前2-14-13' },
+    { name: 'LUCENT COFFEE', ja: 'ルーセントコーヒー', area: '구라마에 · APA 도보 5분', day: 2, pop: 2, hip: 4, inPlan: true, why: '07:30 오픈 라이트 로스트 로스터리. 호텔 바로 앞 아침 커피 루틴.', addr: '台東区寿1-17-12' },
 
-    // --- 홍대 감성 '선택 코스' (1/2 쇼핑 대신 반나절)
-    { name: '시모키타자와 BONUS TRACK', ja: 'ボーナストラック', area: '시모키타자와 · 시부야에서 이노카시라선 4분', day: 'opt', pop: 3, hip: 5, why: '선로 부지 위 작은 상점가. 독립 서점·카페·식당. 가장 홍대(연남) 같은 곳.', addr: '世田谷区代田2-36 BONUS TRACK' },
-    { name: 'CCX kitazawa', ja: 'シーシーエックス キタザワ', area: '시모키타자와', day: 'opt', pop: 1, hip: 5, why: '아파트 한 칸에 숨은 바이어 출신 오너의 빈티지숍. 진짜 아는 사람만.', addr: '下北沢 CCX kitazawa' },
-    { name: '고엔지 빈티지 골목 (MOUSE·DECADANCE)', ja: '高円寺 古着', area: '고엔지 · JR 주오선', day: 'opt', pop: 2, hip: 5, why: '펑크·80s 감성 빈티지가 몰린 동네. 가격도 착한 편.', addr: '高円寺 古着' }
+    // --- Day 4: 1/2 시모키타자와 & 오쿠시부야 (홍대 감도 MAX)
+    { name: '🚬 카페 트로와 샹브르', ja: 'CAFE TROIS CHAMBRES', area: '시모키타자와 · 역 도보 4분', day: 3, pop: 3, hip: 5, inPlan: true, why: '★ BEST 스케치 스폿. 1980년 앤틱 우드, 전석 지류흡연 OK, 넬드립과 치즈케이크.', addr: '世田谷区代沢5-36-14' },
+    { name: '시모키타자와 BONUS TRACK', ja: 'ボーナストラック', area: '시모키타자와 · 시부야에서 4분', day: 3, pop: 3, hip: 5, inPlan: true, why: '선로 위 독립 상점가. 本屋B&B · 일기서점 · pianola records · 가장 홍대·연남 같은 곳.', addr: '世田谷区代田2-36-15' },
+    { name: 'CCX kitazawa · NOILL', ja: '下北沢 古着・アーカイブ', area: '시모키타자와 골목', day: 3, pop: 1, hip: 5, inPlan: true, why: '아파트 룸에 숨은 바이어 빈티지(CCX)와 리메이크·모드 빈티지(NOILL). 진짜 아는 사람만.', addr: '世田谷区北沢2-33-11' },
+    { name: 'PATH · 도미가야 비스트로', ja: 'PATH 富ヶ谷', area: '오쿠시부야 · FUGLEN 3분', day: 3, pop: 4, hip: 5, inPlan: true, why: '도쿄 크리에이티브 씬의 대표 비스트로 & 내추럴 와인. 료칸 체크인 전 이른 저녁.', addr: '渋谷区富ヶ谷1-44-2' },
+    { name: 'SPBS 본점 · FUGLEN · CAMELBACK', ja: '奥渋谷 カルチャー', area: '오쿠시부야 가미야마초·도미가야', day: 3, pop: 3, hip: 5, inPlan: true, why: '편집부 서점, 오슬로 커피&칵테일, 스시 장인 달걀 샌드가 도보 5분 안에!', addr: '渋谷区神山町17-3' },
+    { name: '🚬 커피전문점 샤르망 본점', ja: '珈琲専門店 シャルマン 本店', area: '오쿠시부야 · 쇼토', day: 3, pop: 2, hip: 4, inPlan: false, why: '시부야 번화가 바로 옆 고요한 전석 지류흡연 쇼와 순킷사. 오쿠시부야 스케치 쉼터.', addr: '渋谷区松濤1-29-3' },
+
+    // --- Day 5: 1/3 아사쿠사 · 구라마에 크래프트 루프
+    { name: '🚬 SMOCO & 喫茶ニューライト', ja: 'スモコ・ニューライト', area: '아사쿠사 · 료칸 도보 2–6분', day: 4, pop: 2, hip: 5, inPlan: true, why: '료칸 코앞 전석 지류흡연 킷사텐 2곳! 새벽 2:30까지 여는 SMOCO + 로큰롤 순킷사 뉴라이트.', addr: '台東区雷門2-19-11' },
+    { name: '菓子屋シノノメ · 喫茶半月', ja: '菓子屋シノノメ・喫茶半月', area: '구라마에 · 도보 루프', day: 4, pop: 2, hip: 5, inPlan: true, why: '시크한 2층 찻집과 1층 구움과자점. 제철 슈와 레어 치즈케이크 감도 최상.', addr: '台東区蔵前4-14-11' },
+    { name: 'KONCENT · Leaves Coffee Roasters', ja: 'KONCENT・リーブスコーヒー', area: '구라마에 · 스미다강변', day: 4, pop: 3, hip: 4, inPlan: true, why: 'h concept 직영 디자인 잡화 + 다리 건너 통유리 스페셜티 로스터리 산책 루프.', addr: '台東区駒形2-6-10' },
+
+    // --- 확장 코스 (1/2 동네 변경 또는 여유 시)
+    { name: 'Kindal 하라주쿠 · SULLEN TOKYO', ja: '原宿・渋谷 アーカイブ', area: '하라주쿠·신난 (1/2 하라주쿠 코스)', day: 'opt', pop: 3, hip: 4, inPlan: false, why: '꼼데·요지·마르지엘라 아카이브 빈티지 집중 코스. 시모키타 대신 선택 가능.', addr: '渋谷区神宮前4-29-3' },
+    { name: '고엔지 빈티지 골목 (MOUSE·DECADANCE)', ja: '高円寺 古着', area: '고엔지 · JR 주오선', day: 'opt', pop: 2, hip: 5, inPlan: false, why: '펑크·80s 언더그라운드 빈티지 성지. 시모키타보다 더 거친 홍대 초창기 감성.', addr: '杉並区高円寺南' },
+    { name: 'SKAC (twelvebooks · VDS)', ja: 'SKAC 亀有', area: '가메아리 · 동쪽 아트 코스', day: 'opt', pop: 1, hip: 5, inPlan: false, why: '고가 아래 아트북 서점 + 바이닐 리스닝 숍. 진짜 아는 사람만 가는 동쪽 도쿄.', addr: '葛飾区西亀有3-26-4' }
   ];
 
   const SORTS = {
-    hip:    { label: '힙한 순',       fn: (a, b) => b.hip - a.hip || a.pop - b.pop },
-    hidden: { label: '숨은 곳 순',    fn: (a, b) => (b.hip - b.pop) - (a.hip - a.pop) || b.hip - a.hip },
-    pop:    { label: '유명한 순',     fn: (a, b) => b.pop - a.pop || b.hip - a.hip },
-    day:    { label: '날짜·동선 순',  fn: (a, b) => dayIndex(a.day) - dayIndex(b.day) || b.hip - a.hip }
+    hip:    { label: '감도 높은 순',   fn: (a, b) => b.hip - a.hip || a.pop - b.pop },
+    hidden: { label: '숨은 로컬 순',   fn: (a, b) => (b.hip - b.pop) - (a.hip - a.pop) || b.hip - a.hip },
+    day:    { label: '날짜·동선 순',   fn: (a, b) => dayIndex(a.day) - dayIndex(b.day) || b.hip - a.hip },
+    pop:    { label: '유명한 순',      fn: (a, b) => b.pop - a.pop || b.hip - a.hip }
   };
 
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -60,11 +69,11 @@
     const root = document.getElementById('hipList');
     if (!root) return;
     const items = PLACES.filter((p) => !onlyNew || !p.inPlan).slice().sort(SORTS[sortKey].fn);
-    root.innerHTML = items.map((p) => `<li class="hip-item${p.inPlan ? ' in-plan' : ''}">
+    root.innerHTML = items.map((p) => `<li class="hip-item${p.inPlan ? ' in-plan' : ''}" data-mini-query="${esc(p.addr || p.ja)}" data-mini-name="${esc(p.name)}" data-mini-note="${esc(p.area)}">
       <div class="hip-head"><strong>${esc(p.name)}</strong><span class="hip-ja">${esc(p.ja)}</span>
-        <span class="hip-tag">${p.inPlan ? '일정에 있음' : 'NEW'}</span><span class="hip-day">${esc(DAY_LABEL[dayIndex(p.day)])}</span></div>
+        <span class="hip-tag">${p.inPlan ? '일정 반영됨' : '확장 옵션'}</span><span class="hip-day">${esc(DAY_LABEL[dayIndex(p.day)])}</span></div>
       <div class="hip-area">${esc(p.area)}</div>
-      <div class="hip-bars">${bar('유명도', p.pop, 'pop')}${bar('힙 지수', p.hip, 'hip')}</div>
+      <div class="hip-bars">${bar('유명도', p.pop, 'pop')}${bar('감도·힙', p.hip, 'hip')}</div>
       <p class="hip-why">${esc(p.why)} <a href="${mapLink(p)}" target="_blank" rel="noopener">지도 ↗</a></p>
     </li>`).join('');
     document.querySelectorAll('[data-hip-sort]').forEach((b) => b.classList.toggle('active', b.dataset.hipSort === sortKey));
@@ -76,7 +85,7 @@
     const box = document.getElementById('hipControls');
     if (!box) return;
     box.innerHTML = Object.entries(SORTS).map(([k, s]) => `<button type="button" class="smallbtn" data-hip-sort="${k}">${s.label}</button>`).join('') +
-      '<button type="button" class="smallbtn" data-hip-new>새로 추가한 곳만</button>';
+      '<button type="button" class="smallbtn" data-hip-new>확장 옵션만</button>';
     box.querySelectorAll('[data-hip-sort]').forEach((b) => b.addEventListener('click', () => { sortKey = b.dataset.hipSort; render(); }));
     box.querySelector('[data-hip-new]').addEventListener('click', () => { onlyNew = !onlyNew; render(); });
     render();

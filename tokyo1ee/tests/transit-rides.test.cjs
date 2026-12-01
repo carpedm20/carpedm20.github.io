@@ -13,7 +13,7 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/transit-rides.js'), 'utf8'), sandbox);
 const { renderRide, renderDayRides } = sandbox.window;
 
-const LINES = ['access', 'asakusa', 'oedo', 'ginza', 'jrsobu', 'yurikamome'];
+const LINES = ['access', 'asakusa', 'oedo', 'shinjuku', 'ginza', 'inokashira', 'jrsobu', 'yurikamome'];
 let rides = 0;
 days.forEach((day, di) => {
   day.stops.forEach((stop) => {

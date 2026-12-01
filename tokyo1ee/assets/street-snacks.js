@@ -1,178 +1,5 @@
-/* Optional snack and cafe stops are attached to the activities they are near. */
+/* Optional high-gamdo snack and cafe stops along walking routes. */
 const streetSnackStops=[
-  {
-    "id": "manneken-akihabara",
-    "day": 0,
-    "name": "마네켄 JR 아키하바라역점",
-    "query": "マネケン JR秋葉原駅店 昭和通り口 改札外",
-    "area": "아키하바라역 · 쇼와도리 출구 개찰 밖",
-    "category": "포장 간식",
-    "menu": [
-      {
-        "ko": "플레인 와플 1개",
-        "jp": "プレーンワッフル"
-      },
-      {
-        "ko": "초콜릿 와플 · 둘이 맛 비교",
-        "jp": "チョコレートワッフル"
-      }
-    ],
-    "why": "역에서 바로 사는 벨기에 와플. 바삭한 펄 슈거가 있어 편의점 디저트와 식감이 달라요. 하나씩 포장해 쇼핑 중 잠깐 멈춰 먹기 좋아요.",
-    "placementKo": "아키하바라 도착 직후, 또는 라디오회관·M’s 구경을 마치고 역으로 돌아갈 때.",
-    "walkKo": "라디오회관에서 약 4–6분 · 역 반대쪽 출구로 이동하는 지리상 예상",
-    "slot": "akihabara",
-    "source": "https://shop.jr-cross.co.jp/eki/spot/detail?code=1063370",
-    "menuSource": "https://www.manneken.co.jp/smp/menu/stand/",
-    "holidayNote": "2026.12.30 특별영업·재고는 아직 미확인. 출발 전 공식 공지를 다시 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-manneken-akihabara.webp",
-      "url": "https://www.minamoa-ekie.jp/uploaded/img/shop/main/0000000337-v.jpg?1740062127",
-      "source": "https://www.minamoa-ekie.jp/shop/?id=337",
-      "credit": "Manneken / minamoa·ekie 공식 제품 소개",
-      "width": 850,
-      "height": 850,
-      "alt": "마네켄 플레인·초콜릿 와플 공식 제품 사진 · 아키하바라 매장 사진은 아님"
-    }
-  },
-  {
-    "id": "beard-akiba",
-    "day": 0,
-    "name": "비어드파파 요도바시 Akiba점",
-    "query": "ビアードパパ ヨドバシAkiba店 東京都千代田区神田花岡町1-1",
-    "area": "아키하바라역 바로 옆 · 요도바시 1층",
-    "category": "포장 간식",
-    "menu": [
-      {
-        "ko": "커스터드 파이 슈",
-        "jp": "パイシュー（カスタード）"
-      },
-      {
-        "ko": "더 바삭한 쿠키 슈",
-        "jp": "クッキーシュー"
-      }
-    ],
-    "why": "주문 뒤 커스터드를 채우는 슈크림. 와플보다 크림이 당길 때 고르는 대안이에요. 구입한 뒤 바로 먹을 짧은 휴식용으로 골라요.",
-    "placementKo": "라디오회관·만다라케 구경을 마치고 아키하바라역으로 복귀할 때, 요도바시 쪽으로 잠깐.",
-    "walkKo": "아키하바라역 중앙 출구에서 약 1–3분 · 지리상 예상",
-    "slot": "akihabara",
-    "source": "https://www.yodobashi-akiba.com/cafe/yy_papa.html",
-    "menuSource": "https://www.yodobashi-akiba.com/cafe/yy_papa.html",
-    "holidayNote": "2026.12.30 특별영업·재고는 아직 미확인. 출발 전 공식 공지를 다시 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-beard-akiba.webp",
-      "url": "https://www.yodobashi-akiba.com/cafe/img/shop/papa_1main.jpg",
-      "source": "https://www.yodobashi-akiba.com/cafe/yy_papa.html",
-      "credit": "요도바시 Akiba 공식 · 비어드파파 메뉴",
-      "width": 290,
-      "height": 270,
-      "alt": "비어드파파 커스터드 슈크림 공식 메뉴 사진"
-    }
-  },
-  {
-    "id": "marufuku-akiba",
-    "day": 0,
-    "name": "마루후쿠 커피 요도바시 Akiba점",
-    "query": "CAFE 丸福珈琲店 ヨドバシAKIBA店 4階",
-    "area": "아키하바라 · 요도바시 4층",
-    "category": "앉아서 쉬기",
-    "menu": [
-      {
-        "ko": "따뜻한 핫케이크",
-        "jp": "ホットケーキ"
-      },
-      {
-        "ko": "마루후쿠 블렌드 커피",
-        "jp": "丸福ブレンド"
-      }
-    ],
-    "why": "공식 47석의 카페. 팬케이크와 진한 커피를 두고 쇼핑백을 내려놓기 좋아요. 역으로 돌아가기 전 30분쯤 쉬는 후보예요.",
-    "placementKo": "라디오회관·만다라케·M’s 쇼핑을 마친 뒤, 신바시·하마마쓰초 방면으로 돌아가기 전에.",
-    "walkKo": "아키하바라역 중앙 출구에서 건물까지 약 1–3분 + 4층 이동",
-    "slot": "akihabara",
-    "source": "https://www.yodobashi-akiba.com/cafe/yy_maru.html",
-    "menuSource": "https://www.yodobashi-akiba.com/cafe/yy_maru.html",
-    "holidayNote": "2026.12.30 특별영업·재고는 아직 미확인. 출발 전 공식 공지를 다시 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-marufuku-akiba.webp",
-      "url": "https://www.yodobashi-akiba.com/cafe/img/shop/maru_1main.jpg",
-      "source": "https://www.yodobashi-akiba.com/cafe/yy_maru.html",
-      "credit": "요도바시 Akiba 공식 · 마루후쿠 메뉴",
-      "width": 366,
-      "height": 270,
-      "alt": "마루후쿠 핫케이크와 커피 공식 메뉴 사진"
-    }
-  },
-  {
-    "id": "newyorkers-shimbashi",
-    "day": 0,
-    "name": "NEW YORKER’S Cafe 신바시 시오도메구치역앞점",
-    "query": "NEW YORKER’S Cafe 新橋汐留口駅前店 東京都港区新橋2-21-1",
-    "area": "신바시역 · 시오도메 출구",
-    "category": "앉아서 쉬기",
-    "menu": [
-      {
-        "ko": "따뜻한 카페라테",
-        "jp": "カフェラテ（Hot）"
-      },
-      {
-        "ko": "로열 밀크티 · 커피 대신",
-        "jp": "ロイヤルミルクティー（Hot）"
-      }
-    ],
-    "why": "신바시에서 돌아가는 길에 한 번 더 앉고 싶을 때. 공식 안내상 1층 금연석이 31석이라 1층을 골라요. 케이크는 그날 진열을 보고 추가해요.",
-    "placementKo": "아키하바라 쇼핑·저녁 뒤 신바시에서 잠깐 내려, 구라마에 숙소로 돌아가기 전에.",
-    "walkKo": "신바시역 시오도메 출구에서 약 1–2분 · 역에서 잠깐 내리는 추가 경유",
-    "slot": "return",
-    "source": "https://www.ginza-renoir.co.jp/shopsearch/shops/tokyo/minato-ku/nyc-shimbashi-shiodomeguchi-ekimae.html",
-    "menuSource": "https://www.ginza-renoir.co.jp/newyorkers/menu/",
-    "holidayNote": "2026.12.30 특별영업·재고는 아직 미확인. 출발 전 공식 공지를 다시 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-newyorkers-shimbashi.webp",
-      "url": "https://prcdn.freetls.fastly.net/release_image/19914/110/19914-110-afa662d09b635afb227e098b8f416f63-800x600.jpg",
-      "source": "https://prtimes.jp/main/html/rd/p/000000110.000019914.html",
-      "credit": "銀座ルノアール 공식 개점 자료",
-      "width": 800,
-      "height": 600,
-      "alt": "NEW YORKER’S Cafe 신바시 시오도메구치역앞점 실제 실내"
-    }
-  },
-  {
-    "id": "marion-harajuku",
-    "day": 3,
-    "name": "마리온 크레페 하라주쿠 다케시타도리점",
-    "query": "マリオンクレープ 原宿竹下通り店 東京都渋谷区神宮前1-6-15",
-    "area": "하라주쿠 · 다케시타도리",
-    "category": "포장 간식",
-    "menu": [
-      {
-        "ko": "바나나 초콜릿 크림 크레페",
-        "jp": "バナナチョコクリーム"
-      },
-      {
-        "ko": "딸기 크림 크레페",
-        "jp": "いちごクリーム"
-      }
-    ],
-    "why": "종이에 말아 주는 하라주쿠의 크레페. 빈티지 숍 구경 사이 둘이 하나를 나눠 먹기 좋아요. 사진은 바나나 초콜릿 크림이에요.",
-    "placementKo": "하라주쿠역에서 빈티지 거리로 들어가기 전, 다케시타도리 쪽을 함께 볼 때.",
-    "walkKo": "하라주쿠역에서 약 4–6분 · 캣스트리트와는 별도 짧은 우회",
-    "slot": "harajuku",
-    "source": "https://www.marion.co.jp/store/tokyo/",
-    "menuSource": "https://www.marion.co.jp/cream/",
-    "holidayNote": "2027.1.2 특별영업·재고는 아직 미확인. 출발 전 공식 공지를 다시 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-marion-harajuku.webp",
-      "url": "https://www.marion.co.jp/wp-content/uploads/2025/08/34daf0b1cf0980d77e502d8b0c179e77-1.png",
-      "source": "https://www.marion.co.jp/store/tokyo/",
-      "credit": "MARION CREPES 공식 메뉴",
-      "width": 500,
-      "height": 320,
-      "alt": "마리온 바나나 초콜릿 크림 크레페 공식 메뉴 사진"
-    },
-    "planAreas": [
-      "base"
-    ]
-  },
   {
     "id": "echire-shibuya",
     "day": 3,
@@ -241,7 +68,7 @@ const streetSnackStops=[
       "alt": "CHAVATY의 버터 스콘 공식 제품 사진"
     },
     "planAreas": [
-      "base",
+      "harajuku",
       "fashion"
     ]
   },
@@ -396,10 +223,10 @@ const streetSnackStops=[
   },
   {
     "id": "hangetsu-kuramae",
-    "day": 3,
+    "day": 4,
     "name": "킷사 한게쓰 · 喫茶半月",
     "query": "喫茶半月 東京都台東区蔵前4-14-11 103",
-    "area": "동쪽 코스 · 구라마에",
+    "area": "구라마에 · APA/KONCENT 도보 5분",
     "category": "앉아서 쉬기",
     "menu": [
       {
@@ -412,12 +239,12 @@ const streetSnackStops=[
       }
     ],
     "why": "공식적으로 디저트·음료 모두 매장 전용인 카페. 구라마에의 문구·생활도구 가게를 둘러본 뒤 접시 디저트와 커피를 두고 쉬어요.",
-    "placementKo": "동쪽 갤러리 코스 중 구라마에 카키모리·생활도구 가게 구간 뒤. SKAC만 방문하는 날에는 추가 전철 이동이 필요해요.",
+    "placementKo": "1/3 구라마에 공방·디자인 산책 루프 중간에 쉬어가기.",
     "walkKo": "구라마에역에서 공식 도보 3분 · 구라마에 구간에서만 가까움",
-    "slot": "east",
+    "slot": "kuramae",
     "source": "https://www.fromafar-tokyo.com/kissahangetsu",
     "menuSource": "https://www.fromafar-tokyo.com/kissahangetsu",
-    "holidayNote": "평소 카페 메뉴 11:30–19:00·주문 18:30까지. 2027.1.2 영업과 제철 슈 구성은 미확인, 공식 Instagram 확인.",
+    "holidayNote": "평소 11:30–19:00 · 1/3 신년 영업은 공식 인스타그램 확인.",
     "photo": {
       "src": "assets/photos/street-hangetsu-kuramae.webp",
       "url": "https://images.squarespace-cdn.com/content/v1/558645fee4b04baa0307db5e/d5d6c77c-f91f-4d3d-91d2-5f92886402f3/underimage.jpg",
@@ -426,10 +253,7 @@ const streetSnackStops=[
       "width": 1100,
       "height": 676,
       "alt": "킷사 한게쓰 공식 사진의 층 케이크·커피와 카페 내부 · 케이크 종류 미확인"
-    },
-    "planAreas": [
-      "east"
-    ]
+    }
   },
   {
     "id": "tullys-bigsight",
@@ -463,40 +287,6 @@ const streetSnackStops=[
       "height": 800,
       "credit": "TULLY’S COFFEE · 공식 메뉴 사진",
       "alt": "허니 밀크라테 · TULLY’S 공식 메뉴 사진"
-    }
-  },
-  {
-    "id": "naruto-shinbashi",
-    "day": 1,
-    "slot": "shinbashi",
-    "name": "나루토 타이야키 혼포 신바시역앞점",
-    "query": "鳴門鯛焼本舗 新橋駅前店 東京都港区新橋2-7-1",
-    "area": "신바시 · 히비야구치 쪽",
-    "category": "포장 간식",
-    "menu": [
-      {
-        "ko": "도카치 팥 타이야키",
-        "jp": "天然たいやき 十勝産小豆"
-      },
-      {
-        "ko": "나루토 긴토키 고구마 타이야키",
-        "jp": "天然たいやき 鳴門金時いも"
-      }
-    ],
-    "why": "팥과 고구마 중 한 가지씩 고르면 비교해 먹기 좋은 따뜻한 간식. 저녁 전에는 하나를 나눠 먹어도 좋아요.",
-    "placementKo": "유리카모메로 신바시 복귀 후 · 저녁 식사 전후에 짧게",
-    "walkKo": "신바시역 히비야구치 쪽으로 이동 · 유리카모메 출구와 반대편",
-    "source": "https://www.taiyaki.co.jp/shop/",
-    "menuSource": "https://www.taiyaki.co.jp/menu.html",
-    "holidayNote": "12/31 영업 확인 필요. 평소 10:00–23:00이며, 당일 마감과 품절 여부를 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-naruto-shinbashi.webp",
-      "url": "https://www.taiyaki.co.jp/images/menu_photo_01b.jpg",
-      "source": "https://www.taiyaki.co.jp/menu.html",
-      "width": 290,
-      "height": 251,
-      "credit": "鳴門鯛焼本舗 · 공식 상품 사진, 상품 부분 크롭",
-      "alt": "팥이 든 타이야키 · 나루토 타이야키 공식 상품 사진"
     }
   },
   {
@@ -535,40 +325,6 @@ const streetSnackStops=[
       "height": 646,
       "credit": "ecute / Truffle mini · 공식 상품 사진",
       "alt": "화이트 트러플 소금빵 · 에큐트 공식 매장 소개 사진"
-    }
-  },
-  {
-    "id": "tsubakiya-shinbashi",
-    "day": 1,
-    "slot": "shinbashi",
-    "name": "츠바키야 커피 신바시 사료",
-    "query": "椿屋珈琲 新橋茶寮 東京都港区新橋2-8-7",
-    "area": "신바시 · 역 서쪽",
-    "category": "앉아서 쉬기",
-    "menu": [
-      {
-        "ko": "프리미엄 홍차 시폰케이크",
-        "jp": "プレミアム紅茶シフォン"
-      },
-      {
-        "ko": "스페셜티 블렌드 커피",
-        "jp": "スペシャルティブレンド"
-      }
-    ],
-    "why": "행사 뒤 다리를 쉬게 할 클래식한 찻집. 부드러운 홍차 시폰과 커피를 고르고 다음 일정을 서두르지 않아요.",
-    "placementKo": "신바시 저녁 전후 · 숙소로 돌아가기 전 앉아서 휴식",
-    "walkKo": "JR 신바시역 히비야구치 도보 1분 · 건물 2–3층",
-    "source": "https://www.towafood-net.co.jp/shops/4000-8/",
-    "menuSource": "https://www.towafood-net.co.jp/shop/cafe/cafe_menu/",
-    "holidayNote": "12/31 영업 확인 필요. 평소 늦게까지 운영해도 연말 영업·케이크 재고·좌석은 별도로 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-tsubakiya-shinbashi.webp",
-      "url": "https://www.towafood-net.co.jp/wp-content/uploads/2023/img/cafe/cafe_menu_img9.jpg",
-      "source": "https://www.towafood-net.co.jp/shop/cafe/cafe_menu/",
-      "width": 428,
-      "height": 428,
-      "credit": "東和フードサービス / 椿屋珈琲 · 공식 메뉴 사진",
-      "alt": "프리미엄 홍차 시폰케이크 · 츠바키야 공식 메뉴 사진"
     }
   },
   {
@@ -708,159 +464,123 @@ const streetSnackStops=[
     }
   },
   {
-    "id": "kimikura-haneda",
-    "day": 4,
-    "slot": "airport",
-    "name": "일본차 기미쿠라 하네다 에어포트가든점",
-    "query": "日本茶きみくら 羽田エアポートガーデン店 東京都大田区羽田空港2-7-1",
-    "area": "하네다 T3 연결 · 에어포트가든 2층",
-    "category": "포장 간식",
+    "id": "lucent-kuramae",
+    "day": 0,
+    "slot": "kuramae-night",
+    "name": "LUCENT COFFEE · 루센트 커피",
+    "query": "LUCENT COFFEE 東京都台東区寿1-17-12",
+    "area": "구라마에 · APA 호텔 도보 5분",
+    "category": "라이트 로스트 스페셜티",
     "menu": [
       {
-        "ko": "따뜻한 호지차 라테",
-        "jp": "ほうじ茶ラテ（HOT）"
+        "ko": "핸드드립 라이트 로스트",
+        "jp": "ハンドドリップ（浅煎り）"
       },
       {
-        "ko": "오늘의 센차",
-        "jp": "本日の煎茶"
-      },
-      {
-        "ko": "말차 라테 · 호지차 대신 선택",
-        "jp": "抹茶ラテ（HOT / ICE）"
+        "ko": "라테",
+        "jp": "カフェラテ"
       }
     ],
-    "why": "마지막 간식에는 커피 대신 구수한 일본차. 호지차 라테나 담백한 센차를 골라 공항에서 천천히 마셔요.",
-    "placementKo": "T3 도착·체크인 후 여유가 있을 때 · 음료는 보안검색 전에 마시기",
-    "walkKo": "T3 2층 도착 로비 연결 통로 → 에어포트가든 2층 · 보안검색 전",
-    "source": "https://kimikura.jp/haneda/index.html",
-    "menuSource": "https://kimikura.jp/haneda/assets/pdf/menu.pdf",
-    "holidayNote": "1/3 특별영업 확인 필요. 평소 10:00–21:00·주문 마감 20:15. 실제 항공편 터미널과 보안검색 여유를 먼저 확인해요.",
-    "photo": {
-      "src": "assets/photos/street-kimikura-haneda.webp",
-      "url": "https://kimikura.jp/haneda/assets/img/home_catch_im01.jpg",
-      "source": "https://kimikura.jp/haneda/index.html",
-      "width": 800,
-      "height": 306,
-      "credit": "日本茶きみくら · 공식 매장 사진",
-      "alt": "일본차 기미쿠라 하네다 매장 카운터 · 공식 사이트 사진"
-    }
+    "why": "아침 7:30부터 여는 구라마에 라이트 로스트 로스터리. 호텔 바로 근처라 체크인 전후나 다음 날 코미케 출발 전 모닝 커피로 최고예요.",
+    "placementKo": "APA 호텔 짐 맡긴 직후, 또는 12/31·1/1 아침 산책 출발 전.",
+    "walkKo": "APA 호텔 구라마에키타에서 도보 약 5분",
+    "source": "https://www.instagram.com/lucentcoffee/",
+    "menuSource": "https://www.instagram.com/lucentcoffee/",
+    "holidayNote": "평소 07:30–17:00 · 연말연시 영업은 공식 인스타그램 확인."
   },
   {
-    "id": "benikin-haneda",
+    "id": "leaves-kuramae",
     "day": 4,
-    "slot": "airport",
-    "name": "과일 사탕 베니킨 · 紅金",
-    "query": "紅金 羽田エアポートガーデン店 東京都大田区羽田空港2-7-1",
-    "area": "하네다 T3 연결 · 에어포트가든 2층",
-    "category": "포장 간식",
+    "slot": "kuramae",
+    "name": "Leaves Coffee Roasters · 리브스 커피",
+    "query": "Leaves Coffee Roasters 東京都墨田区本所1-8-8",
+    "area": "혼조 · 구라마에에서 우마야바시 다리 건너",
+    "category": "로스터리 커피 스탠드",
     "menu": [
       {
-        "ko": "과일 사탕 꼬치 · 당일 과일 선택",
-        "jp": "フルーツ飴"
+        "ko": "싱글 오리진 필터 커피",
+        "jp": "フィルターコーヒー"
       },
       {
-        "ko": "딸기 사탕 · 판매 여부 확인",
-        "jp": "いちご飴"
+        "ko": "에스프레소 토닉",
+        "jp": "エスプレッソトニック"
       }
     ],
-    "why": "바삭한 사탕 코팅과 과일을 함께 먹는 마지막 한입. 둘이 한 꼬치부터 나눠 먹고 식사와 겹치지 않게 가볍게 골라요.",
-    "placementKo": "공항 연결 상가를 둘러볼 때 · 식사 뒤 작은 간식으로",
-    "walkKo": "T3 2층 연결 통로 → 에어포트가든 2층 재팬 프로므나드 · 보안검색 전",
-    "source": "https://www.shopping-sumitomo-rd.com/haneda/shop/detail611/",
-    "menuSource": "https://prtimes.jp/main/html/rd/p/000000013.000133868.html",
-    "holidayNote": "1/3 특별영업 확인 필요. 평소 일요일 10:00–21:00. 과일 종류·판매 메뉴는 계절과 당일 재고에 따라 달라져요.",
-    "photo": {
-      "src": "assets/photos/street-benikin-haneda.webp",
-      "url": "https://prcdn.freetls.fastly.net/release_image/133868/13/133868-13-2889d9915c1bf2b8599593602e3b5e23-3900x2600.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
-      "source": "https://prtimes.jp/main/html/rd/p/000000013.000133868.html",
-      "width": 800,
-      "height": 533,
-      "credit": "株式会社弁才天 / 紅金 · 공식 보도자료 상품 사진",
-      "alt": "딸기 꼬치와 과일 사탕 · 紅金 공식 보도자료 사진"
-    }
+    "why": "스미다강 다리 하나 건너면 나오는 통유리 로스터리. 1/3 마지막 날 구라마에 루프 산책에 강바람과 스페셜티 커피를 더해요.",
+    "placementKo": "1/3 구라마에 디자인 산책 중 스미다강 건너 살짝 확장할 때.",
+    "walkKo": "KONCENT·구라마에역에서 도보 약 7분",
+    "source": "https://leavescoffee.jp/",
+    "menuSource": "https://leavescoffee.jp/",
+    "holidayNote": "평소 주말 중심 영업 · 1/3 영업 일정은 공식 인스타그램 확인."
   },
   {
-    "id": "suisen-haneda",
-    "day": 4,
-    "slot": "airport",
-    "name": "교토 사료 스이센 하네다점",
-    "query": "京都 茶寮翠泉 羽田エアポートガーデン店",
-    "area": "하네다 T3 연결 · 에어포트가든 2층",
-    "category": "앉아서 쉬기",
+    "id": "camelback-okushibuya",
+    "day": 3,
+    "slot": "okushibuya",
+    "planAreas": [
+      "base",
+      "harajuku"
+    ],
+    "name": "CAMELBACK sandwich & espresso",
+    "query": "CAMELBACK sandwich & espresso 東京都渋谷区神山町42-2",
+    "area": "오쿠시부야 · 가미야마초",
+    "category": "테이크아웃 샌드 · 커피",
     "menu": [
       {
-        "ko": "진한 말차 수제 와라비모치 · 차 포함",
-        "jp": "手づくりわらび餅 お濃い抹茶（お茶付き）"
+        "ko": "스시 장인의 달걀 샌드",
+        "jp": "すしやの玉子サンド"
       },
       {
-        "ko": "따뜻한 말차 와라비모치 · 차 포함",
-        "jp": "出来立て温わらび餅 お濃い抹茶"
-      },
-      {
-        "ko": "진한 말차 파르페 · 와라비모치 대신",
-        "jp": "翠泉パフェ お濃い抹茶"
+        "ko": "라테 / 에스프레소",
+        "jp": "カフェラテ"
       }
     ],
-    "why": "탑승 전 앉아서 말차와 와라비모치를 즐기는 선택지. 차가 함께 나오는 메뉴라 다른 디저트나 음료를 많이 추가하지 않아도 좋아요.",
-    "placementKo": "T3 체크인 뒤 충분한 시간이 남을 때 · Starry Cafe와 둘 중 하나 선택",
-    "walkKo": "T3 2층 연결 통로 → 에어포트가든 2층 · 보안검색 전",
-    "source": "https://saryo-suisen.com/shop/haneda/",
-    "menuSource": "https://saryo-suisen.com/shop/haneda/",
-    "holidayNote": "1/3 특별영업 확인 필요. 평소 10:00–21:00·주문 마감 20:15. 예약을 받지 않아 현장 대기를 보고 결정해요.",
-    "photo": {
-      "src": "assets/photos/street-suisen-haneda.webp",
-      "url": "https://saryo-suisen.com/cms/wp-content/uploads/2024/01/ssag-smw.jpg",
-      "source": "https://saryo-suisen.com/shop/haneda/",
-      "width": 346,
-      "height": 275,
-      "credit": "京都 茶寮翠泉 · 공식 메뉴 사진",
-      "alt": "말차 수제 와라비모치와 차 · 사료 스이센 공식 메뉴 사진"
-    }
+    "why": "전직 스시 셰프가 만드는 촉촉한 달걀 샌드와 진한 에스프레소. 오쿠시부야 골목 걸으며 둘이 반씩 나눠 먹기 딱 좋아요.",
+    "placementKo": "1/2 오쿠시부야 SPBS · FUGLEN 산책 중 가볍게 당 충전.",
+    "walkKo": "FUGLEN 도쿄에서 도보 약 3분",
+    "source": "https://camelback.tokyo/",
+    "menuSource": "https://camelback.tokyo/",
+    "holidayNote": "1/2 신년 영업 여부는 공식 인스타그램 확인."
   },
   {
-    "id": "starry-haneda",
-    "day": 4,
-    "slot": "airport",
-    "name": "PLANETARIUM Starry Cafe",
-    "query": "PLANETARIUM Starry Cafe 羽田空港 第3ターミナル 5階",
-    "area": "하네다 T3 · 5층 TOKYO POPTOWN",
-    "category": "앉아서 쉬기",
+    "id": "fuglen-okushibuya",
+    "day": 3,
+    "slot": "okushibuya",
+    "planAreas": [
+      "base",
+      "harajuku"
+    ],
+    "name": "FUGLEN TOKYO · 푸글렌 도쿄",
+    "query": "FUGLEN TOKYO 東京都渋谷区富ヶ谷1-16-11",
+    "area": "오쿠시부야 · 도미가야",
+    "category": "노르딕 커피 & 칵테일 바",
     "menu": [
       {
-        "ko": "따뜻한 커피",
-        "jp": "コーヒー"
+        "ko": "오늘의 노르딕 드립",
+        "jp": "トゥデイズコーヒー"
       },
       {
-        "ko": "홍차",
-        "jp": "紅茶"
+        "ko": "저녁 칵테일",
+        "jp": "カクテル"
       }
     ],
-    "why": "별을 보는 공간에서 쉬고 싶을 때 고르는 공항 카페. 플라네타륨은 별도 입장료와 1인 1음료가 필요해요.",
-    "placementKo": "T3 체크인 후 · 보안검색 시간을 넉넉히 남기고 스이센과 둘 중 하나 선택",
-    "walkKo": "T3 5층 TOKYO POPTOWN · 출발 로비 위층, 보안검색 전",
-    "source": "https://tokyo-haneda.com/shop_and_dine/detail/tenant_00050.html",
-    "menuSource": "https://tokyo-haneda.com/shop_and_dine/detail/tenant_00050.html",
-    "holidayNote": "1/3 영업·상영시간 확인 필요. 평소 카페 09:00–22:30, 플라네타륨 11:00부터. 만석이거나 시간이 촉박하면 생략해요.",
-    "photo": {
-      "src": "assets/photos/street-starry-haneda.webp",
-      "url": "https://tokyo-haneda.com/site_resource/shop_and_dine/img/00050/shop/1.png",
-      "source": "https://tokyo-haneda.com/shop_and_dine/detail/tenant_00050.html",
-      "width": 690,
-      "height": 424,
-      "credit": "Haneda Airport / Tokyo International Air Terminal · 공식 매장 사진",
-      "alt": "PLANETARIUM Starry Cafe 입구와 내부 · 하네다 공항 공식 사진"
-    }
+    "why": "오슬로 빈티지 가구로 채워진 도쿄 감도 카페의 상징. 해 질 녘엔 칵테일 바로 바뀌어 저녁 전 한 잔 하기도 좋아요.",
+    "placementKo": "1/2 시모키타자와 → 오쿠시부야 복귀 후 PATH 저녁 전후.",
+    "walkKo": "PATH에서 도보 3분 · 시부야역 도보 12분",
+    "source": "https://fuglentokyo.com/",
+    "menuSource": "https://fuglentokyo.com/",
+    "holidayNote": "연초 단축·휴무 여부는 공식 인스타그램 확인."
   }
 ];
 for(const snack of streetSnackStops){
   if(snack.photo)tripPhotos['street-'+snack.id]={...snack.photo,title:snack.name,caption:snack.photo.alt};
 }
 function streetSnacksForDay(){
-  const plan=day===3?planChoices.shops:day===4?planChoices.night:'base';
+  const plan=day===3?planChoices.shops:'base';
   return streetSnackStops.filter(s=>s.day===day&&(!s.planAreas||s.planAreas.includes(plan)));
 }
 function streetSnackStopIndex(snack,stops){
-  const clusterBySlot={akihabara:'akiba-culture',harajuku:'harajuku-vintage',shibuya:'shibuya-vintage',aoyama:'aoyama-design',hatagaya:'hatagaya-local',ebisu:'ebisu-books',east:'east-art'};
+  const clusterBySlot={jinbocho:'jinbocho-books',harajuku:'harajuku-vintage',shibuya:'shibuya-vintage',okushibuya:'okushibuya-select',shimokita:'shimokita-indie',aoyama:'aoyama-design',hatagaya:'hatagaya-local',ebisu:'ebisu-books',east:'east-art'};
   const cluster=clusterBySlot[snack.slot];
   let index=cluster?stops.findIndex(s=>s.shopCluster===cluster):-1;
   if(index>=0)return index;
@@ -869,13 +589,13 @@ function streetSnackStopIndex(snack,stops){
     if(index>=0)return index;
   }
   const match={
-    bigsight:s=>s.title.includes('코미케 자유 탐방'),
-    shinbashi:s=>s.foodId==='kushikatsu-tanaka-shimbashi',
+    'kuramae-night':s=>s.foodId==='cloudy-kuramae'||s.title.includes('구라마에'),
+    bigsight:s=>s.title.includes('코미케'),
+    shinbashi:s=>s.title.includes('신바시')||s.title.includes('긴자'),
     kiyosumi:s=>s.title.includes('강변 산책'),
-    shiodome:s=>s.title.includes('시오도메로 이동'),
-    shibuya:s=>s.foodId==='kirin-shibuya',
-    airport:s=>s.title.includes('하네다공항 이동'),
-    gotanda:s=>s.title.includes('플리마켓')
+    shiodome:s=>s.title.includes('점심'),
+    shibuya:s=>s.foodId==='path-tomigaya'||s.title.includes('저녁'),
+    kuramae:s=>s.title.includes('구라마에')&&!s.title.includes('점심')
   }[snack.slot];
   if(match)index=stops.findIndex(match);
   return index>=0?index:stops.length-1;
@@ -885,12 +605,12 @@ function renderStreetSnackStops(stop,index,stops){
   if(!picks.length)return '';
   const esc=photoEscape;
   return `<section class="street-snack-options" aria-label="${esc(stop.title)} 근처 간식·카페">
-    <header class="street-snack-heading"><h4>이 근처에서 간식 · 잠깐 쉬어가기</h4><p>배와 시간에 맞춰 한 곳만 골라도 좋아요. 메뉴와 이용 방식으로 비교해요.</p></header>
+    <header class="street-snack-heading"><h4>이 근처에서 커피 · 잠깐 쉬어가기</h4><p>동선 안에서 들르기 좋은 곳만 남겼어요.</p></header>
     <div class="street-snack-grid">${picks.map(snack=>`<article class="street-snack-card" data-mini-query="${esc(snack.query)}" data-mini-name="${esc(snack.name)}" data-mini-note="${esc(snack.area)}">
-      ${(cafeMenuPhotos[snack.id]||[]).some(photo=>photo.src===snack.photo.src)?'':`<button type="button" class="street-snack-photo" data-photo="street-${snack.id}" aria-label="${esc(snack.name)} 사진 크게 보기"><img src="${esc(snack.photo.src)}" width="${snack.photo.width}" height="${snack.photo.height}" loading="lazy" decoding="async" alt="${esc(snack.photo.alt)}"><span aria-hidden="true">⤢</span></button>`}
+      ${snack.photo&&!(typeof cafeMenuPhotos!=='undefined'&&(cafeMenuPhotos[snack.id]||[]).some(photo=>photo.src===snack.photo.src))?`<button type="button" class="street-snack-photo" data-photo="street-${snack.id}" aria-label="${esc(snack.name)} 사진 크게 보기"><img src="${snack.photo.src}" width="${snack.photo.width}" height="${snack.photo.height}" loading="lazy" decoding="async" alt="${esc(snack.photo.alt)}"><span aria-hidden="true">⤢</span></button>`:''}
       <div class="street-snack-copy"><span class="street-snack-mode">${esc(snack.category)} · ${esc(snack.area)}</span><h5>${esc(snack.name)}</h5>
       <p class="street-snack-placement">${esc(snack.placementKo)}<small>${esc(snack.walkKo)}</small></p>
-      <ul>${snack.menu.map(m=>`<li><strong>${esc(m.ko)}</strong><span lang="ja">${esc(m.jp)}</span></li>`).join('')}</ul>${renderCafeMenuPhotos(snack)}
+      <ul>${snack.menu.map(m=>`<li><strong>${esc(m.ko)}</strong><span lang="ja">${esc(m.jp)}</span></li>`).join('')}</ul>${typeof renderCafeMenuPhotos==='function'?renderCafeMenuPhotos(snack):''}
       <p>${esc(snack.why)}</p><p class="street-snack-holiday">${esc(snack.holidayNote)}</p>
       <div class="street-snack-links"><a href="${maps(snack.query)}" target="_blank" rel="noopener noreferrer">위치 ↗</a><a href="${esc(snack.source)}" target="_blank" rel="noopener noreferrer">매장 안내 ↗</a>${snack.menuSource&&snack.menuSource!==snack.source?`<a href="${esc(snack.menuSource)}" target="_blank" rel="noopener noreferrer">메뉴 ↗</a>`:''}</div>
       </div></article>`).join('')}</div></section>`;

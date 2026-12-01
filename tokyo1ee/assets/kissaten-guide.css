@@ -1,0 +1,304 @@
+/* kissaten-guide.css — 흡연 킷사텐 & 스케치 가이드 (홍대 진·쇼와 앰버 톤) */
+.kis-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.9fr);
+  gap: 18px;
+  background: #161614;
+  color: #f7f4ee;
+  border: 2px solid #161614;
+  box-shadow: 5px 5px 0 #d98a1c;
+  padding: 24px 24px;
+  margin-bottom: 18px;
+}
+.kis-kicker {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #f6b84c;
+  margin-bottom: 8px;
+}
+.kis-banner h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 800;
+  color: #fffdf9;
+  letter-spacing: -0.02em;
+}
+.kis-banner p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #dcd6ca;
+}
+.kis-banner strong { color: #ffd07a; }
+.kis-kit {
+  background: #22211e;
+  border: 1px solid #3c3830;
+  padding: 16px 18px;
+}
+.kis-kit h4 {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffd07a;
+}
+.kis-kit ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+.kis-kit li {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #e4ded2;
+}
+.kis-kit b { color: #fff; }
+
+.kis-phrases {
+  background: #fff8e8;
+  border: 1.5px solid #161614;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.kis-phrases-head {
+  font-size: 13px;
+  font-weight: 800;
+  color: #161614;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.kis-phrases-head span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a5610;
+}
+.kis-phrase-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.kis-phrase-pill {
+  text-align: left;
+  background: #fffdf9;
+  border: 1.5px solid #161614;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: transform 0.12s, box-shadow 0.12s;
+  min-height: 44px;
+}
+.kis-phrase-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #161614;
+}
+.kis-phrase-pill strong { font-size: 12.5px; color: #161614; line-height: 1.35; }
+.kis-phrase-pill span { font-size: 13px; color: #9c4a12; font-weight: 700; }
+.kis-phrase-pill small { font-size: 11px; color: #5b554a; }
+
+.kis-filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.kis-chip {
+  border: 1.5px solid #161614;
+  background: #fffdf9;
+  color: #161614;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 40px;
+  transition: all 0.12s;
+}
+.kis-chip:hover { background: #fef3db; }
+.kis-chip.active {
+  background: #161614;
+  color: #ffd07a;
+  box-shadow: 2px 2px 0 #d98a1c;
+}
+
+.kis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.kis-card {
+  background: #fffdf9;
+  border: 1.5px solid #161614;
+  box-shadow: 4px 4px 0 #161614;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.kis-card.is-best {
+  border-color: #161614;
+  box-shadow: 4px 4px 0 #e64227;
+}
+.kis-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kis-badge-smoke {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #161614;
+  color: #ffd07a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 8px;
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+}
+.kis-badge-day {
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e64227;
+  background: #ffece8;
+  border: 1px solid #f4b7ab;
+  padding: 3px 8px;
+}
+.kis-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kis-title-row h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #161614;
+  letter-spacing: -0.02em;
+}
+.kis-ja {
+  font-size: 12px;
+  color: #6b6459;
+  font-weight: 600;
+}
+.kis-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #4a463f;
+  font-weight: 600;
+}
+.kis-sketch-score {
+  color: #b45309;
+  font-weight: 800;
+  font-size: 12px;
+}
+.kis-vibe {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+.kis-why {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #2c2a26;
+}
+.kis-walk {
+  background: #f4f1ea;
+  border-left: 3px solid #161614;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  color: #2b2924;
+  line-height: 1.5;
+}
+.kis-menu {
+  border-top: 1px dashed #ccc5b7;
+  padding-top: 8px;
+}
+.kis-menu strong {
+  display: block;
+  font-size: 11.5px;
+  color: #6a645a;
+  margin-bottom: 4px;
+}
+.kis-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kis-menu li {
+  background: #f9f6ef;
+  border: 1px solid #d5cec0;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #252420;
+}
+.kis-hours {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5b564e;
+}
+.kis-hol { color: #b93822; font-weight: 600; }
+.kis-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #e2dccf;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kis-map-btn,
+.kis-jump-day {
+  flex: 1;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 8px 12px;
+  border: 1.5px solid #161614;
+  text-decoration: none !important;
+}
+.kis-map-btn {
+  background: #161614;
+  color: #fffdf9 !important;
+}
+.kis-map-btn:hover { background: #e64227; border-color: #e64227; }
+.kis-jump-day {
+  background: #fffdf9;
+  color: #161614;
+}
+.kis-jump-day:hover { background: #f4f1ea; }
+
+@media (max-width: 960px) {
+  .kis-banner { grid-template-columns: 1fr; }
+  .kis-phrase-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .kis-banner { padding: 18px 16px; box-shadow: 4px 4px 0 #d98a1c; }
+  .kis-banner h3 { font-size: 17px; }
+  .kis-grid { grid-template-columns: 1fr; gap: 14px; }
+  .kis-card { padding: 16px; box-shadow: 3px 3px 0 #161614; }
+  .kis-phrase-row { grid-template-columns: 1fr; }
+  .kis-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .kis-filters::-webkit-scrollbar { display: none; }
+  .kis-chip { flex: 0 0 auto; white-space: nowrap; }
+}

@@ -1,6 +1,6 @@
 /* User-suggested horse culture stops. Sources checked 2026-11-04. */
 const horseCafe = {
-  id: 'bafunyasai-omotesando', day: 3, slot: 'harajuku', planAreas: ['base', 'fashion'],
+  id: 'bafunyasai-omotesando', day: 3, slot: 'harajuku', planAreas: ['harajuku', 'fashion'],
   name: 'BAFUNYASAI TCC CAFE · 말 콘셉트 카페',
   query: 'BafunYasai TCC CAFE 東京都渋谷区神宮前5-12-8 神宮前HAMAYAビル 2F',
   area: '하라주쿠·오모테산도 · 진구마에 5-12-8 · 2층', category: '앉아서 · 말 문화 · 30–45분',

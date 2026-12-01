@@ -581,6 +581,177 @@ const shopClusters={
         "source": "https://fromafar.stores.jp/about"
       }
     ]
+  },
+  "jinbocho-books": {
+    "id": "jinbocho-books",
+    "title": "진보초 고서점 · 바이닐 · 인쇄물 골목",
+    "area": "진보초 스즈란도리 · 야스쿠니도리 · 도보 5–8분 루프",
+    "note": "호텔(APA 구라마에)에서 18분 컷. 관광지 아키하바라 대신 감도 높은 도쿄 고서점·독립서점·바이닐 숍을 걸어서 돌아요. 12/30 연말 단축 영업은 방문 전 확인하고, 원하면 도보 12분 거리의 만다라케 컴플렉스도 이을 수 있어요.",
+    "stores": [
+      {
+        "id": "jinbocho-kitazawa",
+        "name": "KITAZAWA BOOKSTORE · 기타자와 서점",
+        "area": "진보초 2-5 · 2층 · 초록 문",
+        "tag": "양서·빈티지 페이퍼백·아트북",
+        "query": "北沢書店 東京都千代田区神田神保町2-5 北沢ビル2F",
+        "source": "https://www.kitazawa.co.jp/",
+        "photo": "discover-cow"
+      },
+      {
+        "id": "jinbocho-passage",
+        "name": "PASSAGE by ALL REVIEWS",
+        "area": "스즈란도리 · 진보초 1-15-3",
+        "tag": "공유형 독립서점 · 큐레이션 책장",
+        "query": "PASSAGE by ALL REVIEWS 東京都千代田区神田神保町1-15-3",
+        "source": "https://passage.allreviews.jp/"
+      },
+      {
+        "id": "jinbocho-echo",
+        "name": "ECHO RECORDS · 에코 레코드",
+        "area": "진보초 골목 · 도보 3분",
+        "tag": "재즈·월드·록 바이닐 디깅",
+        "query": "ECHO RECORDS 神保町 東京都千代田区神田神保町",
+        "source": "https://maps.google.com/?q=ECHO+RECORDS+%E7%A5%9E%E4%BF%9D%E7%94%BA"
+      },
+      {
+        "id": "jinbocho-donato",
+        "name": "Donato · 도나토 레코드",
+        "area": "진보초 · 친절한 손글씨 해설 팝",
+        "tag": "재즈·인디 LP 셀렉트",
+        "query": "Donato レコード 神保町 東京都千代田区神田神保町",
+        "source": "https://maps.google.com/?q=Donato+%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89+%E7%A5%9E%E4%BF%9D%E7%94%BA"
+      },
+      {
+        "id": "jinbocho-mandarake-opt",
+        "name": "만다라케 컴플렉스 (선택 · 도보 12분)",
+        "area": "소토칸다 3-11-12 · 아키바 북쪽",
+        "tag": "빈티지 만화·인쇄물·레트로 토이",
+        "query": "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
+        "source": "https://www.mandarake.co.jp/dir/cmp/",
+        "photo": "mandarake"
+      }
+    ]
+  },
+  "shimokita-indie": {
+    "id": "shimokita-indie",
+    "title": "시모키타자와 · 홍대·연남 감성 풀코스",
+    "area": "BONUS TRACK · 동쪽/남서쪽 빈티지·바이닐 골목",
+    "note": "도쿄에서 가장 홍대·연남 감성이 짙은 동네! 선로 위 산책로 BONUS TRACK에서 독립서점·카세트·레코드를 구경하고, 골목 빈티지를 돌아본 뒤 바로 옆 트로와 샹브르에서 담배 피우며 스케치하는 완벽한 도보 루프예요.",
+    "stores": [
+      {
+        "id": "shimokita-bonus-track",
+        "name": "BONUS TRACK · 보너스 트랙",
+        "area": "세타가야구 다이타 2-36 · 선로 산책로",
+        "tag": "독립서점·갤러리·로컬 상점가",
+        "query": "BONUS TRACK 東京都世田谷区代田2-36-15",
+        "source": "https://bonus-track.net/"
+      },
+      {
+        "id": "shimokita-bb",
+        "name": "本屋 B&B · 서점 B&B",
+        "area": "BONUS TRACK 2층",
+        "tag": "맥주 마시며 책 고르는 독립서점",
+        "query": "本屋B&B 東京都世田谷区代田2-36-15 BONUS TRACK 2F",
+        "source": "https://bookandbeer.com/"
+      },
+      {
+        "id": "shimokita-pianola",
+        "name": "pianola records · 피아놀라 레코드",
+        "area": "BONUS TRACK 안",
+        "tag": "인디 LP·카세트·자체 레이블",
+        "query": "pianola records 東京都世田谷区代田2-36-15 BONUS TRACK",
+        "source": "https://pianola-records.com/"
+      },
+      {
+        "id": "shimokita-tsukihi",
+        "name": "日記屋 月日 · 일기 전문 서점",
+        "area": "BONUS TRACK 안",
+        "tag": "일기책·진(ZINE)·문구",
+        "query": "日記屋 月日 東京都世田谷区代田2-36-15 BONUS TRACK",
+        "source": "https://tsukihi.stores.jp/"
+      },
+      {
+        "id": "shimokita-ccx",
+        "name": "CCX kitazawa",
+        "area": "시모키타자와 아파트 룸",
+        "tag": "감도 5/5 · 숨은 아카이브 빈티지",
+        "query": "CCX kitazawa 下北沢 東京都世田谷区北沢",
+        "source": "https://maps.google.com/?q=CCX+kitazawa+%E4%B8%8B%E5%8C%97%E6%B2%A2"
+      },
+      {
+        "id": "shimokita-noill",
+        "name": "NOILL · 노일",
+        "area": "시모키타자와 골목",
+        "tag": "리메이크·모드·유니크 빈티지",
+        "query": "NOILL 下北沢 東京都世田谷区北沢2-33-11",
+        "source": "https://maps.google.com/?q=NOILL+%E4%B8%8B%E5%8C%97%E6%B2%A2"
+      },
+      {
+        "id": "shimokita-nyjoe",
+        "name": "NEW YORK JOE EXCHANGE",
+        "area": "기타자와 3-26-4 · 옛 목욕탕 개조",
+        "tag": "목욕탕 빈티지 · 빠른 회전율",
+        "query": "NEW YORK JOE EXCHANGE 下北沢 東京都世田谷区北沢3-26-4",
+        "source": "https://newyorkjoeexchange.com/"
+      },
+      {
+        "id": "shimokita-jetset",
+        "name": "JET SET / Flash Disc Ranch",
+        "area": "시모키타자와 역 도보 4분",
+        "tag": "인디·얼터너티브·중고 바이닐",
+        "query": "JET SET 下北沢 東京都世田谷区北沢2-33-12",
+        "source": "https://www.jetsetrecords.net/"
+      }
+    ]
+  },
+  "okushibuya-select": {
+    "id": "okushibuya-select",
+    "title": "오쿠시부야 · 도미가야·가미야마초 산책",
+    "area": "시부야 서북쪽 · 이노카시라선 신센역/시부야역 도보권",
+    "note": "시모키타자와에서 시부야로 돌아오며 들르는 어른의 홍대·연남 골목! 서점·커피·빈티지·흡연 킷사텐(샤르망)과 저녁 비스트로가 도보 5–8분 안에 촘촘하게 모여 있어 료칸 체크인 전 동선이 매끄러워요.",
+    "stores": [
+      {
+        "id": "okushibuya-spbs",
+        "name": "SPBS 본점 · SHIBUYA PUBLISHING & BOOKSELLERS",
+        "area": "가미야마초 17-3",
+        "tag": "편집부 겸 셀렉트 서점·잡지·굿즈",
+        "query": "SPBS 本店 東京都渋谷区神山町17-3",
+        "source": "https://www.shibuyabooks.co.jp/"
+      },
+      {
+        "id": "okushibuya-fuglen",
+        "name": "FUGLEN TOKYO · 푸글렌 도쿄",
+        "area": "도미가야 1-16-11",
+        "tag": "오슬로 커피·북유럽 빈티지·칵테일",
+        "query": "FUGLEN TOKYO 東京都渋谷区富ヶ谷1-16-11",
+        "source": "https://fuglentokyo.com/"
+      },
+      {
+        "id": "okushibuya-monocle",
+        "name": "The Monocle Shop Tokyo",
+        "area": "도미가야 1-19-2",
+        "tag": "잡지 모노클 편집숍·노트·향수",
+        "query": "The Monocle Shop Tokyo 東京都渋谷区富ヶ谷1-19-2",
+        "source": "https://monocle.com/shop/"
+      },
+      {
+        "id": "okushibuya-camelback",
+        "name": "CAMELBACK sandwich & espresso",
+        "area": "가미야마초 42-2",
+        "tag": "스시 장인의 달걀 샌드·에스프레소",
+        "query": "CAMELBACK sandwich & espresso 東京都渋谷区神山町42-2",
+        "source": "https://camelback.tokyo/"
+      },
+      {
+        "id": "okushibuya-kindal-jinnan",
+        "name": "Kindal 시부야 신난 · 디자이너 아카이브",
+        "area": "신난 1-18-2 · 3F (KLD 4F 같은 건물)",
+        "tag": "꼼데·요지·마르지엘라 중고",
+        "query": "Kindal 渋谷神南 東京都渋谷区神南1-18-2 フレーム神南坂3F",
+        "source": "https://www.kind.co.jp/shop/jinnan/",
+        "photo": "kindal-racks"
+      }
+    ]
   }
 };
 const shopMoodExtraItems=[
@@ -635,4 +806,4 @@ const shopMoodExtraItems=[
     "check": "공식 온라인/룩북 사진 · 시부야 매장 재고 미확인"
   }
 ];
-function shopClustersForPlan(id){return ({base:['harajuku-vintage','shibuya-vintage'],fashion:['aoyama-design'],local:['hatagaya-local'],books:['ebisu-books'],east:['east-art']})[id]||['harajuku-vintage','shibuya-vintage']}
+function shopClustersForPlan(id){return ({base:['shimokita-indie','okushibuya-select'],harajuku:['harajuku-vintage','shibuya-vintage'],fashion:['aoyama-design'],local:['hatagaya-local'],books:['ebisu-books'],east:['east-art']})[id]||['shimokita-indie','okushibuya-select']}
