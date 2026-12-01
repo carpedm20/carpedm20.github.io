@@ -490,3 +490,10 @@
     box-shadow: 2px 2px 0 #e64227;
   }
 }
+
+/* "이 날 구역" only makes sense for a single day */
+.map-zoom-tabs button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}

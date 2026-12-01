@@ -22,15 +22,16 @@
   const desktop = matchMedia('(min-width:761px)');
   const storageKey = 'tokyo-hover-minimap-geometry-v2';
 
-  let panel, radarHost, frame, caption, detail, relLine, openLink, shield;
-  let mobileBtn, mobileSheet, mobileSvgHost, mobileTitle, mobileRel, mobileMapLink, mobileJumpBtn;
+  let panel, radarHost, frame, caption, detail, relLine, openLink, shield, dayBadge;
+  let mobileBtn, mobileSheet, mobileSvgHost, mobileTitle, mobileRel, mobileMapLink, mobileJumpBtn, mobileHeadDay;
   let pendingTimer, pendingKey = '', lastLoc = null, layoutFrame;
   let geometry, customGeometry = false, gesture = null, minimized = false;
   let viewMode = 'radar'; // 'radar' (full Tokyo overview) | 'google' (street zoom)
   let stickerFrames = [], stickerIndex = 0, stickerTimer, stickerReady = false, stickerPaused = false;
 
   function syncStickerAnimation() {
-    const active = stickerReady && !stickerPaused && !minimized && !document.hidden && !panel.classList.contains('sticker-no-room');
+    const active = stickerReady && !stickerPaused && !minimized && !document.hidden
+      && !panel.classList.contains('sticker-no-room') && !panel.classList.contains('is-redundant');
     if (!active) { clearInterval(stickerTimer); stickerTimer = null; return; }
     if (stickerTimer) return;
     stickerTimer = setInterval(() => {
@@ -138,11 +139,49 @@
     return null;
   }
 
-  function getActiveDayRoutes(di) {
-    if (typeof getMapRoute !== 'function') return [];
-    const targetDay = typeof di === 'number' && di >= 0 ? di : (typeof day === 'number' ? day : 0);
-    const r = getMapRoute(targetDay);
-    return r ? [{ di: targetDay, route: r }] : [];
+  // The radar always draws the day selected in the schedule; a hovered place only moves the beacon.
+  function currentDay() {
+    return typeof day === 'number' && day >= 0 ? day : 0;
+  }
+
+  function routeFor(di) {
+    return typeof getMapRoute === 'function' ? getMapRoute(di) : null;
+  }
+
+  function dayLabel(di) {
+    return `DAY ${String(di + 1).padStart(2, '0')}`;
+  }
+
+  function daySignature() {
+    const di = currentDay();
+    const r = routeFor(di);
+    return `${di}|${r?.name || ''}|${(r?.points || []).map((p) => p[0]).join(',')}`;
+  }
+
+  function getActiveDayRoutes() {
+    const di = currentDay();
+    const r = routeFor(di);
+    return r ? [{ di, route: r }] : [];
+  }
+
+  function dayOverview() {
+    const di = currentDay();
+    const r = routeFor(di);
+    const legs = r?.legs || [];
+    const walk = legs.filter((l) => l[0] === 'walking').length;
+    return {
+      di,
+      title: r ? `${dayLabel(di)} · ${r.name}` : dayLabel(di),
+      note: '장소를 가리키면 이 지도 위에서 위치가 반짝여요',
+      rel: r ? `${r.points.length}곳 · 🚃 전철 ${legs.length - walk} · 🚶 도보 ${walk}` : '',
+      href: typeof routeOverviewUrl === 'function' ? routeOverviewUrl(di) : 'https://www.google.com/maps',
+      embed: r?.points?.length ? (() => {
+        const pts = r.points.filter((p) => !window.TokyoMapEngine?.isOutsideTokyo(p[2], p[3]));
+        const lat = pts.reduce((v, p) => v + p[2], 0) / (pts.length || 1);
+        const lng = pts.reduce((v, p) => v + p[3], 0) / (pts.length || 1);
+        return `${lat.toFixed(5)},${lng.toFixed(5)}`;
+      })() : ''
+    };
   }
 
   function enrichLocation(loc) {
@@ -162,8 +201,8 @@
   function renderRadarInto(container, loc, w = 340, h = 235) {
     const engine = window.TokyoMapEngine;
     if (!container || !engine) return;
-    const di = typeof loc?.di === 'number' ? loc.di : (typeof day === 'number' ? day : 0);
-    const routes = getActiveDayRoutes(di);
+    const di = typeof loc?.di === 'number' ? loc.di : currentDay();
+    const routes = getActiveDayRoutes();
     const highlight = loc && typeof loc.lat === 'number'
       ? { lat: loc.lat, lng: loc.lng, outside: loc.outside, title: loc.title, di, pi: loc.pi }
       : null;
@@ -180,60 +219,80 @@
     });
   }
 
-  function showPlace(rawLoc, { openMobile = false } = {}) {
-    if (!rawLoc) return;
-    const loc = enrichLocation(rawLoc);
-    lastLoc = loc;
+  function embedSrc(q, zoom) {
+    return 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + `&z=${zoom}&hl=ko&output=embed`;
+  }
 
+  function syncEmbed(src) {
+    if (viewMode !== 'google' || !frame || !src || frame.dataset.src === src) return;
+    frame.src = src;
+    frame.dataset.src = src;
+  }
+
+  // Paints every radar (floating panel + mobile sheet) from the selected day + lastLoc (null = day overview).
+  function render({ openMobile = false } = {}) {
     const engine = window.TokyoMapEngine;
-    const di = typeof loc.di === 'number' ? loc.di : (typeof day === 'number' ? day : 0);
-    const rel = engine && typeof loc.lat === 'number'
-      ? (loc.outside ? '도쿄 동쪽 약 60km · 액세스 특급 70분' : engine.relativeToBase(loc.lat, loc.lng, di))
-      : '';
-    const gUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.query || loc.title);
-
-    // Desktop floating radar panel
-    if (panel) {
-      caption.textContent = loc.title;
-      caption.title = loc.title;
-      detail.textContent = loc.note || loc.area || '도쿄 전체 지도 위 위치';
-      if (relLine) relLine.textContent = rel;
-      openLink.href = gUrl;
-      openLink.hidden = false;
-      panel.classList.add('has-location');
-      renderRadarInto(radarHost, loc, 340, 225);
-      if (viewMode === 'google' && frame) {
-        const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(loc.query) + '&z=15&hl=ko&output=embed';
-        if (frame.dataset.src !== src) {
-          frame.src = src;
-          frame.dataset.src = src;
-        }
-      }
+    const info = dayOverview();
+    const loc = lastLoc;
+    let title, note, rel, href, embed;
+    if (loc) {
+      const di = typeof loc.di === 'number' ? loc.di : info.di;
+      rel = engine && typeof loc.lat === 'number'
+        ? (loc.outside ? '도쿄 동쪽 약 60km · 액세스 특급 70분' : engine.relativeToBase(loc.lat, loc.lng, di))
+        : '';
+      if (di !== info.di) rel = [`${dayLabel(di)} 일정`, rel].filter(Boolean).join(' · ');
+      title = loc.title;
+      note = loc.note || loc.area || '도쿄 전체 지도 위 위치';
+      href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.query || loc.title);
+      embed = loc.query ? embedSrc(loc.query, 15) : '';
+    } else {
+      ({ title, note, rel, href } = info);
+      embed = info.embed ? embedSrc(info.embed, 13) : '';
     }
 
-    // Mobile radar bottom sheet
+    if (panel) {
+      if (dayBadge) dayBadge.textContent = dayLabel(info.di);
+      caption.textContent = title;
+      caption.title = title;
+      detail.textContent = note;
+      if (relLine) relLine.textContent = rel;
+      openLink.href = href;
+      openLink.textContent = loc ? 'Google 지도에서 열기 ↗' : '이 날 도보 루트 열기 ↗';
+      openLink.hidden = false;
+      panel.classList.add('has-location');
+      panel.classList.toggle('is-day-overview', !loc);
+      renderRadarInto(radarHost, loc, 340, 225);
+      syncEmbed(embed);
+    }
+
     if (mobileSheet) {
-      mobileTitle.textContent = loc.title;
-      mobileRel.textContent = [loc.note || loc.area, rel].filter(Boolean).join(' · ');
-      mobileMapLink.href = gUrl;
-      mobileJumpBtn.dataset.di = String(di);
+      mobileTitle.textContent = title;
+      mobileRel.textContent = loc ? [note, rel].filter(Boolean).join(' · ') : rel;
+      mobileMapLink.href = href;
+      mobileMapLink.textContent = loc ? 'Google 지도 ↗' : '이 날 루트 ↗';
+      mobileJumpBtn.dataset.di = String(typeof loc?.di === 'number' ? loc.di : info.di);
+      mobileHeadDay.textContent = dayLabel(info.di);
       renderRadarInto(mobileSvgHost, loc, 380, 255);
-      if (openMobile && !desktop.matches) {
-        mobileSheet.hidden = false;
-      }
+      if (openMobile && !desktop.matches) openMobileSheet();
     }
   }
 
-  function showInitialPlace() {
-    if (lastLoc) return;
-    showPlace({
-      query: 'APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo',
-      title: 'APA 호텔 구라마에키타',
-      note: '장소를 가리키면 도쿄 전체 지도 위 점이 바로 반짝여요',
-      lat: 35.7058,
-      lng: 139.7957,
-      di: 0
-    });
+  function showPlace(rawLoc, { openMobile = false } = {}) {
+    if (!rawLoc) return;
+    lastLoc = enrichLocation(rawLoc);
+    render({ openMobile });
+  }
+
+  // Called whenever the schedule re-renders: a new day (or a new 1/2 plan) resets the radar to that day.
+  let syncedSignature = '';
+  function syncToDay() {
+    const signature = daySignature();
+    if (signature === syncedSignature) return;
+    syncedSignature = signature;
+    clearTimeout(pendingTimer);
+    pendingKey = '';
+    lastLoc = null;
+    render();
   }
 
   function queuePlace(loc, delay = 140) {
@@ -257,13 +316,7 @@
       b.classList.toggle('active', act);
       b.setAttribute('aria-pressed', String(act));
     });
-    if (viewMode === 'google' && lastLoc && frame) {
-      const src = 'https://maps.google.com/maps?q=' + encodeURIComponent(lastLoc.query) + '&z=15&hl=ko&output=embed';
-      if (frame.dataset.src !== src) {
-        frame.src = src;
-        frame.dataset.src = src;
-      }
-    }
+    if (viewMode === 'google') render();
   }
 
   function bounds() {
@@ -293,11 +346,19 @@
     return { width, height, x: clamp(value.x, area.left, area.right - width), y: clamp(value.y, area.top, area.bottom - height) };
   }
 
+  function fabTop() {
+    const fab = document.querySelector('.qol-fab');
+    if (!fab || getComputedStyle(fab).display === 'none') return Infinity;
+    const rect = fab.getBoundingClientRect();
+    return rect.height ? rect.top : Infinity;
+  }
+
   function defaultGeometry() {
     const area = bounds();
     const width = 304;
     const height = 318;
-    return clampGeometry({ x: area.right - width - 16, y: area.bottom - height - 14, width, height });
+    const bottom = Math.min(area.bottom - 14, fabTop() - 10);
+    return clampGeometry({ x: area.right - width - 16, y: bottom - height, width, height });
   }
 
   function renderGeometry() {
@@ -389,7 +450,7 @@
       <div class="mobile-radar-backdrop" data-mr-close></div>
       <div class="mobile-radar-panel">
         <div class="mobile-radar-head">
-          <strong>🎯 도쿄 전체 위치 레이더</strong>
+          <strong>🎯 위치 레이더 · <span id="mobileRadarDay">DAY 01</span></strong>
           <button type="button" class="mobile-radar-close" data-mr-close>닫기 ✕</button>
         </div>
         <div class="mobile-radar-svg" id="mobileRadarSvg"></div>
@@ -410,21 +471,35 @@
     mobileRel = mobileSheet.querySelector('#mobileRadarRel');
     mobileMapLink = mobileSheet.querySelector('#mobileRadarMapLink');
     mobileJumpBtn = mobileSheet.querySelector('#mobileRadarJumpBtn');
+    mobileHeadDay = mobileSheet.querySelector('#mobileRadarDay');
 
-    mobileBtn.addEventListener('click', () => {
-      if (lastLoc) showPlace(lastLoc, { openMobile: true });
-      else showInitialPlace();
-      mobileSheet.hidden = false;
-    });
+    mobileBtn.addEventListener('click', () => render({ openMobile: true }));
     mobileSheet.querySelectorAll('[data-mr-close]').forEach((el) => {
-      el.addEventListener('click', () => { mobileSheet.hidden = true; });
+      el.addEventListener('click', closeMobileSheet);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileSheet.hidden) closeMobileSheet();
     });
     mobileJumpBtn.addEventListener('click', () => {
       const di = Number(mobileJumpBtn.dataset.di || 0);
-      mobileSheet.hidden = true;
+      closeMobileSheet({ restoreFocus: false });
       if (typeof setMapDay === 'function') setMapDay(di);
       document.getElementById('mapSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+  }
+
+  let sheetOpener = null;
+  function openMobileSheet() {
+    if (!mobileSheet.hidden) return;
+    sheetOpener = document.activeElement;
+    mobileSheet.hidden = false;
+    mobileSheet.querySelector('.mobile-radar-close')?.focus({ preventScroll: true });
+  }
+
+  function closeMobileSheet({ restoreFocus = true } = {}) {
+    mobileSheet.hidden = true;
+    if (restoreFocus && sheetOpener?.isConnected) sheetOpener.focus({ preventScroll: true });
+    sheetOpener = null;
   }
 
   function init() {
@@ -439,7 +514,7 @@
       </button>
       <div class="hover-minimap-heading">
         <button type="button" class="hover-minimap-resize-nw" aria-label="미니맵 크기 조절"><span aria-hidden="true">◤</span></button>
-        <button type="button" class="hover-minimap-drag" aria-label="미니맵 이동">🎯 도쿄 위치 레이더</button>
+        <button type="button" class="hover-minimap-drag" aria-label="미니맵 이동">🎯 위치 레이더 <span class="hover-minimap-day" id="hoverMinimapDay">DAY 01</span></button>
         <button type="button" class="hover-minimap-reset" aria-label="위치 초기화" title="초기화">↺</button>
         <button type="button" class="hover-minimap-toggle" aria-label="미니맵 접기" aria-expanded="true" title="접기">−</button>
       </div>
@@ -454,7 +529,7 @@
         </div>
         <div class="hover-minimap-caption">
           <strong id="hoverMinimapTitle" aria-live="polite">도쿄 전체 레이더</strong>
-          <small>카드를 가리키면 전체 지도 위 점이 반짝여요.</small>
+          <small>장소를 가리키면 이 지도 위에서 위치가 반짝여요.</small>
           <span class="hover-minimap-rel" id="hoverMinimapRel"></span>
           <a target="_blank" rel="noopener noreferrer" hidden>Google 지도에서 열기 ↗</a>
         </div>
@@ -486,6 +561,7 @@
     detail = panel.querySelector('.hover-minimap-caption small');
     relLine = panel.querySelector('#hoverMinimapRel');
     openLink = panel.querySelector('.hover-minimap-caption a');
+    dayBadge = panel.querySelector('#hoverMinimapDay');
 
     panel.querySelectorAll('[data-mm-btn]').forEach((b) => {
       b.addEventListener('click', () => setMinimapMode(b.dataset.mmBtn));
@@ -528,14 +604,19 @@
     });
     document.addEventListener('focusin', (event) => queuePlace(resolvePlace(event.target), 0));
 
-    // Auto-dim desktop floating minimap when big #mapSection is clearly in view so two maps don't collide
-    const mapSec = document.getElementById('mapSection');
-    if (mapSec && typeof IntersectionObserver !== 'undefined') {
+    // The big section-04 map shows the same day, so hide the floating copy while it is on screen
+    // (fully, not dimmed: a translucent panel still swallowed clicks on the route list beneath it).
+    const bigMap = document.querySelector('#mapSection .map-body') || document.getElementById('mapSection');
+    if (bigMap && typeof IntersectionObserver !== 'undefined') {
       new IntersectionObserver((entries) => {
-        const visible = entries[0]?.isIntersecting;
-        panel.style.opacity = visible && !minimized ? '0.28' : '1';
-      }, { threshold: 0.35 }).observe(mapSec);
+        const entry = entries[entries.length - 1];
+        const redundant = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.35);
+        panel.classList.toggle('is-redundant', redundant);
+        panel.toggleAttribute('inert', redundant);
+        syncStickerAnimation();
+      }, { threshold: [0, 0.35, 0.6] }).observe(bigMap);
     }
+    document.addEventListener('tokyo:daysync', syncToDay);
 
     window.addEventListener('resize', positionPanel, { passive: true });
     window.addEventListener('jukeboxlayout', positionPanel);
@@ -544,24 +625,13 @@
     desktop.addEventListener('change', positionPanel);
 
     mountMobileRadar();
-    showInitialPlace();
+    syncToDay();
 
     // Public API for cards ("🎯 도쿄 지도 위치" button on desktop & mobile!)
     window.showOnTokyoRadar = (loc) => {
       if (minimized && desktop.matches) setMinimized(false);
       setMinimapMode('radar');
       showPlace(loc, { openMobile: true });
-      if (desktop.matches && window.TokyoMapEngine?.renderCenterOverview && typeof loc?.lat === 'number') {
-        window.TokyoMapEngine.renderCenterOverview({
-          lat: loc.lat,
-          lng: loc.lng,
-          outside: window.TokyoMapEngine.isOutsideTokyo(loc.lat, loc.lng),
-          title: loc.title,
-          sub: loc.note || '',
-          query: loc.query || loc.title,
-          di: loc.di
-        });
-      }
     };
   }
 

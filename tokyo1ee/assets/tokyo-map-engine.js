@@ -464,9 +464,12 @@
     const host = document.getElementById('tokyoOverviewMap');
     if (!host || typeof visibleDayIndexes !== 'function' || typeof getMapRoute !== 'function') return;
     if (activeHighlight !== undefined) centerHighlight = activeHighlight;
+    if (!centerHighlight) clearListHighlight();
 
     const indexes = visibleDayIndexes();
     const routes = indexes.map((di) => ({ di, route: getMapRoute(di) })).filter((x) => x.route);
+    syncZoomButtons(routes.length === 1);
+    syncProviderStatus();
 
     host.innerHTML = renderTokyoSvg({
       width: 580,
@@ -550,8 +553,40 @@
       const match = (Number(btn.dataset.zoomday) === di && Number(btn.dataset.zoompoint) === pi)
         || (btn.hasAttribute('data-option-point') && Number(btn.dataset.optionPoint) === pi);
       btn.classList.toggle('is-highlighted', match);
-      if (match && scrollList) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (match && scrollList) scrollListTo(btn);
     });
+  }
+
+  function scrollListTo(btn) {
+    const list = btn.closest('.route-list');
+    if (!list || list.scrollHeight <= list.clientHeight + 2) return;
+    const top = btn.offsetTop - list.offsetTop;
+    const target = top - (list.clientHeight - btn.offsetHeight) / 2;
+    list.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+  }
+
+  function clearListHighlight() {
+    document.querySelectorAll('#mapRouteList .route-point.is-highlighted').forEach((btn) => btn.classList.remove('is-highlighted'));
+  }
+
+  function syncZoomButtons(singleDay) {
+    document.querySelectorAll('[data-map-zoom]').forEach((b) => {
+      const isDay = b.dataset.mapZoom === 'day';
+      const act = singleDay ? b.dataset.mapZoom === centerZoom : !isDay;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-pressed', String(act));
+      if (isDay) {
+        b.disabled = !singleDay;
+        b.title = singleDay ? '' : '날짜 하나를 고르면 그 날 구역만 확대해요';
+      }
+    });
+  }
+
+  function syncProviderStatus() {
+    const status = document.getElementById('mapProviderStatus');
+    if (!status) return;
+    if (centerMode === 'overview') status.textContent = '도쿄 전체 동선 맵 · 즉시 표시';
+    else status.textContent = typeof googleMap !== 'undefined' && googleMap ? 'Google Maps · API 연결됨' : 'Google Maps · 임베드';
   }
 
   function setCenterMapEngine(mode) {
@@ -563,20 +598,17 @@
       b.classList.toggle('active', act);
       b.setAttribute('aria-pressed', String(act));
     });
-    const status = document.getElementById('mapProviderStatus');
-    if (status) {
-      status.textContent = centerMode === 'overview' ? '도쿄 전체 동선 맵 · 즉시 표시' : 'Google Maps · 실시간';
+    syncProviderStatus();
+    if (centerMode === 'overview') {
+      renderCenterOverview();
+    } else if (typeof googleMap !== 'undefined' && googleMap && typeof paintGoogle === 'function') {
+      // The JS map is skipped while hidden (fitBounds on a 0×0 box), so paint it once it is visible.
+      requestAnimationFrame(paintGoogle);
     }
-    if (centerMode === 'overview') renderCenterOverview();
   }
 
   function setCenterZoomMode(z) {
     centerZoom = z === 'day' ? 'day' : 'full';
-    document.querySelectorAll('[data-map-zoom]').forEach((b) => {
-      const act = b.dataset.mapZoom === centerZoom;
-      b.classList.toggle('active', act);
-      b.setAttribute('aria-pressed', String(act));
-    });
     renderCenterOverview();
   }
 
@@ -597,7 +629,9 @@
         if (!btn) return;
         const di = btn.hasAttribute('data-option-point') ? (typeof mapDay === 'number' ? mapDay : 0) : Number(btn.dataset.zoomday);
         const pi = btn.hasAttribute('data-option-point') ? Number(btn.dataset.optionPoint) : Number(btn.dataset.zoompoint);
-        if (Number.isInteger(di) && Number.isInteger(pi)) highlightCenterPoint(di, pi);
+        if (!Number.isInteger(di) || !Number.isInteger(pi)) return;
+        if (centerHighlight && centerHighlight.di === di && centerHighlight.pi === pi) return;
+        highlightCenterPoint(di, pi);
       });
     }
     setCenterMapEngine('overview');
@@ -615,7 +649,8 @@
     renderCenterOverview,
     highlightCenterPoint,
     setCenterMapEngine,
-    setCenterZoomMode
+    setCenterZoomMode,
+    getCenterMapEngine: () => centerMode
   };
 
   if (document.readyState === 'loading') {

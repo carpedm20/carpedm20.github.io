@@ -67,4 +67,11 @@ assert(svg.includes('APA'), 'hotel anchor APA missing');
 const rel = eng.relativeToBase(35.6604, 139.6673, 3);
 assert(rel.includes('료칸') && rel.includes('km'), `unexpected relativeToBase: ${rel}`);
 
+// 5. Day switching keeps every map in sync (schedule tab → section-04 map, floating radar, mobile sheet)
+assert(html.includes("setMapDay(day,{fromSchedule:true});document.querySelector('#schedule')"),
+  'schedule day tabs must always sync the map day (also from the 5-day view)');
+assert(html.includes("new CustomEvent('tokyo:daysync'"), 'renderDays must broadcast tokyo:daysync');
+assert(read('assets/hover-minimap.js').includes("addEventListener('tokyo:daysync', syncToDay)"),
+  'floating radar must follow tokyo:daysync');
+
 console.log(`ok - Tokyo overview map engine, 10 local kissaten photos & beacon rendering verified`);

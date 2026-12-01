@@ -41,3 +41,10 @@
 .hover-minimap.is-minimized .hover-minimap-heading>button:not(.hover-minimap-toggle){display:none}
 .hover-minimap.is-minimized .hover-minimap-toggle{display:grid;place-items:center;flex:1;padding:0}
 .hover-minimap-toggle svg{width:22px;height:22px}
+
+/* Day badge: shows which schedule day the floating radar is synced to. */
+.hover-minimap-day{display:inline-block;padding:1px 6px;border:1.5px solid currentColor;font-family:'IBM Plex Mono','Noto Sans KR',monospace;font-size:10px;font-weight:800;letter-spacing:.3px;line-height:1.4}
+/* Section-04 map on screen: step aside completely instead of hovering as a click-eating ghost. */
+.hover-minimap{transition:opacity .18s ease,visibility 0s linear 0s}
+.hover-minimap.is-redundant{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s linear .18s}
+.hover-minimap.is-redundant+.hover-minimap-shield{display:none}
