@@ -12,13 +12,17 @@ for (const asset of [
   'assets/kissaten-guide.css',
   'assets/site-search.css',
   'assets/hongdae-zine.css',
+  'assets/route-clarity.css',
   'assets/kissaten-guide.js',
-  'assets/site-search.js'
+  'assets/site-search.js',
+  'assets/route-clarity.js'
 ]) {
   assert(html.includes(asset), `missing asset link in index.html: ${asset}`);
   assert(fs.existsSync(path.join(root, asset)), `missing asset file on disk: ${asset}`);
 }
 assert(html.includes('id="kissaten"'), 'missing #kissaten section');
+assert(html.includes('id="dayRouteFlow"'), 'missing #dayRouteFlow');
+assert(html.includes('id="mobileMapSwitch"'), 'missing #mobileMapSwitch');
 assert(html.includes('data-open-search'), 'missing search triggers');
 
 // 1. Kissaten Guide test

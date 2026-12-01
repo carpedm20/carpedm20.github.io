@@ -13,7 +13,7 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/transit-rides.js'), 'utf8'), sandbox);
 const { renderRide, renderDayRides } = sandbox.window;
 
-const LINES = ['access', 'asakusa', 'oedo', 'shinjuku', 'ginza', 'inokashira', 'jrsobu', 'yurikamome'];
+const LINES = ['access', 'asakusa', 'oedo', 'shinjuku', 'ginza', 'chiyoda', 'inokashira', 'jrsobu', 'yurikamome'];
 let rides = 0;
 days.forEach((day, di) => {
   day.stops.forEach((stop) => {
@@ -37,4 +37,18 @@ assert(days[4].stops.some((s) => (s.ride || []).some((r) => r.line === 'access')
 // 예전 숙소(다이몬)가 일정에 남아있지 않아야 해요
 assert(!JSON.stringify(days).includes('Fresa Inn Daimon'), 'old hotel still in itinerary');
 
-console.log(`ok - ${rides} train rides checked across ${days.length} days`);
+// routeDays 정합성 검사: 모든 날짜의 구간 수 = 정류장 수 - 1, 도보 루프 존재
+const rStart = html.indexOf('const routeDays=') + 'const routeDays='.length;
+const routeDays = JSON.parse(html.slice(rStart, html.indexOf('\n];', rStart) + 2));
+assert.strictEqual(routeDays.length, 5, 'expected 5 routeDays');
+routeDays.forEach((r, di) => {
+  assert(Array.isArray(r.points) && r.points.length >= 5, `routeDays[${di}] too few points`);
+  assert.strictEqual(r.legs.length, r.points.length - 1, `routeDays[${di}] legs mismatch points`);
+  assert(Array.isArray(r.walkLoop) && r.walkLoop.length >= 2, `routeDays[${di}] missing walkLoop`);
+  r.points.forEach((p, pi) => {
+    assert(typeof p[2] === 'number' && p[2] > 35.5 && p[2] < 36.0, `routeDays[${di}].points[${pi}] bad lat`);
+    assert(typeof p[3] === 'number' && p[3] > 139.5 && p[3] < 140.5, `routeDays[${di}].points[${pi}] bad lng`);
+  });
+});
+
+console.log(`ok - ${rides} train rides & ${routeDays.length} routeDays checked across ${days.length} days`);

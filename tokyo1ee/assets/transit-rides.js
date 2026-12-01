@@ -29,6 +29,7 @@
     oedo:       { name: '도에이 오에도선',     ja: '都営大江戸線',     badge: 'E',  color: '#B6007A' },
     shinjuku:   { name: '도에이 신주쿠선',     ja: '都営新宿線',       badge: 'S',  color: '#6CBB5A' },
     ginza:      { name: '도쿄메트로 긴자선',   ja: '東京メトロ銀座線', badge: 'G',  color: '#F39700' },
+    chiyoda:    { name: '도쿄메트로 지요다선', ja: '東京メトロ千代田線', badge: 'C', color: '#00BB85' },
     inokashira: { name: '게이오 이노카시라선', ja: '京王井の頭線',     badge: 'IN', color: '#1C539E' },
     jrsobu:     { name: 'JR 소부선 각역정차',  ja: 'JR総武線各駅停車', badge: 'JB', color: '#FFD400', dark: true },
     yurikamome: { name: '유리카모메',          ja: 'ゆりかもめ',       badge: 'U',  color: '#1C9BD6' }

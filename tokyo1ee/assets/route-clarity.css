@@ -1,0 +1,593 @@
+/* route-clarity.css — 오늘의 동선 한눈에 카드 · 타임라인 이동 배너 · 모바일 지도 전환 */
+
+.day-route-flow {
+  margin: 0 0 18px;
+}
+
+.rf-card {
+  border: 2px solid #141412;
+  background: #fffdf9;
+  box-shadow: 5px 5px 0 #141412;
+  overflow: hidden;
+}
+
+.rf-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 13px 16px;
+  background: #161614;
+  color: #fffdf9;
+  border-bottom: 2px solid #141412;
+}
+
+.rf-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rf-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffd07a;
+}
+
+.rf-head-copy strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fffdf9;
+  line-height: 1.3;
+}
+
+.rf-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rf-stat {
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  background: #272622;
+  border: 1px solid #48453d;
+  color: #f4f1ea;
+}
+
+.rf-exit-hint {
+  margin: 0;
+  padding: 9px 16px;
+  background: #fff4d8;
+  border-bottom: 1.5px solid #141412;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4f2f04;
+  line-height: 1.5;
+}
+
+.rf-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  display: grid;
+  gap: 0;
+}
+
+.rf-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-node {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  border: 1.5px solid #141412;
+  background: #fffdf9;
+}
+
+.rf-node.is-hotel {
+  background: #f4f1ea;
+}
+
+.rf-node.is-kissaten {
+  background: #fff9eb;
+  border-color: #c2780e;
+}
+
+.rf-node-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.rf-node-main:hover {
+  background: rgba(230, 66, 39, 0.06);
+}
+
+.rf-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--rc, #141412);
+  color: #fffdf9;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1.5px solid #141412;
+}
+
+.rf-node.is-hotel .rf-num {
+  background: #141412;
+  color: #ffd07a;
+}
+
+.rf-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.rf-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e64227;
+}
+
+.rf-cat {
+  color: #5d5950;
+  font-weight: 700;
+}
+
+.rf-copy strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #141412;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.rf-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border-left: 1.5px solid #141412;
+  background: #f8f5ee;
+  color: #141412;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.rf-pin:hover {
+  background: #141412;
+  color: #ffd07a;
+}
+
+.rf-leg {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 18px;
+  padding: 6px 8px 6px 12px;
+  border-left: 2.5px dashed #1d4ed8;
+  font-size: 12px;
+  color: #2c2a26;
+}
+
+.rf-leg.is-walk {
+  border-left-style: solid;
+  border-left-color: #1f6f54;
+}
+
+.rf-leg-arrow {
+  font-weight: 800;
+  color: #5d5950;
+  flex: none;
+}
+
+.rf-leg-badge {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  background: #e5eefc;
+  color: #1d4ed8;
+  border: 1px solid #1d4ed8;
+}
+
+.rf-leg.is-walk .rf-leg-badge {
+  background: #e3f3ec;
+  color: #14533c;
+  border-color: #1f6f54;
+}
+
+.rf-leg-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rf-leg-dir {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  min-height: 30px;
+  border: 1.5px solid #141412;
+  background: #fffdf9;
+  color: #141412;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rf-leg-dir:hover {
+  background: #e64227;
+  color: #fffdf9;
+}
+
+.rf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #f4f1ea;
+  border-top: 1.5px solid #141412;
+}
+
+.rf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1.5px solid #141412;
+  background: #fffdf9;
+  color: #141412;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #141412;
+}
+
+.rf-btn:hover {
+  background: #161614;
+  color: #ffd07a;
+}
+
+.rf-btn.is-primary {
+  background: #e64227;
+  color: #fffdf9;
+}
+
+.rf-btn.is-primary:hover {
+  background: #161614;
+  color: #ffd07a;
+}
+
+/* Timeline Top-of-Stop Movement Connector Banner */
+.stop-move-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border: 1.5px solid #141412;
+  background: #eef4ff;
+  color: #141412;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.stop-move-banner.is-walk {
+  background: #eaf6f0;
+  border-color: #1f6f54;
+}
+
+.stop-move-banner:hover {
+  box-shadow: 2px 2px 0 #141412;
+  text-decoration: none;
+}
+
+.stop-move-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.stop-move-mode {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  background: #1d4ed8;
+  color: #fffdf9;
+}
+
+.stop-move-banner.is-walk .stop-move-mode {
+  background: #1f6f54;
+}
+
+.stop-move-left b {
+  font-weight: 800;
+  color: #141412;
+}
+
+.stop-move-go {
+  flex: none;
+  font-weight: 800;
+  font-size: 11.5px;
+  color: #e64227;
+  white-space: nowrap;
+}
+
+.stop-step-num {
+  display: inline-grid;
+  place-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  background: #141412;
+  color: #ffd07a;
+  margin-bottom: 3px;
+}
+
+.editorial-page .stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.editorial-page .stop-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  min-height: 36px;
+  border: 1.5px solid #141412;
+  background: #f8f5ee;
+  color: #141412 !important;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+
+.editorial-page .stop-actions a:hover {
+  background: #161614;
+  color: #ffd07a !important;
+}
+
+/* Map Section Hongdae Zine Upgrade & Mobile View Toggle */
+.mobile-map-switch {
+  display: none;
+}
+
+.editorial-page .route-explorer {
+  border: 2px solid #141412 !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 #141412 !important;
+  background: #fffdf9 !important;
+}
+
+.editorial-page .map-day {
+  border: 1.5px solid #141412 !important;
+  border-radius: 0 !important;
+  font-weight: 800 !important;
+  min-height: 40px;
+}
+
+.editorial-page .map-day.active {
+  background: #161614 !important;
+  color: #ffd07a !important;
+  box-shadow: 2px 2px 0 #e64227;
+}
+
+.editorial-page .route-point {
+  border: 1.5px solid #141412 !important;
+  border-radius: 0 !important;
+  background: #fffdf9 !important;
+  margin-bottom: 4px;
+}
+
+.editorial-page .route-leg {
+  border-left: 2.5px dashed #1d4ed8 !important;
+  padding: 6px 8px 6px 12px !important;
+  margin: 0 0 6px 14px !important;
+  background: #f8f5ee;
+}
+
+.editorial-page .route-leg.walking {
+  border-left-style: solid !important;
+  border-left-color: #1f6f54 !important;
+}
+
+.editorial-page .route-leg a {
+  padding: 4px 8px;
+  border: 1.5px solid #141412;
+  background: #fffdf9;
+  color: #141412 !important;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.editorial-page .map-google-link {
+  border-radius: 0 !important;
+  border: 1.5px solid #141412 !important;
+  background: #e64227 !important;
+  color: #fffdf9 !important;
+  font-weight: 800 !important;
+  box-shadow: 3px 3px 0 #141412;
+}
+
+@media (max-width: 760px) {
+  .rf-card {
+    box-shadow: 3px 3px 0 #141412;
+  }
+  .rf-head {
+    padding: 11px 12px;
+  }
+  .rf-head-copy strong {
+    font-size: 15px;
+  }
+  .rf-exit-hint {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .rf-list {
+    padding: 10px 10px;
+  }
+  .rf-node-main {
+    padding: 8px 9px;
+    gap: 8px;
+  }
+  .rf-copy strong {
+    font-size: 13px;
+  }
+  .rf-pin {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+  .rf-leg {
+    margin-left: 12px;
+    padding: 6px 6px 6px 9px;
+    gap: 5px;
+    font-size: 11.5px;
+  }
+  .rf-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 10px;
+  }
+  .rf-btn {
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+  .rf-btn.is-primary {
+    grid-column: 1 / -1;
+  }
+
+  /* Compact horizontal Day Visual banner on mobile so Route Flow & Timeline show immediately! */
+  .editorial-page .day-visual {
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    border: 1.5px solid #141412 !important;
+    border-radius: 0 !important;
+    background: #f8f5ee !important;
+    align-items: center !important;
+  }
+  .editorial-page .day-visual .trip-photo {
+    margin: 0 !important;
+    border: 1.5px solid #141412 !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+  }
+  .editorial-page .day-visual .trip-photo img {
+    width: 92px !important;
+    height: 92px !important;
+    object-fit: cover !important;
+    display: block;
+  }
+  .editorial-page .day-visual .trip-photo figcaption {
+    display: none !important;
+  }
+  .editorial-page .day-visual .scene-copy h3 {
+    font-size: 15px !important;
+    margin: 2px 0 4px !important;
+    line-height: 1.3 !important;
+  }
+  .editorial-page .day-visual .scene-copy p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin: 0 0 6px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .editorial-page .day-visual .experience-chips {
+    gap: 4px !important;
+  }
+  .editorial-page .day-visual .experience-chips span {
+    font-size: 10.5px !important;
+    padding: 2px 6px !important;
+  }
+
+  /* Mobile Map Section Toggle: avoid touch scroll trapping on map iframe */
+  .mobile-map-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 10px;
+    background: #f4f1ea;
+    border-bottom: 1.5px solid #141412;
+  }
+  .mobile-map-switch button {
+    min-height: 42px;
+    border: 1.5px solid #141412;
+    background: #fffdf9;
+    color: #141412;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .mobile-map-switch button.active {
+    background: #161614;
+    color: #ffd07a;
+    box-shadow: 2px 2px 0 #e64227;
+  }
+  #mapSection .map-body[data-mobile-view='list'] .map-canvas {
+    display: none !important;
+  }
+  #mapSection .route-explorer:has(.map-body[data-mobile-view='list']) .map-controls {
+    display: none !important;
+  }
+  #mapSection .map-body[data-mobile-view='map'] .map-aside {
+    display: none !important;
+  }
+  #mapSection .map-body[data-mobile-view='map'] .map-canvas {
+    height: 360px !important;
+    min-height: 340px !important;
+  }
+  #mapSection .map-aside {
+    border-left: 0 !important;
+    max-height: none !important;
+  }
+  #mapSection .route-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

@@ -156,9 +156,9 @@
         badge: '12/30–1/2',
         title: 'APA 호텔 아사쿠사 구라마에키타 (アパホテル 浅草 蔵前北)',
         sub: '東京都台東区駒形2-4-10 · 3박 · 체크아웃 12:00',
-        desc: '오에도선 구라마에 A6 도보 3분 · 택시 카드 & 전화번호 바로 보기.',
+        desc: '아사쿠사선 아사쿠사역(A18) A2b 엘리베이터 3분 · 오에도선 구라마에 A6 3분 · 택시 카드 바로 보기.',
         mapQuery: 'APA Hotel Asakusa Kuramaekita 2-4-10 Komagata Taito Tokyo',
-        text: norm('apa 호텔 구라마에 아사쿠사 숙소 택시 주소 체크인 체크아웃 アパホテル 蔵前北'),
+        text: norm('apa 호텔 구라마에 아사쿠사 숙소 택시 주소 체크인 체크아웃 엘리베이터 a2b a6 アパホテル 蔵前北'),
         action: () => jumpToElement('#essentials', 'essentials')
       },
       {
