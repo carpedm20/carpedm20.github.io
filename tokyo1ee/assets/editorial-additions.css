@@ -1,0 +1,36 @@
+/*
+ * editorial-additions.css — 12/1에 추가된 컨트롤(통합 검색 버튼, 바로가기 버튼, 모바일 브랜드 칩, 플로팅 버튼)을
+ * 원래 에디토리얼 테마(흰 종이 · 자두색 포인트 · 얇은 선, 그림자 없음)에 맞춰 스타일링해요.
+ */
+.editorial-page .top-search-trigger{flex:1;max-width:380px;display:flex;align-items:center;gap:9px;min-height:38px;margin:0 18px;padding:6px 12px;border:1px solid #e4e0e4;border-radius:2px;background:#faf9fa;color:#777477;font-size:12.5px;font-weight:400;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.editorial-page .top-search-trigger:hover{border-color:#c9b3c0;background:#fff;color:var(--ed-pink,#a64f73)}
+.editorial-page .top-search-trigger span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editorial-page .top-search-trigger kbd{margin-left:auto;font:500 10px/1 'DM Sans',sans-serif;background:#fff;border:1px solid #e4e0e4;border-radius:2px;padding:3px 6px;color:#979297}
+
+.editorial-page .hero-quick-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.editorial-page .hero-quick-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid #e4dde2;border-radius:2px;background:#fff;color:#4a464b;font-size:12.5px;font-weight:500;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.editorial-page .hero-quick-btn:hover{border-color:var(--ed-pink,#a64f73);color:var(--ed-pink,#a64f73)}
+.editorial-page .hero-quick-btn.is-accent,.editorial-page .hero-quick-btn.is-red{background:var(--accent-soft,#faf1f5);border-color:#e8d3de;color:var(--ed-pink,#a64f73)}
+.editorial-page .hero-quick-btn.is-red{background:var(--ed-pink,#a64f73);border-color:var(--ed-pink,#a64f73);color:#fff}
+.editorial-page .hero-quick-btn.is-red:hover{background:#8e4365;color:#fff}
+
+.mobile-brand-chip{display:none}
+.search-flash{outline:2px solid var(--ed-pink,#a64f73)!important;outline-offset:4px;animation:searchPulse 2.4s ease}
+@keyframes searchPulse{0%{outline-color:var(--ed-pink,#a64f73)}70%{outline-color:#a64f7366}100%{outline-color:transparent}}
+
+@media (max-width:760px){
+  .editorial-page .mobile-brand-chip{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;background:var(--ed-pink,#a64f73);color:#fff;font-weight:700;font-size:15px;border-radius:2px}
+  .editorial-page .topbar{display:flex;align-items:center;gap:8px}
+  .editorial-page .topbar .crumbs{display:none}
+  .editorial-page .top-search-trigger{max-width:none;margin:0;min-height:36px;padding:5px 10px;font-size:12.5px}
+  .editorial-page .top-search-trigger kbd{display:none}
+  .editorial-page .hero-quick-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .editorial-page .hero-quick-btn{justify-content:center;padding:9px 8px;font-size:12px}
+  .qol-fab{right:10px;bottom:calc(var(--jukebox-bottom,58px) + var(--jukebox-height,70px) + 10px)!important;z-index:45;flex-direction:row!important;align-items:center;gap:6px!important}
+}
+
+/* 모바일: 요약 지표 3칸 → 세로 */
+@media (max-width:640px){
+  .editorial-page .metrics{grid-template-columns:1fr}
+  .editorial-page .metric{border-right:0;border-bottom:1px solid #ebe8eb;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+}

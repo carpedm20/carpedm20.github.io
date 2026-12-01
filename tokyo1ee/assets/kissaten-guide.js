@@ -394,7 +394,7 @@
     host.innerHTML = `
       <div class="kis-banner">
         <div class="kis-banner-copy">
-          <div class="kis-banner-tag">WISHLIST #01 // 喫煙可能 喫茶店 &amp; SKETCH</div>
+          <div class="kis-banner-tag">위시리스트 · 喫煙可能 喫茶店 &amp; 스케치</div>
           <h3>“일본 가서 꼭 하고 싶은 거: 흡연되는 킷사텐 가서 담배 피우면서 그림 그리기”</h3>
           <p>도쿄는 2020년 이후 대부분 금연이거나 전자담배 전용이에요. <strong>실제 자리에서 종이담배(紙タバコ)를 피우며</strong> 미니 스케치북을 펼칠 수 있는 감도 높은 순킷사 10곳의 실제 분위기 사진과 동선을 한곳에 모았어요.</p>
         </div>

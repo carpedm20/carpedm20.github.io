@@ -7,8 +7,8 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 10px 14px;
-  background: #f4f1ea;
-  border-bottom: 1.5px solid #141412;
+  background: #faf9fa;
+  border-bottom: 1px solid #e4e0e4;
 }
 
 .map-engine-tabs,
@@ -22,30 +22,30 @@
 .map-zoom-tabs button {
   min-height: 36px;
   padding: 6px 11px;
-  border: 1.5px solid #141412;
-  background: #fffdf9;
-  color: #141412;
+  border: 1px solid #e4e0e4;
+  background: #fff;
+  color: #282629;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
 }
 
 .map-engine-tabs button.active {
-  background: #161614;
-  color: #ffd07a;
-  box-shadow: 2px 2px 0 #e64227;
+  background: #f6f1f4;
+  color: #a64f73;
+  box-shadow: none;
 }
 
 .map-zoom-tabs button.active {
-  background: #e64227;
-  color: #fffdf9;
+  background: #a64f73;
+  color: #fff;
 }
 
 /* Center Map Canvas switching between Crisp Tokyo Overview SVG and Live Google Maps */
 #mapSection .map-canvas {
   display: flex;
   flex-direction: column;
-  background: #f5f1e6 !important;
+  background: #faf9fa !important;
   height: auto !important;
   min-height: 460px !important;
   overflow: hidden;
@@ -76,7 +76,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  background: #f5f1e6;
+  background: #faf9fa;
 }
 
 #tokyoOverviewMap {
@@ -85,7 +85,7 @@
   align-items: flex-start;
   justify-content: center;
   padding: 6px;
-  background: #f5f1e6;
+  background: #faf9fa;
 }
 
 .tm-svg {
@@ -107,7 +107,7 @@
   font-weight: 800;
   fill: #4f4b43;
   paint-order: stroke;
-  stroke: #f5f1e6;
+  stroke: #faf9fa;
   stroke-width: 3px;
   stroke-linejoin: round;
   pointer-events: none;
@@ -127,9 +127,9 @@
   font-family: 'Noto Sans KR', sans-serif;
   font-size: 10px;
   font-weight: 800;
-  fill: #161614;
+  fill: #282629;
   paint-order: stroke;
-  stroke: #ffd07a;
+  stroke: #a64f73;
   stroke-width: 3px;
   pointer-events: none;
 }
@@ -143,10 +143,10 @@
 }
 
 .tm-pin-num {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 10px;
   font-weight: 800;
-  fill: #fffdf9;
+  fill: #fff;
   pointer-events: none;
 }
 
@@ -158,7 +158,7 @@
   font-family: 'Noto Sans KR', sans-serif;
   font-size: 10.5px;
   font-weight: 800;
-  fill: #ffd07a;
+  fill: #a64f73;
   pointer-events: none;
 }
 
@@ -170,7 +170,7 @@
 }
 
 .tm-scale-txt {
-  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 9.5px;
   font-weight: 700;
   fill: #4f4b43;
@@ -178,7 +178,7 @@
 
 .tm-pulse {
   fill: rgba(230, 66, 39, 0.24);
-  stroke: #e64227;
+  stroke: #a64f73;
   stroke-width: 2;
   animation: tmBeaconPulse 1.6s ease-out infinite;
   transform-box: fill-box;
@@ -198,9 +198,9 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   padding: 10px 14px;
-  background: #161614;
-  color: #fffdf9;
-  border-top: 2px solid #141412;
+  background: #f6f1f4;
+  color: #282629;
+  border-top: 1px solid #e4e0e4;
 }
 
 .tm-callout-copy {
@@ -214,12 +214,12 @@
 .tm-callout-copy strong {
   font-size: 13.5px;
   font-weight: 800;
-  color: #ffd07a;
+  color: #a64f73;
 }
 
 .tm-callout-copy span {
   font-size: 12px;
-  color: #e4ded2;
+  color: #4a464b;
 }
 
 .tm-callout-btns {
@@ -233,9 +233,9 @@
   align-items: center;
   padding: 6px 10px;
   min-height: 34px;
-  border: 1.5px solid #ffd07a;
-  background: #272622;
-  color: #ffd07a !important;
+  border: 1.5px solid #a64f73;
+  background: #f6f1f4;
+  color: #a64f73 !important;
   font-size: 11.5px;
   font-weight: 800;
   text-decoration: none !important;
@@ -243,15 +243,15 @@
 }
 
 .tm-cbtn.is-red {
-  background: #e64227;
-  border-color: #e64227;
-  color: #fffdf9 !important;
+  background: #a64f73;
+  border-color: #a64f73;
+  color: #fff !important;
 }
 
 .editorial-page .route-point.is-highlighted {
-  background: #ffefe9 !important;
-  border-color: #e64227 !important;
-  box-shadow: 3px 3px 0 #e64227 !important;
+  background: #faf1f5 !important;
+  border-color: #a64f73 !important;
+  box-shadow: none!important;
 }
 
 /* Always-on-top Minimap & Mobile Radar Drawer Upgrade */
@@ -259,30 +259,30 @@
   display: flex;
   gap: 4px;
   padding: 5px 8px;
-  background: #f4f1ea;
-  border-bottom: 1.5px solid #141412;
+  background: #faf9fa;
+  border-bottom: 1px solid #e4e0e4;
 }
 
 .hover-minimap-mode button {
   flex: 1;
   min-height: 28px;
-  border: 1.5px solid #141412;
-  background: #fffdf9;
-  color: #141412;
+  border: 1px solid #e4e0e4;
+  background: #fff;
+  color: #282629;
   font-size: 10.5px;
   font-weight: 800;
   cursor: pointer;
 }
 
 .hover-minimap-mode button.active {
-  background: #161614;
-  color: #ffd07a;
+  background: #f6f1f4;
+  color: #a64f73;
 }
 
 .hover-minimap-radar {
   position: absolute;
   inset: 0;
-  background: #f5f1e6;
+  background: #faf9fa;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -303,10 +303,10 @@
 .hover-minimap-rel {
   display: inline-block;
   margin-top: 2px;
-  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 10px;
   font-weight: 700;
-  color: #e64227;
+  color: #a64f73;
 }
 
 /* Mobile Radar Trigger Pill & Clean Bottom Sheet */
@@ -330,7 +330,7 @@
 .mobile-radar-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 20, 18, 0.65);
+  background: #f6f1f4;
 }
 
 .mobile-radar-panel {
@@ -338,8 +338,8 @@
   z-index: 2;
   width: 100%;
   max-width: 520px;
-  background: #fffdf9;
-  border-top: 2.5px solid #141412;
+  background: #fff;
+  border-top: 2.5px solid #282629;
   box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
@@ -351,21 +351,21 @@
   align-items: center;
   justify-content: space-between;
   padding: 11px 14px;
-  background: #161614;
-  color: #fffdf9;
-  border-bottom: 2px solid #141412;
+  background: #f6f1f4;
+  color: #282629;
+  border-bottom: 1px solid #e4e0e4;
 }
 
 .mobile-radar-head strong {
   font-size: 14px;
   font-weight: 800;
-  color: #ffd07a;
+  color: #a64f73;
 }
 
 .mobile-radar-close {
-  border: 1.5px solid #ffd07a;
-  background: #272622;
-  color: #ffd07a;
+  border: 1.5px solid #a64f73;
+  background: #f6f1f4;
+  color: #a64f73;
   font-size: 12px;
   font-weight: 800;
   padding: 6px 11px;
@@ -373,14 +373,14 @@
 }
 
 .mobile-radar-svg {
-  background: #f5f1e6;
+  background: #faf9fa;
   padding: 4px;
 }
 
 .mobile-radar-info {
   padding: 11px 14px calc(14px + env(safe-area-inset-bottom, 0px));
-  background: #fffdf9;
-  border-top: 1.5px solid #141412;
+  background: #fff;
+  border-top: 1px solid #e4e0e4;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -389,13 +389,13 @@
 .mobile-radar-info strong {
   font-size: 15px;
   font-weight: 800;
-  color: #141412;
+  color: #282629;
 }
 
 .mobile-radar-info span {
   font-size: 12.5px;
   font-weight: 700;
-  color: #e64227;
+  color: #a64f73;
 }
 
 .mobile-radar-btns {
@@ -411,17 +411,17 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  border: 1.5px solid #141412;
-  background: #f8f5ee;
-  color: #141412;
+  border: 1px solid #e4e0e4;
+  background: #faf9fa;
+  color: #282629;
   font-size: 12.5px;
   font-weight: 800;
   text-decoration: none;
 }
 
 .mobile-radar-btns .is-red {
-  background: #e64227;
-  color: #fffdf9;
+  background: #a64f73;
+  color: #fff;
 }
 
 @media (max-width: 760px) {
@@ -440,7 +440,7 @@
     display: flex !important;
     min-height: 0 !important;
     height: auto !important;
-    border-bottom: 2px solid #141412;
+    border-bottom: 1px solid #e4e0e4;
   }
   #mapSection .map-body[data-mobile-view='list'] .map-canvas[data-engine='google'] {
     display: none !important;
@@ -482,12 +482,12 @@
     z-index: 45;
     padding: 7px 11px;
     min-height: 35px;
-    border: 1.5px solid #141412;
-    background: #161614;
-    color: #ffd07a;
+    border: 1px solid #e4e0e4;
+    background: #f6f1f4;
+    color: #a64f73;
     font-size: 11.5px;
     font-weight: 800;
-    box-shadow: 2px 2px 0 #e64227;
+    box-shadow: none;
   }
 }
 

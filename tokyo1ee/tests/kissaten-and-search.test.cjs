@@ -11,7 +11,7 @@ const html = read('index.html');
 for (const asset of [
   'assets/kissaten-guide.css',
   'assets/site-search.css',
-  'assets/hongdae-zine.css',
+  'assets/editorial-additions.css',
   'assets/route-clarity.css',
   'assets/kissaten-guide.js',
   'assets/site-search.js',

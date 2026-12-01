@@ -5,9 +5,9 @@
 }
 
 .rf-card {
-  border: 2px solid #141412;
-  background: #fffdf9;
-  box-shadow: 5px 5px 0 #141412;
+  border: 1px solid #e4e0e4;
+  background: #fff;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -18,9 +18,9 @@
   justify-content: space-between;
   gap: 8px 12px;
   padding: 13px 16px;
-  background: #161614;
-  color: #fffdf9;
-  border-bottom: 2px solid #141412;
+  background: #f6f1f4;
+  color: #282629;
+  border-bottom: 1px solid #e4e0e4;
 }
 
 .rf-head-copy {
@@ -30,17 +30,17 @@
 }
 
 .rf-kicker {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #ffd07a;
+  color: #a64f73;
 }
 
 .rf-head-copy strong {
   font-size: 16px;
   font-weight: 800;
-  color: #fffdf9;
+  color: #282629;
   line-height: 1.3;
 }
 
@@ -51,20 +51,20 @@
 }
 
 .rf-stat {
-  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 11px;
   font-weight: 700;
   padding: 4px 8px;
-  background: #272622;
+  background: #f6f1f4;
   border: 1px solid #48453d;
-  color: #f4f1ea;
+  color: #282629;
 }
 
 .rf-exit-hint {
   margin: 0;
   padding: 9px 16px;
   background: #fff4d8;
-  border-bottom: 1.5px solid #141412;
+  border-bottom: 1px solid #e4e0e4;
   font-size: 12.5px;
   font-weight: 700;
   color: #4f2f04;
@@ -88,12 +88,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: stretch;
-  border: 1.5px solid #141412;
-  background: #fffdf9;
+  border: 1px solid #e4e0e4;
+  background: #fff;
 }
 
 .rf-node.is-hotel {
-  background: #f4f1ea;
+  background: #faf9fa;
 }
 
 .rf-node.is-kissaten {
@@ -123,17 +123,17 @@
   height: 24px;
   display: grid;
   place-items: center;
-  background: var(--rc, #141412);
-  color: #fffdf9;
-  font-family: 'IBM Plex Mono', monospace;
+  background: var(--rc, #f6f1f4);
+  color: #282629;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 11.5px;
   font-weight: 800;
-  border: 1.5px solid #141412;
+  border: 1px solid #e4e0e4;
 }
 
 .rf-node.is-hotel .rf-num {
-  background: #141412;
-  color: #ffd07a;
+  background: #f6f1f4;
+  color: #a64f73;
 }
 
 .rf-copy {
@@ -147,21 +147,21 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 10.5px;
   font-weight: 700;
-  color: #e64227;
+  color: #a64f73;
 }
 
 .rf-cat {
-  color: #5d5950;
+  color: #777477;
   font-weight: 700;
 }
 
 .rf-copy strong {
   font-size: 13.5px;
   font-weight: 800;
-  color: #141412;
+  color: #282629;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -171,9 +171,9 @@
   align-items: center;
   justify-content: center;
   padding: 0 11px;
-  border-left: 1.5px solid #141412;
-  background: #f8f5ee;
-  color: #141412;
+  border-left: 1px solid #e4e0e4;
+  background: #faf9fa;
+  color: #282629;
   font-size: 11.5px;
   font-weight: 800;
   white-space: nowrap;
@@ -181,8 +181,8 @@
 }
 
 .rf-pin:hover {
-  background: #141412;
-  color: #ffd07a;
+  background: #f6f1f4;
+  color: #a64f73;
 }
 
 .rf-leg {
@@ -191,19 +191,19 @@
   gap: 7px;
   margin-left: 18px;
   padding: 6px 8px 6px 12px;
-  border-left: 2.5px dashed #1d4ed8;
+  border-left: 2.5px dashed #805a8b;
   font-size: 12px;
   color: #2c2a26;
 }
 
 .rf-leg.is-walk {
   border-left-style: solid;
-  border-left-color: #1f6f54;
+  border-left-color: #427b76;
 }
 
 .rf-leg-arrow {
   font-weight: 800;
-  color: #5d5950;
+  color: #777477;
   flex: none;
 }
 
@@ -213,14 +213,14 @@
   font-weight: 800;
   padding: 2px 6px;
   background: #e5eefc;
-  color: #1d4ed8;
-  border: 1px solid #1d4ed8;
+  color: #805a8b;
+  border: 1px solid #805a8b;
 }
 
 .rf-leg.is-walk .rf-leg-badge {
   background: #e3f3ec;
   color: #14533c;
-  border-color: #1f6f54;
+  border-color: #427b76;
 }
 
 .rf-leg-text {
@@ -236,9 +236,9 @@
   align-items: center;
   padding: 4px 9px;
   min-height: 30px;
-  border: 1.5px solid #141412;
-  background: #fffdf9;
-  color: #141412;
+  border: 1px solid #e4e0e4;
+  background: #fff;
+  color: #282629;
   font-size: 11px;
   font-weight: 800;
   text-decoration: none;
@@ -246,8 +246,8 @@
 }
 
 .rf-leg-dir:hover {
-  background: #e64227;
-  color: #fffdf9;
+  background: #a64f73;
+  color: #fff;
 }
 
 .rf-actions {
@@ -255,8 +255,8 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 11px 14px;
-  background: #f4f1ea;
-  border-top: 1.5px solid #141412;
+  background: #faf9fa;
+  border-top: 1px solid #e4e0e4;
 }
 
 .rf-btn {
@@ -266,29 +266,29 @@
   gap: 5px;
   min-height: 40px;
   padding: 8px 13px;
-  border: 1.5px solid #141412;
-  background: #fffdf9;
-  color: #141412;
+  border: 1px solid #e4e0e4;
+  background: #fff;
+  color: #282629;
   font-size: 12.5px;
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 2px 2px 0 #141412;
+  box-shadow: none;
 }
 
 .rf-btn:hover {
-  background: #161614;
-  color: #ffd07a;
+  background: #f6f1f4;
+  color: #a64f73;
 }
 
 .rf-btn.is-primary {
-  background: #e64227;
-  color: #fffdf9;
+  background: #a64f73;
+  color: #fff;
 }
 
 .rf-btn.is-primary:hover {
-  background: #161614;
-  color: #ffd07a;
+  background: #f6f1f4;
+  color: #a64f73;
 }
 
 /* Timeline Top-of-Stop Movement Connector Banner */
@@ -299,9 +299,9 @@
   gap: 8px;
   margin: 0 0 8px;
   padding: 7px 10px;
-  border: 1.5px solid #141412;
+  border: 1px solid #e4e0e4;
   background: #eef4ff;
-  color: #141412;
+  color: #282629;
   text-decoration: none;
   font-size: 12px;
   line-height: 1.4;
@@ -309,11 +309,11 @@
 
 .stop-move-banner.is-walk {
   background: #eaf6f0;
-  border-color: #1f6f54;
+  border-color: #427b76;
 }
 
 .stop-move-banner:hover {
-  box-shadow: 2px 2px 0 #141412;
+  box-shadow: none;
   text-decoration: none;
 }
 
@@ -331,36 +331,36 @@
   font-size: 10.5px;
   font-weight: 800;
   padding: 2px 6px;
-  background: #1d4ed8;
-  color: #fffdf9;
+  background: #805a8b;
+  color: #282629;
 }
 
 .stop-move-banner.is-walk .stop-move-mode {
-  background: #1f6f54;
+  background: #427b76;
 }
 
 .stop-move-left b {
   font-weight: 800;
-  color: #141412;
+  color: #282629;
 }
 
 .stop-move-go {
   flex: none;
   font-weight: 800;
   font-size: 11.5px;
-  color: #e64227;
+  color: #a64f73;
   white-space: nowrap;
 }
 
 .stop-step-num {
   display: inline-grid;
   place-items: center;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
   font-size: 10px;
   font-weight: 800;
   padding: 1px 5px;
-  background: #141412;
-  color: #ffd07a;
+  background: #f6f1f4;
+  color: #a64f73;
   margin-bottom: 3px;
 }
 
@@ -377,17 +377,17 @@
   gap: 4px;
   padding: 6px 10px;
   min-height: 36px;
-  border: 1.5px solid #141412;
-  background: #f8f5ee;
-  color: #141412 !important;
+  border: 1px solid #e4e0e4;
+  background: #faf9fa;
+  color: #282629 !important;
   font-size: 12px;
   font-weight: 800;
   text-decoration: none !important;
 }
 
 .editorial-page .stop-actions a:hover {
-  background: #161614;
-  color: #ffd07a !important;
+  background: #f6f1f4;
+  color: #a64f73 !important;
 }
 
 /* Map Section Hongdae Zine Upgrade & Mobile View Toggle */
@@ -396,65 +396,65 @@
 }
 
 .editorial-page .route-explorer {
-  border: 2px solid #141412 !important;
+  border: 1px solid #e4e0e4 !important;
   border-radius: 0 !important;
-  box-shadow: 5px 5px 0 #141412 !important;
-  background: #fffdf9 !important;
+  box-shadow: none!important;
+  background: #fff !important;
 }
 
 .editorial-page .map-day {
-  border: 1.5px solid #141412 !important;
+  border: 1px solid #e4e0e4 !important;
   border-radius: 0 !important;
   font-weight: 800 !important;
   min-height: 40px;
 }
 
 .editorial-page .map-day.active {
-  background: #161614 !important;
-  color: #ffd07a !important;
-  box-shadow: 2px 2px 0 #e64227;
+  background: #f6f1f4 !important;
+  color: #a64f73 !important;
+  box-shadow: none;
 }
 
 .editorial-page .route-point {
-  border: 1.5px solid #141412 !important;
+  border: 1px solid #e4e0e4 !important;
   border-radius: 0 !important;
-  background: #fffdf9 !important;
+  background: #fff !important;
   margin-bottom: 4px;
 }
 
 .editorial-page .route-leg {
-  border-left: 2.5px dashed #1d4ed8 !important;
+  border-left: 2.5px dashed #805a8b !important;
   padding: 6px 8px 6px 12px !important;
   margin: 0 0 6px 14px !important;
-  background: #f8f5ee;
+  background: #faf9fa;
 }
 
 .editorial-page .route-leg.walking {
   border-left-style: solid !important;
-  border-left-color: #1f6f54 !important;
+  border-left-color: #427b76 !important;
 }
 
 .editorial-page .route-leg a {
   padding: 4px 8px;
-  border: 1.5px solid #141412;
-  background: #fffdf9;
-  color: #141412 !important;
+  border: 1px solid #e4e0e4;
+  background: #fff;
+  color: #282629 !important;
   font-weight: 800;
   text-decoration: none;
 }
 
 .editorial-page .map-google-link {
   border-radius: 0 !important;
-  border: 1.5px solid #141412 !important;
-  background: #e64227 !important;
-  color: #fffdf9 !important;
+  border: 1px solid #e4e0e4 !important;
+  background: #a64f73 !important;
+  color: #fff !important;
   font-weight: 800 !important;
-  box-shadow: 3px 3px 0 #141412;
+  box-shadow: none;
 }
 
 @media (max-width: 760px) {
   .rf-card {
-    box-shadow: 3px 3px 0 #141412;
+    box-shadow: none;
   }
   .rf-head {
     padding: 11px 12px;
@@ -511,21 +511,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     padding: 8px 10px;
-    background: #f4f1ea;
-    border-bottom: 1.5px solid #141412;
+    background: #faf9fa;
+    border-bottom: 1px solid #e4e0e4;
   }
   .mobile-map-switch button {
     min-height: 42px;
-    border: 1.5px solid #141412;
-    background: #fffdf9;
-    color: #141412;
+    border: 1px solid #e4e0e4;
+    background: #fff;
+    color: #282629;
     font-size: 12.5px;
     font-weight: 800;
   }
   .mobile-map-switch button.active {
-    background: #161614;
-    color: #ffd07a;
-    box-shadow: 2px 2px 0 #e64227;
+    background: #f6f1f4;
+    color: #a64f73;
+    box-shadow: none;
   }
   #mapSection .map-body[data-mobile-view='list'] .map-canvas {
     display: none !important;

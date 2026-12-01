@@ -105,7 +105,7 @@
       <div class="rf-card" style="--rc:${esc(r.color)}">
         <div class="rf-head">
           <div class="rf-head-copy">
-            <span class="rf-kicker">ROUTE // DAY 0${di + 1} 동선 한눈에</span>
+            <span class="rf-kicker">DAY 0${di + 1} · 동선 한눈에</span>
             <strong>${esc(r.name)}</strong>
           </div>
           <div class="rf-stats">
