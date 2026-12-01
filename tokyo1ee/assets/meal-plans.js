@@ -17,7 +17,7 @@ const mealPlans = [
     dinner: {time:'17:45', end:'19:15', ids:['path-tomigaya','soffitta-shibuya'], note:'료칸 카모가와 체크인(21:00 마감) 전에 여유 있게 먹는 이른 저녁! 오쿠시부야 비스트로 PATH 또는 시부야역 5분 화덕피자 라 소피타 → 19:30 긴자선 직통으로 아사쿠사 복귀.'}
   },
   {
-    lunch: {time:'13:15', end:'14:25', ids:['yuwaeru-kuramae','sugita-kuramae'], note:'구라마에 산책 루프 안의 점심. 부드러운 네카세 현미 정식(유와에루) 또는 미쉐린 빕구르망 돈카츠(스기타). 1/3 영업 확인해요.'},
+    lunch: {time:'13:25', end:'14:25', ids:['yuwaeru-kuramae','sugita-kuramae'], note:'고탄다 플리마켓에서 돌아와 구라마에역 도보 3분 점심. 부드러운 네카세 현미 정식(유와에루) 또는 미쉐린 빕구르망 돈카츠(스기타). 1/3 영업 확인해요.'},
     dinner: {time:'17:30', end:'18:40', ids:['sojibo-narita','ganso-sushi-narita'], note:'나리타 T2 도착 → 트리니티 체크인·수하물 먼저 → 4층(보안검색 전)에서 소바 또는 초밥으로 마무리.'}
   }
 ];

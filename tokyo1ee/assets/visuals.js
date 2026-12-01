@@ -4,7 +4,7 @@ const sceneDays=[
  {photo:'bigsight',tag:'02 / 12.31 THU · 코미케 · 아사쿠사',title:'친구와 함께 코미케 C109 · 송년 밤',text:'현지 친구 가이드와 코미케를 즐기고, 돌아오는 길 긴자 란즈에서 담배·스케치 한 숨. 밤은 숙소 옆 아사쿠사 가미야 바.',chips:['친구와 코미케','🚬 긴자 란즈','아사쿠사 송년']},
  {photo:'architecture-horyuji',tag:'03 / 01.01 FRI · 스미다강 · 우에노',title:'새해 첫날, 물과 빛의 건축과 쇼와 킷사텐',text:'조용한 스미다강 산책 뒤 1/1 개관하는 우에노 법륭사보물관과 쇼와 레전드 갤런 킷사텐에서 2027년 첫 그림을 그려요.',chips:['스미다강','법륭사보물관','🚬 우에노 갤런']},
  {photo:'discover-ella',tag:'04 / 01.02 SAT · 시모키타 · 오쿠시부야',title:'시모키타자와 · 트로와 샹브르 · 료칸의 밤',text:'료칸에 짐을 맡기고 시모키타자와 BONUS TRACK·빈티지·트로와 샹브르 스케치, 오쿠시부야 저녁 후 전세탕으로.',chips:['시모키타자와','🚬 트로와 샹브르','♨️ 료칸 전세탕']},
- {photo:'architecture-asakusa',tag:'05 / 01.03 SUN · 아사쿠사 · 구라마에',title:'아침 킷사텐 마무리 · 구라마에 공방 산책',text:'료칸 2분 컷 킷사 뉴라이트/SMOCO에서 마지막 스케치 → 구라마에 디자인 숍·로스터리 루프 → 아사쿠사역 직통 나리타.',chips:['🚬 아사쿠사 모닝','구라마에 공방','나리타 직통']}
+ {photo:'fleamarket',tag:'05 / 01.03 SUN · 고탄다 · 구라마에',title:'고탄다 플리마켓 · 구라마에 빈티지 숍',text:'아사쿠사선 직통으로 고탄다 TOC MOTTAINAI 플리마켓 디깅 → 구라마에 점심 → 道具屋nobori·KONCENT 그릇·디자인 잡화 → 아사쿠사역 직통 나리타.',chips:['🧺 플리마켓','빈티지 그릇','나리타 직통']}
 ];
 Object.assign(tripPhotos,{
  'architecture-horyuji':{src:'assets/photos/architecture-horyuji.jpg',width:960,height:640,title:'도쿄국립박물관 법륭사보물관',caption:'다니구치 요시오 설계 · 1/1 12:00–20:00 공식 개관',source:'https://www.tnm.jp/modules/r_free_page/index.php?id=119',credit:'Tokyo National Museum'},

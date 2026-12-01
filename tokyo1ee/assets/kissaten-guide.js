@@ -35,7 +35,7 @@
     {
       id: 'kuramae-rai',
       day: 0,
-      dayLabel: '12/30 (수) · 구라마에 밤',
+      dayLabel: '구라마에 · 숙소 6분 대안',
       tier: 'HOTEL 8분 · 비밀기지',
       name: 'Coffee Shop らい (라이)',
       ja: 'コーヒーショップ らい',
@@ -59,7 +59,7 @@
     {
       id: 'smoco-asakusa',
       day: 4,
-      dayLabel: '1/2 밤 · 1/3 아침 · 아사쿠사',
+      dayLabel: '아사쿠사 · 료칸 6분 대안',
       tier: '연말연시 보험 · 새벽 2:30',
       name: 'SMOCO SMOKING & COFFEE BAR',
       ja: 'スモコ 浅草',
@@ -107,8 +107,8 @@
     {
       id: 'newlight-asakusa',
       day: 4,
-      dayLabel: '1/3 (일) · 료칸 2분 컷',
-      tier: '1/3 아침 · 로큰롤 순킷사',
+      dayLabel: '아사쿠사 · 료칸 2분 대안',
+      tier: '로큰롤 순킷사',
       name: '킷사 뉴라이트',
       ja: '喫茶 ニューライト',
       area: '아사쿠사 · 료칸 카모가와 도보 2분',
@@ -179,7 +179,7 @@
     {
       id: 'kojo-ueno',
       day: 2,
-      dayLabel: '1/1·1/3 대안 · 히가시우에노',
+      dayLabel: '1/1 대안 · 히가시우에노',
       tier: '건축급 인테리어 · 지하 석조 홀',
       name: '킷사 코조 (고성)',
       ja: '喫茶 古城',
@@ -432,7 +432,7 @@
         <button type="button" class="kis-filter" data-kis-filter="1">12/31 긴자</button>
         <button type="button" class="kis-filter" data-kis-filter="2">1/1 우에노</button>
         <button type="button" class="kis-filter" data-kis-filter="3">1/2 시모키타·오쿠시부야</button>
-        <button type="button" class="kis-filter" data-kis-filter="4">1/3 아사쿠사</button>
+        <button type="button" class="kis-filter" data-kis-filter="4">아사쿠사 대안</button>
       </div>
 
       <div id="kissatenGrid" class="kis-grid"></div>

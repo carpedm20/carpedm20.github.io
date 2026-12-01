@@ -1037,3 +1037,9 @@ JET SET 下北沢店(2층 201호) 사진만 수록하고 Flash Disc Ranch는 넣
 - `assets/photos/place-jet-set-4.webp` — JET SET · 로고 슬립매트를 올린 시청용 턴테이블; FASHIONSNAP · 2025년 취재 사진.
   - Source: https://www.fashionsnap.com/article/record-shop-tokyo-9/
   - Image: https://fashionsnap-assets.com/asset/format=jpeg,width=1728/article/images/2025/06/jet-set-shimokitazawa-20250613-21-5078e835-00f6-487c-8437-ac10dc0b85ea.jpg
+
+## toc-flea · MOTTAINAI 플리마켓 · 고탄다 TOC
+
+- `assets/photos/fleamarket.webp` — Hotdogger 과거 TOC 플리마켓 안내 사진. 이번 행사 배치와 다를 수 있어요.
+- `assets/photos/category-flea-glass.webp`, `assets/photos/category-flea-camera.webp` — 찾아볼 물건 종류 예시 (출처: CATEGORY-FLEA-SOURCES.md).
+- `assets/photos/gotanda.webp` — Bernard Gagnon / Wikimedia Commons, CC BY-SA 3.0.

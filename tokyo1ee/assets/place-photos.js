@@ -2556,6 +2556,44 @@ const placePhotos={
    "width": 1200,
    "height": 800
   }
+ ],
+ "toc-flea": [
+  {
+   "src": "assets/photos/fleamarket.webp",
+   "alt": "고탄다 TOC · 실내 플리마켓 부스가 줄지어 선 과거 행사 모습",
+   "kind": "exterior",
+   "source": "https://hotdogger.jp/blogs/eventshop/e4-ba-94-e5-8f-8d-e7-94-b0-ef-bd-94-ef-bd-8f-ef-bd-83-e3-80-80-e3-83-88-e3-82-af-e3-83-88-e3-82-afbig-e3-83-95-e3-83-aa-e3-83-bc-e3-83-9e-e3-83-bc-e3-82-b1-e3-83-83-e3-83-88-e9-96-8b-e5-82-ac",
+   "credit": "Hotdogger · 과거 TOC 행사 사진 (이번 행사 배치와 다를 수 있음)",
+   "width": 560,
+   "height": 420
+  },
+  {
+   "src": "assets/photos/category-flea-glass.webp",
+   "alt": "쇼와 무늬 유리컵 · 플리마켓에서 찾아볼 물건 예시 (현행 복각품)",
+   "kind": "interior",
+   "source": "https://aderia-retro.com/collections/hananowa/products/1932",
+   "credit": "ADERIA RETRO · 공식 제품 사진 (종류 예시)",
+   "width": 900,
+   "height": 900
+  },
+  {
+   "src": "assets/photos/category-flea-camera.webp",
+   "alt": "Canon AF35M · 플리마켓에서 찾아볼 소형 필름카메라 예시",
+   "kind": "interior",
+   "source": "https://global.canon/ja/c-museum/product/film102.html",
+   "credit": "Canon Camera Museum · 자료 사진 (종류 예시)",
+   "width": 520,
+   "height": 342
+  },
+  {
+   "src": "assets/photos/gotanda.webp",
+   "alt": "고탄다 동네 풍경 · 플리마켓 전후로 걷는 메구로강 주변",
+   "kind": "exterior",
+   "source": "https://commons.wikimedia.org/wiki/File:Gotanda_District.jpg",
+   "credit": "Bernard Gagnon / Wikimedia Commons · CC BY-SA 3.0",
+   "width": 960,
+   "height": 702
+  }
  ]
 };
 /* 사진이 없던 매장 카드 → 기존 매장 갤러리(store-gallery.js)에 합치기 */

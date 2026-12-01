@@ -148,6 +148,8 @@
     { keys: ['spbs', 'camelback', 'monocle', '오쿠시부야', 'kamiyamacho', '神山町'], lat: 35.6652, lng: 139.6917, area: '오쿠시부야' },
     { keys: ['kitazawa bookstore', 'passage', 'echo records', 'donato', '진보초', 'jimbocho', '神保町'], lat: 35.6957, lng: 139.7580, area: '진보초' },
     { keys: ['koncent', '駒形2-6-10'], lat: 35.7087, lng: 139.7951, area: '구라마에·고마가타' },
+    { keys: ['nobori', '道具屋', '寿3-7-1'], lat: 35.7072, lng: 139.7925, area: '구라마에·고토부키' },
+    { keys: ['mottainai', '플리마켓', 'toc', '西五反田7-22-17', 'nishigotanda'], lat: 35.6230, lng: 139.7185, area: '고탄다' },
     { keys: ['半月', '한게츠', 'シノノメ', '시노노메'], lat: 35.7049, lng: 139.7897, area: '구라마에' },
     { keys: ['leaves coffee', '리브즈'], lat: 35.7073, lng: 139.7977, area: '구라마에' },
     { keys: ['lucent coffee', '루센트', '寿1-17-12'], lat: 35.7069, lng: 139.7908, area: '구라마에' },

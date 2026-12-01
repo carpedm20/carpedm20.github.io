@@ -66,6 +66,8 @@
     [/nui\./i, 'nui-hostel'],
     [/lucent|루센트/i, 'lucent-coffee'],
     [/koncent/i, 'koncent'],
+    [/nobori|노보리/i, 'store:east-douguya-nobori'],
+    [/플리마켓|MOTTAINAI|TOC/i, 'toc-flea'],
     [/leaves coffee|리브스 커피/i, 'leaves-coffee'],
     [/シノノメ|시노노메/, 'shinonome'],
     [/半月|한게쓰|반게츠/, 'hangetsu'],
