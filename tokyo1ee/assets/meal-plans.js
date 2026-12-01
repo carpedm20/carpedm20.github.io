@@ -14,7 +14,7 @@ const mealPlans = [
   },
   {
     lunch: {time:'점심', ids:['dialogue-shimokita','cheese-stand-shibuya'], note:'시모키타자와 빕구르망 비스트로(DIALOGUE) 또는 오쿠시부야 수제 부라타·화덕피자(SHIBUYA CHEESE STAND). 1/2 신년 영업 확인 후 한 곳을 골라요.'},
-    dinner: {time:'17:45', end:'19:15', ids:['path-tomigaya','soffitta-shibuya'], note:'료칸 카모가와 체크인(21:00 마감) 전에 여유 있게 먹는 이른 저녁! 오쿠시부야 감도 비스트로 PATH 또는 시부야역 5분 화덕피자 라 소피타 → 19:30 긴자선 직통으로 아사쿠사 복귀.'}
+    dinner: {time:'17:45', end:'19:15', ids:['path-tomigaya','soffitta-shibuya'], note:'료칸 카모가와 체크인(21:00 마감) 전에 여유 있게 먹는 이른 저녁! 오쿠시부야 비스트로 PATH 또는 시부야역 5분 화덕피자 라 소피타 → 19:30 긴자선 직통으로 아사쿠사 복귀.'}
   },
   {
     lunch: {time:'13:15', end:'14:25', ids:['yuwaeru-kuramae','sugita-kuramae'], note:'구라마에 산책 루프 안의 점심. 부드러운 네카세 현미 정식(유와에루) 또는 미쉐린 빕구르망 돈카츠(스기타). 1/3 영업 확인해요.'},
@@ -30,7 +30,7 @@ function mealsForDay(di) {
       plan.lunch.note = '하라주쿠·아오야마 동선 점심. 하라카도 5층 브랜드 돈카츠 또는 로스트비프 오노 중 줄이 짧은 곳으로.';
     } else if(planChoices.shops==='local') {
       plan.lunch.ids = ['lug-hatagaya','cheese-stand-shibuya'];
-      plan.lunch.note = '하타가야 로컬 감도 카페·비스트로 LUG 또는 오쿠시부야 SHIBUYA CHEESE STAND에서 점심.';
+      plan.lunch.note = '하타가야 로컬 카페·비스트로 LUG 또는 오쿠시부야 SHIBUYA CHEESE STAND에서 점심.';
     } else if(['books','east'].includes(planChoices.shops)) {
       plan.lunch.ids = ['cheese-stand-shibuya','kabenoana-shibuya'];
       plan.lunch.note = '시부야·오쿠시부야에서 점심 후 선택한 탐방 동네로 이동해요.';

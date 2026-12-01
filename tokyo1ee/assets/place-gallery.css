@@ -16,7 +16,7 @@
 .pg-nav button{display:grid;place-items:center;width:38px;height:38px;border:0;background:transparent;color:var(--ink,#141412);font-size:17px;cursor:pointer}
 .pg-nav button:disabled{opacity:.3;cursor:default}
 
-/* 사진 줄: 감도 지수·필수 정보·타임라인·간식 카드, '더 보기' */
+/* 사진 줄: 로컬 지수·필수 정보·타임라인·간식 카드, '더 보기' */
 .pg-row{margin:9px 0 10px}
 .pg-row-label{display:block;margin:0 0 6px;font:700 10.5px/1.2 var(--font-mono,ui-monospace,monospace);letter-spacing:.04em;color:var(--muted,#5d5950)}
 .pg-row-grid{display:grid;grid-template-columns:repeat(var(--pg-cols,3),minmax(0,1fr));gap:4px}

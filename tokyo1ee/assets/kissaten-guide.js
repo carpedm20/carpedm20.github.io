@@ -2,7 +2,7 @@
  * kissaten-guide.js — 동경의 1순위 위시리스트: "흡연되는 킷사텐에서 담배 피우며 그림 그리기"
  *
  * 전석 지류흡연(紙タバコ) 또는 완전 분연 흡연석에서 종이담배가 가능한 순킷사 10곳.
- * 실제 매장 사진(로컬 assets/photos/) + 라이트박스 확대 + 인라인 감도/유명도 + 도쿄 전체 레이더 연동.
+ * 실제 매장 사진(로컬 assets/photos/) + 라이트박스 확대 + 인라인 로컬/유명도 + 도쿄 전체 레이더 연동.
  */
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
       id: 'trois-chambres',
       day: 3,
       dayLabel: '1/2 (토) · 시모키타자와',
-      tier: 'BEST #1 · 홍대 감도 원픽',
+      tier: 'BEST #1 · 최고 추천',
       name: '카페 트로와 샹브르',
       ja: 'CAFE TROIS CHAMBRES',
       area: '시모키타자와 · 역 도보 4분',
@@ -21,7 +21,7 @@
       hip: 5,
       pop: 3,
       vibe: '1980년 창업 · 앤틱 조명 · 나무 테이블 · 넬드립',
-      why: '홍대·연남 감성 도쿄 끝판왕. 따뜻한 간접조명과 넓은 나무 테이블, 진한 넬드립 커피 향 속에서 담배 피우며 그림 그리기에 이만한 곳이 없어요.',
+      why: '도쿄 킷사텐 끝판왕. 따뜻한 간접조명과 넓은 나무 테이블, 진한 넬드립 커피 향 속에서 담배 피우며 그림 그리기에 이만한 곳이 없어요.',
       walk: '1/2 BONUS TRACK에서 도보 5분 — 시모키타 산책 하이라이트.',
       hours: '10:00–22:00 (부정기·연초 단축영업 확인)',
       menu: ['ニレ・ブレンド (니레 블렌드)', 'レアチーズケーキ (레어 치즈케이크)'],
@@ -228,7 +228,7 @@
       id: 'kayo-monnaka',
       day: 2,
       dayLabel: '1/1 (금) · 기요스미 대안',
-      tier: '로컬 감도 · 오에도선 1정거장',
+      tier: '로컬 픽 · 오에도선 1정거장',
       name: 'COFFEE カヨ (카요)',
       ja: 'COFFEE カヨ',
       area: '몬젠나카초 · 기요스미 다음 역',
@@ -323,10 +323,10 @@
               <span class="kis-smoke">🚬 ${esc(s.smoke)}</span>
               <span class="kis-sketch" title="스케치 쾌적도">✏️ 스케치 ${stars(s.sketch)}</span>
             </div>
-            <div class="gamdo-inline" aria-label="감도 ${s.hip}/5, 유명도 ${s.pop}/5">
-              <span class="gamdo-pill is-hip">감도 <b>${s.hip}/5</b> <i aria-hidden="true">${bars(s.hip)}</i></span>
+            <div class="gamdo-inline" aria-label="로컬 ${s.hip}/5, 유명도 ${s.pop}/5">
+              <span class="gamdo-pill is-hip">로컬 <b>${s.hip}/5</b> <i aria-hidden="true">${bars(s.hip)}</i></span>
               <span class="gamdo-pill is-pop">유명도 <b>${s.pop}/5</b> <i aria-hidden="true">${bars(s.pop)}</i></span>
-              <span class="gamdo-verdict ${isHiddenGem ? 'is-gem' : ''}">${isHiddenGem ? '🔥 숨은 감도' : s.pop >= 4 ? '⚡ 레전드 인기' : '✨ 로컬 픽'}</span>
+              <span class="gamdo-verdict ${isHiddenGem ? 'is-gem' : ''}">${isHiddenGem ? '🔥 숨은 보석' : s.pop >= 4 ? '⚡ 레전드 인기' : '✨ 로컬 픽'}</span>
             </div>
             <p class="kis-why">${esc(s.why)}</p>
             <div class="kis-meta">
@@ -396,7 +396,7 @@
         <div class="kis-banner-copy">
           <div class="kis-banner-tag">위시리스트 · 喫煙可能 喫茶店 &amp; 스케치</div>
           <h3>“일본 가서 꼭 하고 싶은 거: 흡연되는 킷사텐 가서 담배 피우면서 그림 그리기”</h3>
-          <p>도쿄는 2020년 이후 대부분 금연이거나 전자담배 전용이에요. <strong>실제 자리에서 종이담배(紙タバコ)를 피우며</strong> 미니 스케치북을 펼칠 수 있는 감도 높은 순킷사 10곳의 실제 분위기 사진과 동선을 한곳에 모았어요.</p>
+          <p>도쿄는 2020년 이후 대부분 금연이거나 전자담배 전용이에요. <strong>실제 자리에서 종이담배(紙タバコ)를 피우며</strong> 미니 스케치북을 펼칠 수 있는 분위기 좋은 순킷사 10곳의 실제 분위기 사진과 동선을 한곳에 모았어요.</p>
         </div>
         <div class="kis-kit">
           <strong>✏️ 담배 + 스케치 킷사텐 꿀팁</strong>

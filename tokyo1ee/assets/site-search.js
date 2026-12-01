@@ -1,5 +1,5 @@
 /*
- * site-search.js — 전체 일정 · 흡연 킷사텐 · 맛집 · 빈티지/서점 · 감도 · 편의점 · 일본어 통합 검색
+ * site-search.js — 전체 일정 · 흡연 킷사텐 · 맛집 · 빈티지/서점 · 로컬 지수 · 편의점 · 일본어 통합 검색
  *
  * 열기: 상단 검색창 / 모바일 하단 [검색] / 단축키 '/' 또는 Cmd/Ctrl+K
  * 기능: 한국어·일본어·영어·동의어 즉시 검색, 원탭 필터 칩, 결과 클릭 시
@@ -117,13 +117,13 @@
     if (Array.isArray(window.HIP_PLACES)) {
       window.HIP_PLACES.forEach((p) => {
         items.push({
-          type: '🔥 감도 픽',
-          badge: `감도 ${p.hip}/5`,
+          type: '🔥 로컬 픽',
+          badge: `로컬 ${p.hip}/5`,
           title: `${p.name} (${p.ja})`,
           sub: p.area,
           desc: p.why,
           mapQuery: p.addr || `${p.ja} Tokyo`,
-          text: norm([p.name, p.ja, p.area, p.why, '감도 힙 홍대 로컬'].join(' ')),
+          text: norm([p.name, p.ja, p.area, p.why, '힙 로컬 인디'].join(' ')),
           action: () => jumpToElement('#hip', 'hip')
         });
       });
@@ -350,7 +350,7 @@
     const wantsPhrase = tokens.some((t) => /^(일본어|회화|발음|재떨이|주문|계산|말|표현)$/.test(t));
     if (item.type === '🚬 흡연 킷사텐') score += 7;
     else if (item.type === '🏨 숙소·항공' || item.type === '♨️ 숙소·료칸' || item.type === '✈️ 항공·긴급') score += 3;
-    else if (item.type === '📅 일정' || item.type === '🍴 맛집·술' || item.type === '🛍️ 숍·서점·LP' || item.type === '🔥 감도 픽') score += 2;
+    else if (item.type === '📅 일정' || item.type === '🍴 맛집·술' || item.type === '🛍️ 숍·서점·LP' || item.type === '🔥 로컬 픽') score += 2;
     else if (item.type === '🗣️ 일본어') score += wantsPhrase ? 6 : -3;
     return Math.max(1, score);
   }

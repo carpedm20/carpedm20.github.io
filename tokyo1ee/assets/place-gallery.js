@@ -3,7 +3,7 @@
  *
  * 사진 데이터: assets/place-photos.js (placePhotos, 출처는 PLACE-PHOTOS-SOURCES.md)
  *   + 기존 매장 사진(storePhotos)을 'store:<id>' 키로 재사용.
- * 적용 대상: 감도 지수(hip-item) · 하루 동선(rf-item) · 타임라인 정류장 · 식당 카드 · 숙소/필수 정보 카드 ·
+ * 적용 대상: 로컬 지수(hip-item) · 하루 동선(rf-item) · 타임라인 정류장 · 식당 카드 · 숙소/필수 정보 카드 ·
  *   킷사텐 · 건축 · 료칸 카드(사진 1장 → '사진 더 보기' 줄) · 길거리 간식/커피 카드.
  * 매장 카드(store-option-card)는 place-photos.js 가 storePhotos 에 합쳐 기존 갤러리로 보여줘요.
  */
@@ -275,7 +275,7 @@
       attach(card, keys, card.classList.contains('hotel-card') ? 'hero' : 'row', name.replace(/^[^\w가-힣ぁ-んァ-ン一-龥]+/u, ''), (html) => card.querySelector('h3').insertAdjacentHTML(card.classList.contains('hotel-card') ? 'beforebegin' : 'afterend', html));
     });
 
-    // 4) 감도 지수 리스트
+    // 4) 로컬 지수 리스트
     document.querySelectorAll('.hip-item').forEach((item) => {
       if (item.querySelector('img')) return;
       const name = item.dataset.miniName || cardText(item, '.hip-head strong');

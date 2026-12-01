@@ -1,4 +1,4 @@
-/* site-search.css — 통합 즉시 검색 모달 (홍대 진 스타일 · 모바일 친화적) */
+/* site-search.css — 통합 즉시 검색 모달 (인디 진 스타일 · 모바일 친화적) */
 body.ss-open { overflow: hidden; }
 .ss-modal {
   position: fixed;

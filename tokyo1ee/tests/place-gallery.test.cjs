@@ -37,7 +37,7 @@ for (const cluster of Object.values(shopClusters)) {
   }
 }
 
-// 3. 감도 지수 리스트의 모든 장소가 사진 키에 매칭됨
+// 3. 로컬 지수 리스트의 모든 장소가 사진 키에 매칭됨
 const gallerySrc = read('assets/place-gallery.js');
 const gctx = { document: { readyState: 'complete', body: {}, addEventListener() {}, querySelectorAll: () => [], getElementById: () => null }, window: {}, MutationObserver: undefined, requestAnimationFrame: (f) => f(), matchMedia: () => ({ matches: false }), placePhotos, storePhotos };
 vm.createContext(gctx);
