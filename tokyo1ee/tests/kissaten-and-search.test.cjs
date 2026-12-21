@@ -42,14 +42,14 @@ const doc = {
 };
 const win = {};
 vm.runInNewContext(read('assets/kissaten-guide.js'), { window: win, document: doc });
-assert(Array.isArray(win.KISSATEN_SPOTS) && win.KISSATEN_SPOTS.length >= 10, 'expected >= 10 smoking kissaten');
+assert(Array.isArray(win.KISSATEN_SPOTS) && win.KISSATEN_SPOTS.length === 2, 'expected Galant + one backup');
 for (const s of win.KISSATEN_SPOTS) {
   assert(s.name && s.ja && s.addr && s.why && s.walk, `missing fields on ${s.id}`);
   assert(s.smoke.includes('紙タバコ'), `${s.name}: paper cigarette status missing`);
   assert(s.sketch >= 4 && s.sketch <= 5, `${s.name}: sketch rating out of range`);
   assert(s.day >= 0 && s.day <= 4, `${s.name}: invalid day ${s.day}`);
 }
-assert(els.kissatenGrid.innerHTML.includes('트로와 샹브르'), 'kissaten grid did not render Trois Chambres');
+assert(els.kissatenGrid.innerHTML.includes('갤런'), 'kissaten grid did not render Galant');
 assert(els.kissatenGuide.innerHTML.includes('紙巻きタバコ'), 'kissaten Japanese phrases missing');
 
 // 2. Site-wide Search test
@@ -67,12 +67,16 @@ vm.runInContext(read('assets/hip-index.js'), ctx);
 vm.runInContext(html.slice(html.indexOf('const days=['), html.indexOf('// 예약 완료된 숙소')), ctx);
 vm.runInContext(read('assets/site-search.js'), ctx);
 
+// 흡연 킷사텐·스케치는 1/1 하루, 한 번만
+const kisStops = vm.runInContext("days.flatMap((d,di)=>d.stops.filter(s=>/킷사|흡연|담배|스케치|🚬/.test(s.title+s.desc)).map(s=>di+':'+s.checkId))", ctx);
+assert.strictEqual(kisStops.join(), '2:kissaten-day3', `kissaten must appear once, on 1/1: ${kisStops}`);
+
 const idx = win.__buildSearchIndex();
 assert(idx.length >= 60, `search index too small: ${idx.length}`);
 
 for (const [q, expectedSub] of [
   ['담배', '흡연 킷사텐'],
-  ['그림', '트로와 샹브르'],
+  ['그림', '갤런'],
   ['시모키타', '시모키타자와'],
   ['구라마에', 'cloudy'],
   ['와인', 'Dochaku'],

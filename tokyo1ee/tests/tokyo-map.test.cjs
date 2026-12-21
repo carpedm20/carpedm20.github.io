@@ -38,8 +38,8 @@ assert(eng, 'TokyoMapEngine missing');
 assert.strictEqual(eng.isOutsideTokyo(35.772, 140.3929), true, 'Narita should be outside central Tokyo');
 assert.strictEqual(eng.isOutsideTokyo(35.6604, 139.6673), false, 'Shimokitazawa should be inside central Tokyo');
 
-// 2. All 10 kissaten must have real local photo files on disk + valid coords + gamdo ratings
-assert.strictEqual(win.KISSATEN_SPOTS.length, 10, 'expected 10 kissaten spots');
+// 2. Kissaten must have real local photo files on disk + valid coords + gamdo ratings
+assert.strictEqual(win.KISSATEN_SPOTS.length, 2, 'expected 2 kissaten spots');
 for (const s of win.KISSATEN_SPOTS) {
   assert(s.photo, `${s.id}: missing photo path`);
   const fullPath = path.join(root, s.photo);
@@ -74,4 +74,4 @@ assert(html.includes("new CustomEvent('tokyo:daysync'"), 'renderDays must broadc
 assert(read('assets/hover-minimap.js').includes("addEventListener('tokyo:daysync', syncToDay)"),
   'floating radar must follow tokyo:daysync');
 
-console.log(`ok - Tokyo overview map engine, 10 local kissaten photos & beacon rendering verified`);
+console.log(`ok - Tokyo overview map engine, kissaten photos & beacon rendering verified`);

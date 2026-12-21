@@ -9,8 +9,6 @@
   'use strict';
 
   const QUICK_CHIPS = [
-    { label: '🚬 흡연 킷사텐', q: '흡연 킷사텐' },
-    { label: '✏️ 스케치', q: '스케치' },
     { label: '🛍️ 빈티지·서점·LP', q: '빈티지 서점 레코드' },
     { label: '🍷 저녁·와인·바', q: '와인 바 저녁' },
     { label: '🚇 지하철·숙소', q: '숙소 지하철 료칸' },
@@ -348,7 +346,7 @@
       if (!matched) return 0;
     }
     const wantsPhrase = tokens.some((t) => /^(일본어|회화|발음|재떨이|주문|계산|말|표현)$/.test(t));
-    if (item.type === '🚬 흡연 킷사텐') score += 7;
+    if (item.type === '🚬 흡연 킷사텐') score += 4;
     else if (item.type === '🏨 숙소·항공' || item.type === '♨️ 숙소·료칸' || item.type === '✈️ 항공·긴급') score += 3;
     else if (item.type === '📅 일정' || item.type === '🍴 맛집·술' || item.type === '🛍️ 숍·서점·LP' || item.type === '🔥 로컬 픽') score += 2;
     else if (item.type === '🗣️ 일본어') score += wantsPhrase ? 6 : -3;
@@ -359,7 +357,7 @@
     const q = norm(rawQuery);
     if (!q) {
       // Show curated highlights when empty
-      return index.filter((x) => x.type === '🚬 흡연 킷사텐' || x.type === '🏨 숙소·항공' || x.type === '♨️ 숙소·료칸').slice(0, 12);
+      return index.filter((x) => x.type === '🏨 숙소·항공' || x.type === '♨️ 숙소·료칸').slice(0, 12);
     }
     const tokens = q.split(' ').filter(Boolean);
     return index
@@ -381,12 +379,12 @@
     const results = searchItems(ensureIndex(), q);
     countEl.textContent = q.trim()
       ? `"${q.trim()}" 검색 결과 ${results.length}건`
-      : `바로가기 · 흡연 킷사텐 & 확정 숙소 (${ensureIndex().length}개 항목 검색 가능)`;
+      : `바로가기 · 확정 숙소 (${ensureIndex().length}개 항목 검색 가능)`;
 
     if (!results.length) {
       listEl.innerHTML = `<div class="ss-empty">
         <p>일치하는 결과가 없어요.</p>
-        <small>예: 담배, 킷사텐, 스케치, 시모키타, 구라마에, 와인, 긴자선, 료칸, 재떨이</small>
+        <small>예: 시모키타, 구라마에, 와인, 긴자선, 료칸, 재떨이</small>
       </div>`;
       return;
     }
@@ -445,7 +443,7 @@
         <div class="ss-head">
           <div class="ss-input-wrap">
             <span class="ss-icon" aria-hidden="true">🔍</span>
-            <input id="siteSearchInput" type="search" placeholder="킷사텐, 담배, 시모키타, 와인, 지하철, 일본어 검색..." autocomplete="off" spellcheck="false" />
+            <input id="siteSearchInput" type="search" placeholder="시모키타, 와인, 지하철, 일본어 검색..." autocomplete="off" spellcheck="false" />
             <button type="button" class="ss-clear" id="siteSearchClear" aria-label="검색어 지우기">지우기</button>
           </div>
           <button type="button" class="ss-close" data-ss-close aria-label="검색 닫기">닫기 ✕</button>

@@ -15,14 +15,14 @@
 
   const PLACES = [
     // --- Day 1: 12/30 진보초 & 구라마에 나이트
-    { name: '🚬 간다 브라질', ja: '神田伯剌西爾', area: '진보초 고서점 거리 · 지하 1F', day: 0, pop: 3, hip: 5, inPlan: true, why: '1972년 지하 목조 킷사텐. 분연 흡연석 지류흡연 OK, 고서점 산책 뒤 첫 스케치 스폿.', addr: '千代田区神田神保町1-7 小宮山ビルB1F' },
     { name: 'cloudy · 타코 & 내추럴 와인', ja: 'cloudy 蔵前', area: '구라마에 · APA 호텔 도보 8분', day: 0, pop: 2, hip: 5, inPlan: true, why: '2025년 10월 오픈. 공원 앞 카운터에서 즐기는 비스트로 타코와 내추럴 와인.', addr: '台東区蔵前1-4-8' },
-    { name: '🚬 Coffee Shop らい', ja: 'コーヒーショップ らい', area: '구라마에 · APA 호텔 도보 6분', day: 0, pop: 1, hip: 5, inPlan: true, why: '스테인드글라스 반지하/2층 비밀기지. 전석 지류흡연 OK, 밤엔 바 타임(17–24시).', addr: '台東区三筋2-24-10' },
     { name: 'KITAZAWA · PASSAGE · ECHO RECORDS', ja: '神保町 古書店・レコード', area: '진보초 스즈란도리 도보 5분 루프', day: 0, pop: 3, hip: 5, inPlan: true, why: '양서·공유독립서점·재즈 바이닐 숍이 촘촘히 붙은 도쿄 지성+인디 골목.', addr: '千代田区神田神保町2-5' },
     { name: 'Dochaku · 고민가 와인 비스트로', ja: 'Dochaku 浅草', area: '니시아사쿠사 · APA 도보 12분', day: 0, pop: 2, hip: 5, inPlan: true, why: '오래된 목조 주택 개조 3층 내추럴 와인 바. 1층 스탠딩·2층 유기농 채소 오븐요리.', addr: '台東区西浅草2-17-11' },
 
+    { name: '만다라케 컴플렉스', ja: 'まんだらけ コンプレックス', area: '소토칸다 · 진보초에서 도보 15분', day: 0, pop: 4, hip: 4, inPlan: true, why: '중고 만화·동인지·레트로 토이가 층별로 쌓인 빌딩. 고서점 산책의 자연스러운 다음 코스.', addr: '千代田区外神田3-11-12' },
+
     // --- Day 2: 12/31 코미케 뒤 & 아사쿠사 송년
-    { name: '🚬 긴자 란즈 본점', ja: '銀座 和蘭豆 本店', area: '긴자 7초메 · 신바시 도보 6분', day: 1, pop: 3, hip: 5, inPlan: true, why: '1972년 어른의 순킷사, 전석 지류흡연 OK. 코미케 소음 뒤 넬드립 커피와 스케치.', addr: '中央区銀座7-3-13' },
+    { name: '아사쿠사 문화관광센터 8F', ja: '浅草文化観光センター', area: '가미나리몬 맞은편 · APA 8분', day: 1, pop: 4, hip: 4, inPlan: true, why: '구마 겐고 설계의 무료 전망 테라스. 송년 저녁 전 짧게 보는 야경.', addr: '台東区雷門2-18-9' },
     { name: '가미야 바 · 덴키브란', ja: '神谷バー', area: '아사쿠사 · APA 호텔 도보 10분', day: 1, pop: 4, hip: 5, inPlan: true, why: '1880년 일본 최초의 바. 식권 끊어 덴키브란+생맥주로 맞는 아사쿠사 송년의 밤.', addr: '台東区浅草1-1-1' },
     { name: '나미키 야부소바', ja: '並木藪蕎麦', area: '아사쿠사 가미나리몬 · APA 8분', day: 1, pop: 4, hip: 4, inPlan: true, why: '에도 3대 야부소바 본산. 12/31 오미소카에 따뜻한 사케와 토시코시 소바.', addr: '台東区雷門2-11-9' },
 
@@ -33,15 +33,12 @@
     { name: 'LUCENT COFFEE', ja: 'ルーセントコーヒー', area: '구라마에 · APA 도보 5분', day: 2, pop: 2, hip: 4, inPlan: true, why: '07:30 오픈 라이트 로스트 로스터리. 호텔 바로 앞 아침 커피 루틴.', addr: '台東区寿1-17-12' },
 
     // --- Day 4: 1/2 시모키타자와 & 오쿠시부야 (로컬 분위기 MAX)
-    { name: '🚬 카페 트로와 샹브르', ja: 'CAFE TROIS CHAMBRES', area: '시모키타자와 · 역 도보 4분', day: 3, pop: 3, hip: 5, inPlan: true, why: '★ BEST 스케치 스폿. 1980년 앤틱 우드, 전석 지류흡연 OK, 넬드립과 치즈케이크.', addr: '世田谷区代沢5-36-14' },
     { name: '시모키타자와 BONUS TRACK', ja: 'ボーナストラック', area: '시모키타자와 · 시부야에서 4분', day: 3, pop: 3, hip: 5, inPlan: true, why: '선로 위 독립 상점가. 本屋B&B · 일기서점 · pianola records · 가장 인디스러운 곳.', addr: '世田谷区代田2-36-15' },
     { name: 'CCX kitazawa · NOILL', ja: '下北沢 古着・アーカイブ', area: '시모키타자와 골목', day: 3, pop: 1, hip: 5, inPlan: true, why: '아파트 룸에 숨은 바이어 빈티지(CCX)와 리메이크·모드 빈티지(NOILL). 진짜 아는 사람만.', addr: '世田谷区北沢2-33-11' },
     { name: 'PATH · 도미가야 비스트로', ja: 'PATH 富ヶ谷', area: '오쿠시부야 · FUGLEN 3분', day: 3, pop: 4, hip: 5, inPlan: true, why: '도쿄 크리에이티브 씬의 대표 비스트로 & 내추럴 와인. 료칸 체크인 전 이른 저녁.', addr: '渋谷区富ヶ谷1-44-2' },
     { name: 'SPBS 본점 · FUGLEN · CAMELBACK', ja: '奥渋谷 カルチャー', area: '오쿠시부야 가미야마초·도미가야', day: 3, pop: 3, hip: 5, inPlan: true, why: '편집부 서점, 오슬로 커피&칵테일, 스시 장인 달걀 샌드가 도보 5분 안에!', addr: '渋谷区神山町17-3' },
-    { name: '🚬 커피전문점 샤르망 본점', ja: '珈琲専門店 シャルマン 本店', area: '오쿠시부야 · 쇼토', day: 3, pop: 2, hip: 4, inPlan: false, why: '시부야 번화가 바로 옆 고요한 전석 지류흡연 쇼와 순킷사. 오쿠시부야 스케치 쉼터.', addr: '渋谷区松濤1-29-3' },
 
     // --- Day 5: 1/3 아사쿠사 · 구라마에 크래프트 루프
-    { name: '🚬 SMOCO & 喫茶ニューライト', ja: 'スモコ・ニューライト', area: '아사쿠사 · 료칸 도보 2–6분', day: 'opt', pop: 2, hip: 5, inPlan: false, why: '료칸 코앞 전석 지류흡연 킷사텐 2곳 (일정 외 대안)! 새벽 2:30까지 여는 SMOCO + 로큰롤 순킷사 뉴라이트.', addr: '台東区雷門2-19-11' },
     { name: '菓子屋シノノメ · 喫茶半月', ja: '菓子屋シノノメ・喫茶半月', area: '구라마에 · 도보 루프', day: 4, pop: 2, hip: 5, inPlan: true, why: '구라마에 4초메 골목의 시크한 찻집(2023년 우구이스 빌딩 1층으로 이전)과 도보 거리 구움과자점. 제철 슈와 레어 치즈케이크 맛 최상.', addr: '台東区蔵前4-14-11' },
     { name: 'KONCENT · Leaves Coffee Roasters', ja: 'KONCENT・リーブスコーヒー', area: '구라마에 · 스미다강변', day: 4, pop: 3, hip: 4, inPlan: true, why: 'h concept 직영 디자인 잡화 + 다리 건너 통유리 스페셜티 로스터리 산책 루프.', addr: '台東区駒形2-6-10' },
 
