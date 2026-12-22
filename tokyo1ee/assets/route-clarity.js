@@ -59,22 +59,21 @@
   function stayFor(point, stops, isLast) {
     const T = toMin(point[1]);
     if (T == null || !Array.isArray(stops)) return null;
-    if (isLast && point[5] === '호텔') return { from: point[1], stay: true };
-    const timed = stops.filter((s) => toMin(s.t) != null);
-    const isMove = (s) => s.cat === '교통';
-    let s = timed.find((x) => toMin(x.t) === T);
-    if (s && isMove(s)) return { leave: s.t };
-    if (!s) {
-      // 호텔 도착처럼 '이동' 정류장의 도착(end) 시각에 맞는 지점
-      const idx = timed.findIndex((x) => toMin(x.end) != null && Math.abs(toMin(x.end) - T) <= 20);
-      if (idx >= 0) {
-        const next = timed[idx + 1];
-        if (!isMove(timed[idx])) s = timed[idx];
-        else return next && !isLast ? { from: timed[idx].end, to: next.t } : { from: timed[idx].end, stay: true };
-      }
+    const byKey = key => stops.find(x => x.checkId === key);
+    // Group consecutive activities at the same place, without treating a trip as a stay.
+    if (point[5] === '공항') return null;
+    if (isLast && ['호텔','숙소'].includes(point[5])) return { from: point[1], stay: true };
+    if (byKey('move-ryokan')) {
+      if (point[1] === '09:45') return { leave: point[1] };
+      if (point[1] === '10:00') return { from: point[1], to: byKey('move-ryokan').end };
+      if (point[1] === byKey('checkin-ryokan')?.t) return { from: point[1], to: byKey('ryokan-rest').end };
+      if (point[1] === byKey('sensoji-night')?.t) return null;
     }
-    if (!s) s = timed.find((x) => !isMove(x) && Math.abs(toMin(x.t) - T) <= 15);
+    if (point[1] === byKey('pickup-bags')?.t) return { leave: '15:40' };
+    if (point[1] === byKey('comiket-meet')?.t) return { from: point[1], to: '15:35' };
+    const s = stops.find(x => x.t === point[1]);
     if (!s || !s.end) return null;
+    if (s.cat === '교통') return { leave: s.t };
     return { from: s.t, to: s.end };
   }
   function stayHtml(st) {

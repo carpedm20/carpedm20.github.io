@@ -145,7 +145,7 @@
 <li>액세스 특급은 약 40분 간격 — 1/3 공항 가는 열차는 미리 시간 확인 (캐리어는 A2b 엘리베이터 이용)</li></ul></article>
 <article class="ess-card"><h3>🎍 연말연시 주의</h3><ul>
 <li>12/31–1/3은 작은 가게·식당이 쉬거나 단축 영업이 많아요 — 가기 전 구글 지도 영업시간 확인</li>
-<li>1/1은 공식 개관하는 법륭사보물관(12–20시) · 우에노 갤런 · 오쿠아사쿠사 madei / 시오도메 HARMONY 중심</li>
+<li>1/1 madei → 법륭사보물관(12–20시) → 우에노 갤런 → 구라마에 Nui. 또는 아사쿠사 몬블랑</li>
 <li>1/3은 귀경·참배 인파 — 공항 이동은 여유 있게</li></ul></article>
 <article class="ess-card ess-emergency"><h3>🆘 긴급</h3><ul>
 <li class="ess-big">경찰 110 · 구급/소방 119 (무료, 24시간)</li>
@@ -467,18 +467,18 @@
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoDialogTitle"><button type="button" id="photoDialogClose" class="photo-close" aria-label="사진 닫기">×</button><img id="photoDialogImage" alt=""><div class="photo-dialog-copy"><h3 id="photoDialogTitle"></h3><p id="photoDialogCaption"></p><a id="photoDialogCredit" target="_blank" rel="noopener"></a> <a id="photoDialogLicense" target="_blank" rel="noopener" hidden></a></div></dialog>
 <script src="assets/transit-rides.js?v=4"></script>
 <script src="assets/tokyo-map-engine.js?v=d920dac663"></script>
-<script src="assets/route-clarity.js?v=45e950a9cb"></script>
-<script src="assets/kissaten-guide.js?v=chill1"></script>
+<script src="assets/route-clarity.js?v=85cc943fd4"></script>
+<script src="assets/kissaten-guide.js?v=dcd68bb909"></script>
 <script src="assets/hip-index.js?v=185c2f2eee"></script>
 <script src="assets/mobile-qol.js?v=chill1"></script>
-<script src="assets/visuals.js?v=8ab27e653f"></script>
+<script src="assets/visuals.js?v=b5c420f650"></script>
 <script src="assets/discovery-guide.js?v=237aa28258"></script>
-<script src="assets/architecture-guide.js?v=chill1"></script>
+<script src="assets/architecture-guide.js?v=d1ec0b7d4b"></script>
 <script src="assets/ryokan-guide.js?v=128ba27394"></script>
 <script src="assets/overnight-guide.js?v=6e05111c26"></script>
 <script src="assets/konbini-extra.js?v=65bde4e9fc"></script>
 <script src="assets/venue-guides.js?v=fa8da0e23c"></script>
-<script src="assets/shop-options.js?v=12cbf351ce"></script>
+<script src="assets/shop-options.js?v=acbd9f1f0c"></script>
 <script src="assets/store-photos.js?v=83261e2fbc"></script>
 <script src="assets/place-photos.js?v=1"></script>
 <script src="assets/store-gallery.js?v=95769ecb52"></script>
@@ -498,7 +498,7 @@
 const GOOGLE_MAPS_API_KEY = 'AIzaSyB-K-mZmCrA5RYP1-lPNrtxvzrmCNhGQHk'; // Browser key restricted to carpedm20.github.io and Maps/Routes APIs.
  const $=(s)=>document.querySelector(s);const money=v=>'₩'+Math.round(v||0).toLocaleString('ko-KR');const icon=(id,cls='')=>`<svg class="ic ${cls}"><use href="#i-${id}"/></svg>`;const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);const dir=(a,b,mode='transit')=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+mode;const HOTEL='APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo';
 const sourceLinks=[['도쿄빅사이트역 U11 안내','https://www.yurikamome.co.jp/station-timetable/u-11.html'],['C109 공식 일정','https://comiket.co.jp/info-a/C109/C109Schedule.html'],['C109 외국인 참가 안내','https://www2.comiket.co.jp/info-a/TAFO/C109TAFO/index.html'],['카키모리 연말연시 휴무 공지','https://kakimori.com/blogs/news/2026december'],['KONCENT 매장 안내','https://koncent.jp/'],['Kindal 하라주쿠 점포','https://www.kind.co.jp/en/harajuku/'],['RAGTAG 하라주쿠 영업 안내','https://www.ragtag.jp/english/harajuku.html'],['M’s 아키하바라 공식 안내','https://www.ms-online.co.jp/page/akihabara-store']];
-sourceLinks.push(...foods.map(f=>[f.name,f.url]),...Object.values(shopClusters).flatMap(c=>c.stores.map(s=>[s.name,s.source])));
+sourceLinks.push(...foods.filter(f=>f.days.length).map(f=>[f.name,f.menu||f.url]),...Object.values(shopClusters).flatMap(c=>c.stores.map(s=>[s.name,s.source])));
 const days=[
  {
   "date": "12/30 WED",

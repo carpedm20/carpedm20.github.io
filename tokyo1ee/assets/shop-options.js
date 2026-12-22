@@ -623,7 +623,7 @@ const shopClusters={
       },
       {
         "id": "jinbocho-mandarake-opt",
-        "name": "만다라케 컴플렉스 (도보 15분)",
+        "name": "만다라케 컴플렉스 (도보 25–35분)",
         "area": "소토칸다 3-11-12 · 아키바 북쪽",
         "tag": "빈티지 만화·인쇄물·레트로 토이",
         "query": "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
@@ -790,4 +790,4 @@ const shopMoodExtraItems=[
     "check": "공식 온라인/룩북 사진 · 시부야 매장 재고 미확인"
   }
 ];
-function shopClustersForPlan(id){return ({base:['shimokita-indie'],harajuku:['harajuku-vintage','shibuya-vintage'],fashion:['aoyama-design'],local:['hatagaya-local'],books:['ebisu-books'],east:['east-art']})[id]||['shimokita-indie','okushibuya-select']}
+function shopClustersForPlan(id){return ({base:['shimokita-indie'],harajuku:['harajuku-vintage','shibuya-vintage'],fashion:['aoyama-design'],local:['hatagaya-local'],books:['ebisu-books'],east:['east-art']})[id]||['shimokita-indie']}
