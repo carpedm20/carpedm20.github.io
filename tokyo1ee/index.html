@@ -166,7 +166,7 @@
  </div>
  <div id="mobileMapSwitch" class="mobile-map-switch" role="group" aria-label="모바일 동선 보기 전환"><button type="button" data-map-view-btn="list" class="active" aria-pressed="true">📋 지도 + 동선 순서</button><button type="button" data-map-view-btn="map" aria-pressed="false">🗺️ 지도 크게 보기</button></div>
  <div class="map-controls"><div class="left"><label><input id="mapWalk" type="checkbox" checked> 도보</label><label><input id="mapTransit" type="checkbox" checked> 전철·이동</label><label><input id="mapShowHotel" type="checkbox" checked> 호텔 표시</label><label class="map-live-label" title="Google Routes API 유료 요청. 날짜별 실제 도보·전철 노선 계산"><input id="mapLiveRoutes" type="checkbox"> 실제 경로 (API)</label></div><button id="mapFitBtn" class="smallbtn">전체 경로 보기</button></div>
- <div class="map-body" data-mobile-view="list"><div class="map-canvas" data-engine="overview"><div id="tokyoOverviewWrap"><div id="tokyoOverviewMap"></div><div id="tokyoMapCallout" class="tm-callout"></div></div><div id="routeMap" role="application" aria-label="HTML에 내장된 Google Maps 지도"></div><div id="mapApiOverlay" class="map-api-overlay"><div><strong>Google Maps API 연결</strong><p>아래에서 웹사이트용 Google Maps API 키를 입력하면 지도 위에 날짜별 장소 핀과 이동선을 표시합니다. 키 없이도 도쿄 전체 동선 맵과 Google 지도를 사용할 수 있어요.</p><button type="button" id="mapApiOverlayButton">Google Maps API 키 설정</button></div></div><div id="mapFloatingLabel" class="map-floating">DAY 01 · 진보초·구라마에<small>지도 · Google Maps</small></div><button id="mapZoomBtn" class="map-zoom" type="button">↗ Google Maps</button></div><aside class="map-aside"><div class="map-aside-head"><strong id="mapListTitle">Day 01 이동 순서</strong><p id="mapListSummary">정류장을 가리키거나 탭하면 도쿄 전체 지도 위에서 위치가 반짝여요.</p></div><div id="mapRouteList" class="route-list"></div><div class="map-aside-bottom"><p class="route-note">실선은 도보, 점선은 전철 이동입니다. 각 구간 옆 <b>길찾기 ↗</b>를 누르면 Google Maps 실시간 도보·지하철 환승 경로가 바로 열립니다.</p><a id="googleMapDayLink" class="map-google-link" href="https://www.google.com/maps" target="_blank" rel="noopener">↗ Google Maps에서 이 날 도보 루트 열기</a></div></aside></div>
+ <div class="map-body" data-mobile-view="list"><div class="map-canvas" data-engine="overview"><div id="tokyoOverviewWrap"><div id="tokyoOverviewMap"></div><div id="tokyoMapCallout" class="tm-callout"></div></div><div id="routeMap" role="application" aria-label="HTML에 내장된 Google Maps 지도"></div><div id="mapApiOverlay" class="map-api-overlay"><div><strong>Google Maps API 연결</strong><p>아래에서 웹사이트용 Google Maps API 키를 입력하면 지도 위에 날짜별 장소 핀과 이동선을 표시합니다. 키 없이도 도쿄 전체 동선 맵과 Google 지도를 사용할 수 있어요.</p><button type="button" id="mapApiOverlayButton">Google Maps API 키 설정</button></div></div><div id="mapFloatingLabel" class="map-floating">DAY 01 · 진보초·아키하바라<small>지도 · Google Maps</small></div><button id="mapZoomBtn" class="map-zoom" type="button">↗ Google Maps</button></div><aside class="map-aside"><div class="map-aside-head"><strong id="mapListTitle">Day 01 이동 순서</strong><p id="mapListSummary">정류장을 가리키거나 탭하면 도쿄 전체 지도 위에서 위치가 반짝여요.</p></div><div id="mapRouteList" class="route-list"></div><div class="map-aside-bottom"><p class="route-note">실선은 도보, 점선은 전철 이동입니다. 각 구간 옆 <b>길찾기 ↗</b>를 누르면 Google Maps 실시간 도보·지하철 환승 경로가 바로 열립니다.</p><a id="googleMapDayLink" class="map-google-link" href="https://www.google.com/maps" target="_blank" rel="noopener">↗ Google Maps에서 이 날 도보 루트 열기</a></div></aside></div>
  <div id="mapRouteWarning" class="google-route-warning" role="status"></div>
   <details class="google-key-details" id="googleMapConfig"><summary>지도 연결 설정</summary><div>지도는 자동으로 연결됩니다. 연결에 문제가 있을 때만 다른 브라우저 API 키를 입력하세요. 이 사이트의 기본 키는 carpedm20.github.io에서만 사용할 수 있습니다. 변경한 키는 이 브라우저 세션에만 저장됩니다.</div><div class="google-key-row"><input id="googleMapApiKey" type="password" placeholder="Google Maps JavaScript API key" autocomplete="off" spellcheck="false" aria-label="Google Maps API 키"/><button id="googleMapApiApply" type="button">Google 지도 연결</button><button id="googleMapApiReset" type="button" style="background:#e7ebe5;color:#344135">연결 해제</button></div><p id="googleMapApiStatus" role="status" style="margin:6px 0 0">Google 지도를 연결하는 중입니다…</p></details>
 </div><div class="route-legend"><span class="legend-item"><i class="legend-stroke walk"></i>도보 · 실선</span><span class="legend-item"><i class="legend-stroke transit"></i>대중교통 · 개략 점선</span><span>실제 경로 모드는 Google Routes API 사용량 발생</span></div></section>
@@ -466,26 +466,26 @@
 <nav class="mobile-nav" id="mobileNav"><button data-anchor="schedule"><svg class="ic"><use href="#i-calendar"/></svg>동선·일정</button><button data-anchor="mapSection"><svg class="ic"><use href="#i-map"/></svg>지도</button><button data-anchor="food"><svg class="ic"><use href="#i-coffee"/></svg>맛집</button><button type="button" data-open-search=""><svg class="ic"><use href="#i-search"/></svg>검색</button><button data-anchor="essentials"><svg class="ic"><use href="#i-pin"/></svg>숙소·택시</button></nav><div class="toast" id="toast" role="status"></div>
 <dialog id="photoDialog" class="photo-dialog" aria-labelledby="photoDialogTitle"><button type="button" id="photoDialogClose" class="photo-close" aria-label="사진 닫기">×</button><img id="photoDialogImage" alt=""><div class="photo-dialog-copy"><h3 id="photoDialogTitle"></h3><p id="photoDialogCaption"></p><a id="photoDialogCredit" target="_blank" rel="noopener"></a> <a id="photoDialogLicense" target="_blank" rel="noopener" hidden></a></div></dialog>
 <script src="assets/transit-rides.js?v=4"></script>
-<script src="assets/tokyo-map-engine.js?v=d920dac663"></script>
-<script src="assets/route-clarity.js?v=85cc943fd4"></script>
+<script src="assets/tokyo-map-engine.js?v=fff1c22dbd"></script>
+<script src="assets/route-clarity.js?v=d941119ef8"></script>
 <script src="assets/kissaten-guide.js?v=dcd68bb909"></script>
-<script src="assets/hip-index.js?v=185c2f2eee"></script>
+<script src="assets/hip-index.js?v=b1e0dac0f6"></script>
 <script src="assets/mobile-qol.js?v=chill1"></script>
-<script src="assets/visuals.js?v=b5c420f650"></script>
+<script src="assets/visuals.js?v=1ca2684f3c"></script>
 <script src="assets/discovery-guide.js?v=237aa28258"></script>
 <script src="assets/architecture-guide.js?v=d1ec0b7d4b"></script>
 <script src="assets/ryokan-guide.js?v=128ba27394"></script>
 <script src="assets/overnight-guide.js?v=6e05111c26"></script>
 <script src="assets/konbini-extra.js?v=65bde4e9fc"></script>
 <script src="assets/venue-guides.js?v=fa8da0e23c"></script>
-<script src="assets/shop-options.js?v=acbd9f1f0c"></script>
+<script src="assets/shop-options.js?v=9a8a294154"></script>
 <script src="assets/store-photos.js?v=83261e2fbc"></script>
 <script src="assets/place-photos.js?v=1"></script>
 <script src="assets/store-gallery.js?v=95769ecb52"></script>
 <script src="assets/store-shopping.js?v=0ed2f6635a"></script>
 <script src="assets/store-shopping-extra.js?v=8b8d823e5e"></script>
 <script src="assets/shopping-guide.js?v=42642b7e2a"></script>
-<script src="assets/trip-plan.js?v=2a5b720efb"></script>
+<script src="assets/trip-plan.js?v=97aa609bf7"></script>
 <script src="assets/map-options.js?v=6692b68e4e"></script>
 <script src="assets/food-options.js?v=zine1"></script>
 <script src="assets/konbini-nutrition.js?v=04a17708f0"></script>
@@ -493,7 +493,7 @@
 <script src="assets/cafe-menu-photos.js?v=bdd93a1b93"></script>
 <script src="assets/horse-culture.js?v=zine1"></script>
 <script src="assets/food-guide.js?v=53f3edcfa0"></script>
-<script src="assets/meal-plans.js?v=22922cb027"></script>
+<script src="assets/meal-plans.js?v=a27a94a8fd"></script>
 <script>
 const GOOGLE_MAPS_API_KEY = 'AIzaSyB-K-mZmCrA5RYP1-lPNrtxvzrmCNhGQHk'; // Browser key restricted to carpedm20.github.io and Maps/Routes APIs.
  const $=(s)=>document.querySelector(s);const money=v=>'₩'+Math.round(v||0).toLocaleString('ko-KR');const icon=(id,cls='')=>`<svg class="ic ${cls}"><use href="#i-${id}"/></svg>`;const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);const dir=(a,b,mode='transit')=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b)+'&travelmode='+mode;const HOTEL='APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo';
@@ -502,15 +502,15 @@ sourceLinks.push(...foods.filter(f=>f.days.length).map(f=>[f.name,f.menu||f.url]
 const days=[
  {
   "date": "12/30 WED",
-  "tab": "진보초·구라마에",
-  "sub": "고서·만다라케·와인",
-  "head": "진보초 고서점과 만다라케, 구라마에의 밤",
-  "desc": "나리타 → APA 구라마에 짐 맡기기 → 진보초 고서·바이닐 → 만다라케 컴플렉스 → 숙소 옆 내추럴 와인",
+  "tab": "진보초·아키하바라",
+  "sub": "고서·피규어·레트로 게임",
+  "head": "진보초 고서점에서 아키하바라 전자상가까지",
+  "desc": "나리타 → APA 짐 보관 → 진보초 카레와 고서점 → 라디오회관 → 만다라케 → 스루가야와 가챠 → 구라마에 저녁",
   "crowd": "medium",
   "crowdText": "보통",
   "transit": "약 105~125분",
-  "tip": "13:20 APA 출발 → 진보초역 A7 → 에티오피아 본점. 저녁은 18:20 호텔에서 출발해 구라마에로 걸어가요.",
-  "warning": "12/30 저녁은 cloudy 영업을 확인한 경우에만 들러요. 답이 없으면 23:00까지 여는 드래곤으로 가요.",
+  "tip": "16:00 진보초 출발. 아키하바라역에서 스에히로초역까지 북쪽으로 걸어요. 18:30 긴자선으로 이동해 19시쯤 호텔 체크인, 19:40 저녁.",
+  "warning": "라디오회관 5층 magi는 휴무예요. 늦어지면 가챠부터 생략해요. cloudy 연말 영업이 불확실하면 구라마에 드래곤으로 바꿔요.",
   "stops": [
    {
     "t": "08:35",
@@ -618,11 +618,11 @@ const days=[
    },
    {
     "t": "15:00",
-    "title": "진보초 고서점 · 바이닐 · 인쇄물 산책",
-    "desc": "스즈란도리와 야스쿠니도리를 일직선으로 걸으며 KITAZAWA BOOKSTORE, PASSAGE 공유서점, ECHO·Donato 레코드숍을 느긋하게 디깅해요.",
+    "title": "진보초 고서점 · 바이닐 산책",
+    "desc": "스즈란도리에서 문을 연 서점과 음반 가게 한두 곳만 골라요. 16시에 아키하바라로 출발해요. 입국이 늦어지면 이 구간을 줄여요.",
     "cat": "골목 탐방",
-    "place": "Jimbocho Book Town, Kanda Jimbocho, Chiyoda, Tokyo",
-    "end": "16:10",
+    "place": "神田すずらん通り 神保町",
+    "end": "16:00",
     "feature": 1,
     "checkId": "jinbocho-walk",
     "leg": {
@@ -631,46 +631,112 @@ const days=[
      "mode": "walking",
      "min": "5–8분",
      "how": "서쪽으로 스즈란도리 → 고서점 거리"
+    },
+    "book": "https://passage.allreviews.jp/topics/692"
+   },
+   {
+    "t": "16:00",
+    "end": "16:30",
+    "title": "진보초 → 아키하바라 라디오회관",
+    "place": "秋葉原ラジオ会館 東京都千代田区外神田1-15-16",
+    "desc": "스즈란도리에서 야스쿠니도리를 따라 동쪽으로 걸어요. 주오도리에서 만세이바시를 건너 JR 아키하바라역 전자상가 출구 쪽으로 가요.",
+    "checkId": "to-radio",
+    "cat": "교통",
+    "leg": {
+     "from": "神田すずらん通り 神保町",
+     "to": "秋葉原ラジオ会館 東京都千代田区外神田1-15-16",
+     "mode": "walking",
+     "min": "25–30분",
+     "how": "야스쿠니도리 → 주오도리 → 만세이바시 → 전자상가 출구"
     }
    },
    {
-    "t": "16:45",
+    "t": "16:30",
+    "end": "17:05",
+    "title": "아키하바라 라디오회관 · 피규어와 굿즈",
+    "place": "秋葉原ラジオ会館 東京都千代田区外神田1-15-16",
+    "desc": "4층 아미아미(평소 11:00–20:00) → 5층 아키바노엑스(10:00–20:00, 연말 변경 없음). 같은 층 magi는 12/29–1/3 휴무예요. 17:05에 나와 만다라케로 걸어요.",
+    "checkId": "akiba-radio",
+    "cat": "피규어·굿즈",
+    "book": "https://akihabara-radiokaikan.co.jp/floor-guide/",
+    "gallery": [
+     "radio"
+    ],
+    "feature": 1
+   },
+   {
+    "t": "17:15",
+    "end": "17:55",
     "title": "만다라케 컴플렉스 · 중고 만화와 레트로 토이",
-    "desc": "진보초에서 걸어서 이어지는 8층 중고 만화·동인지·레트로 토이 빌딩. 층을 다 돌기보다 빈티지 만화·인쇄물과 토이 층만 골라 봐요. (연말 영업시간 확인)",
-    "cat": "오타쿠",
     "place": "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
-    "end": "17:35",
-    "feature": 1,
+    "desc": "라디오회관에서 북쪽으로 7–10분. 컴플렉스 본관에서 중고 만화와 토이 위주로 봐요. 매장 안내는 연중무휴 12:00–20:00.",
+    "checkId": "mandarake-day1",
+    "cat": "만화·토이",
+    "book": "https://www.mandarake.co.jp/dir/cmp/",
     "gallery": [
      "mandarake"
     ],
-    "checkId": "mandarake-day1",
+    "feature": 1,
     "leg": {
-     "from": "Jimbocho Book Town Tokyo",
+     "from": "秋葉原ラジオ会館 東京都千代田区外神田1-15-16",
      "to": "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
      "mode": "walking",
-     "min": "25–35분",
-     "how": "야스쿠니도리 동쪽 → 소토칸다 방면 도보"
+     "min": "7–10분",
+     "how": "전자상가에서 주오도리 서쪽 골목으로"
     }
    },
    {
-    "t": "17:40",
-    "title": "구라마에 호텔 체크인·짐 풀기",
-    "desc": "만다라케 근처 스에히로초역에서 긴자선 한 번에 아사쿠사까지. 호텔에 체크인하고 가볍게 옷 정리 뒤 도보로 저녁 먹으러 나가요.",
-    "cat": "교통",
-    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
+    "t": "18:00",
     "end": "18:20",
-    "checkId": "back-kuramae-1",
+    "title": "스루가야 아키하바라 게임관 · 레트로 게임",
+    "place": "駿河屋 秋葉原ゲーム館 東京都千代田区外神田3-15-4 2F",
+    "desc": "만다라케에서 도보 약 5분. 1층 매입센터를 지나 2층 게임관에서 레트로 게임, 공략집, 게임 잡지를 봐요. 평일 11:00–21:00.",
+    "checkId": "akiba-games",
+    "cat": "레트로 게임",
+    "book": "https://www.suruga-ya.jp/feature/realstore/akihabara_game/index.html",
     "leg": {
      "from": "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
+     "to": "駿河屋 秋葉原ゲーム館 東京都千代田区外神田3-15-4 2F",
+     "mode": "walking",
+     "min": "약 5분",
+     "how": "스에히로초역 방면으로 북쪽 이동 · 2층 게임관"
+    }
+   },
+   {
+    "t": "18:20",
+    "end": "18:30",
+    "title": "선택 · 아키하바라 가챠폰회관",
+    "place": "秋葉原ガチャポン会館 東京都千代田区外神田3-15-5 MNビル1F",
+    "desc": "바로 옆 MN빌딩 1층에서 가챠 한두 번. 평일 11:00–20:00, 연말 변동 가능. 18:30에 스에히로초역으로 출발해요.",
+    "checkId": "akiba-gacha",
+    "cat": "가챠",
+    "book": "https://www.akibagacha.com/",
+    "leg": {
+     "from": "駿河屋 秋葉原ゲーム館 東京都千代田区外神田3-15-4 2F",
+     "to": "秋葉原ガチャポン会館 東京都千代田区外神田3-15-5 MNビル1F",
+     "mode": "walking",
+     "min": "약 1분",
+     "how": "바로 옆 MN빌딩 1층"
+    }
+   },
+   {
+    "t": "18:30",
+    "end": "19:00",
+    "title": "아키하바라 → APA 구라마에키타 · 긴자선 직통",
+    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
+    "desc": "가챠폰회관에서 긴자선 스에히로초역(G14)까지 도보 약 2분. 아사쿠사행(浅草方面) 5정거장 → 아사쿠사역(G19)에서 APA까지 도보 약 9분.",
+    "checkId": "back-kuramae-1",
+    "cat": "교통",
+    "leg": {
+     "from": "秋葉原ガチャポン会館 東京都千代田区外神田3-15-5 MNビル1F",
      "to": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
      "mode": "transit",
-     "min": "25~30분",
-     "how": "스에히로초역 도보 4분 → 긴자선 직통 → 도보 약 9분"
+     "min": "25–30분",
+     "how": "스에히로초역 → 긴자선 아사쿠사행 → APA"
     },
     "ride": [
      {
-      "walk": "만다라케 → 도쿄메트로 긴자선 스에히로초역(G14) 도보 약 4분"
+      "walk": "가챠폰회관 → 긴자선 스에히로초역(G14) 아사쿠사 방면 입구까지 약 2분"
      },
      {
       "line": "ginza",
@@ -687,12 +753,21 @@ const days=[
     ]
    },
    {
-    "t": "18:40",
-    "title": "저녁 · cloudy 구라마에 타코 & 내추럴 와인",
-    "desc": "cloudy는 평소 수요일 17:00–22:00. 12/30 특별영업 미확인. APA를 나서기 전에 확인하고, 불확실하면 같은 구라마에의 드래곤(17:00–23:00)으로 가요.",
+    "t": "19:00",
+    "end": "19:20",
+    "title": "APA 구라마에키타 체크인 · 짐 풀기",
+    "place": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
+    "desc": "낮에 맡긴 짐을 찾아 체크인하고 쇼핑한 물건을 방에 두고 나와요. cloudy 영업을 확인하고 19:20에 저녁 먹으러 출발해요.",
+    "checkId": "checkin-apa",
+    "cat": "숙소"
+   },
+   {
+    "t": "19:40",
+    "title": "구라마에 저녁 · cloudy 또는 드래곤",
+    "desc": "cloudy는 평소 수요일 17:00–22:00, 음식 주문 마감 21:00. 12/30 특별영업 미확인. 영업이 불확실하거나 늦어지면 구라마에 드래곤(17:00–23:00)으로 가요.",
     "cat": "식사",
     "place": "cloudy 蔵前 東京都台東区蔵前1-4-8",
-    "end": "20:10",
+    "end": "20:45",
     "feature": 1,
     "foodId": "cloudy-kuramae",
     "checkId": "meal-dinner",
@@ -706,11 +781,11 @@ const days=[
     "book": "https://www.tablecheck.com/ja/cloudy/reserve/message"
    },
    {
-    "t": "20:30",
-    "title": "구라마에 밤 한 잔 · Nui. 라운지",
-    "desc": "평소 바 18:00–다음 날 00:30. 12/30 특별영업 미확인. 닫았다면 APA로 바로 돌아가요.",
+    "t": "21:00",
+    "title": "선택 · 구라마에 Nui. 라운지",
+    "desc": "저녁 후 10–15분 걸어 한 잔. 평소 바 18:00–다음 날 00:30, 12/30 특별영업 미확인. 저녁이 길어지거나 피곤하면 바로 APA로 돌아가요.",
     "cat": "휴식",
-    "place": "Nui. HOSTEL & BAR LOUNGE 東京都台東区蔵前2-14-13",
+    "place": "Nui. HOSTEL & BAR LOUNGE, 2-14-13 Kuramae, Taito, Tokyo",
     "end": "22:00",
     "checkId": "kuramae-night-1",
     "leg": {
@@ -1643,13 +1718,14 @@ const hotels=[
 const routeDays=[
  {
   "color": "#e64227",
-  "name": "12/30 · 진보초·구라마에",
+  "name": "12/30 · 진보초 → 아키하바라 → 구라마에",
   "short": "12/30",
   "walkLoop": [
-   "Jimbocho Station Exit A7 Tokyo",
-   "エチオピア 本店 東京都千代田区神田小川町3-10-6",
-   "KITAZAWA BOOKSTORE 東京都千代田区神田神保町2-5",
-   "まんだらけ コンプレックス 東京都千代田区外神田3-11-12"
+   "神田すずらん通り 神保町",
+   "秋葉原ラジオ会館 東京都千代田区外神田1-15-16",
+   "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
+   "駿河屋 秋葉原ゲーム館 東京都千代田区外神田3-15-4 2F",
+   "秋葉原ガチャポン会館 東京都千代田区外神田3-15-5 MNビル1F"
   ],
   "points": [
    [
@@ -1677,16 +1753,48 @@ const routeDays=[
     "점심"
    ],
    [
+    "진보초 · 스즈란도리",
+    "15:00",
+    35.6955,
+    139.7587,
+    "神田すずらん通り 神保町",
+    "서점"
+   ],
+   [
+    "아키하바라 라디오회관",
+    "16:30",
+    35.697903,
+    139.771906,
+    "秋葉原ラジオ会館 東京都千代田区外神田1-15-16",
+    "피규어"
+   ],
+   [
     "만다라케 컴플렉스",
-    "16:45",
-    35.7021,
-    139.7718,
+    "17:15",
+    35.700379,
+    139.77052,
     "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
-    "쇼핑"
+    "만화·토이"
+   ],
+   [
+    "스루가야 게임관 2층",
+    "18:00",
+    35.70175,
+    139.77127,
+    "駿河屋 秋葉原ゲーム館 東京都千代田区外神田3-15-4 2F",
+    "게임"
+   ],
+   [
+    "가챠폰회관 · 선택",
+    "18:20",
+    35.70183,
+    139.771228,
+    "秋葉原ガチャポン会館 東京都千代田区外神田3-15-5 MNビル1F",
+    "가챠"
    ],
    [
     "APA 구라마에키타 (체크인)",
-    "18:20",
+    "19:00",
     35.7058,
     139.7957,
     "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
@@ -1694,7 +1802,7 @@ const routeDays=[
    ],
    [
     "cloudy · 연말 영업 확인 후 방문",
-    "18:40",
+    "19:40",
     35.7002,
     139.7906,
     "cloudy 蔵前 東京都台東区蔵前1-4-8",
@@ -1702,7 +1810,7 @@ const routeDays=[
    ],
    [
     "Nui. 라운지 · 선택",
-    "20:30",
+    "21:00",
     35.70383,
     139.79341,
     "Nui. HOSTEL & BAR LOUNGE 東京都台東区蔵前2-14-13",
@@ -1720,11 +1828,27 @@ const routeDays=[
    ],
    [
     "walking",
-    "25–35분 · 진보초 → 소토칸다 도보"
+    "5–8분 · 스즈란도리 서점가"
+   ],
+   [
+    "walking",
+    "16:00 출발 · 25–30분 · 만세이바시 경유"
+   ],
+   [
+    "walking",
+    "7–10분 · 주오도리 서쪽 골목"
+   ],
+   [
+    "walking",
+    "5분 · 북쪽으로 걸어 게임관 2층"
+   ],
+   [
+    "walking",
+    "1분 · 옆 건물 1층"
    ],
    [
     "transit",
-    "25~30분 · 스에히로초 → 긴자선 직통 → 도보 9분"
+    "18:30 출발 · 스에히로초 G14 → 아사쿠사 G19 → APA"
    ],
    [
     "walking",

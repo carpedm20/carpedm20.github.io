@@ -404,15 +404,15 @@ const shopClusters={
   },
   "akiba-culture": {
     "id": "akiba-culture",
-    "title": "아키하바라 · 게임, 책, 음악 중 골라 걷기",
-    "area": "아키하바라 · 스에히로초 · SEEKBASE",
-    "note": "라디오회관·만다라케를 한 시간씩 고정하지 않고, 이 구역에서 끌리는 2–3곳만 골라요. 피규어보다 게임·보드게임·책·레코드 중심. 만다라케 두 곳은 서로 다른 건물이며, SEEKBASE 두 곳은 같은 고가 아래 상점가예요. 12/30 특별영업은 출발 전 확인해요.",
+    "title": "아키하바라 · 피규어와 만화, 레트로 게임",
+    "area": "전자상가 출구 → 스에히로초",
+    "note": "16:30 라디오회관 → 17:15 만다라케 본관 → 18:00 스루가야 게임관 → 가챠폰회관. 다른 후보는 시간 여유가 있을 때만 골라요.",
     "stores": [
       {
         "id": "akiba-radio-kaikan",
         "name": "아키하바라 라디오회관",
         "area": "소토칸다 1-15-16 · 여러 매장이 든 건물",
-        "tag": "보드게임·카드·오디오 소품",
+        "tag": "4층 아미아미 · 5층 아키바노엑스 (magi 휴무)",
         "query": "秋葉原ラジオ会館 東京都千代田区外神田1-15-16",
         "source": "https://akihabara-radiokaikan.co.jp/floor-guide/",
         "guideKey": "radio",
@@ -442,7 +442,15 @@ const shopClusters={
         "area": "소토칸다 3-15-4 · 2F",
         "tag": "레트로 게임·공략집·게임 잡지",
         "query": "駿河屋 秋葉原ゲーム館 東京都千代田区外神田3-15-4 2F",
-        "source": "https://www.suruga-ya.com/en/shoplist"
+        "source": "https://www.suruga-ya.jp/feature/realstore/akihabara_game/index.html"
+      },
+      {
+        "id": "akiba-gachapon-hall",
+        "name": "아키하바라 가챠폰회관",
+        "area": "소토칸다 3-15-5 · MN빌딩 1층",
+        "tag": "게임관 옆 캡슐 토이",
+        "query": "秋葉原ガチャポン会館 東京都千代田区外神田3-15-5 MNビル1F",
+        "source": "https://www.akibagacha.com/"
       },
       {
         "id": "akiba-recofan",
@@ -586,7 +594,7 @@ const shopClusters={
     "id": "jinbocho-books",
     "title": "진보초 고서점 · 바이닐 · 인쇄물 골목",
     "area": "진보초 스즈란도리 · 야스쿠니도리 · 도보 5–8분 루프",
-    "note": "호텔(APA 구라마에)에서 18분 컷. 관광지 아키하바라 대신 취향 깊은 도쿄 고서점·독립서점·바이닐 숍을 걸어서 돌아요. 12/30 연말 단축 영업은 방문 전 확인하고, 원하면 도보 12분 거리의 만다라케 컴플렉스도 이을 수 있어요.",
+    "note": "스즈란도리에서 문을 연 서점과 음반 가게 한두 곳만 골라요. 16시에 아키하바라로 출발해요. 입국이 늦어지면 이 구간을 줄여요.",
     "stores": [
       {
         "id": "jinbocho-kitazawa",
@@ -606,29 +614,12 @@ const shopClusters={
         "source": "https://passage.allreviews.jp/"
       },
       {
-        "id": "jinbocho-echo",
-        "name": "ECHO RECORDS · 에코 레코드",
-        "area": "니시칸다 3-8-5 2F · 진보초역 도보 5분",
-        "tag": "사이키·크라우트록·월드 중고 바이닐 · 커피·맥주 카운터",
-        "query": "ECHO RECORDS 東京都千代田区西神田3-8-5",
-        "source": "https://maps.google.com/?q=ECHO+RECORDS+%E7%A5%9E%E4%BF%9D%E7%94%BA"
-      },
-      {
         "id": "jinbocho-donato",
         "name": "Donato · 도나토 레코드",
         "area": "진보초 1-39-8 2F (2025 이전) · 14–19시 · 일 휴무",
         "tag": "재즈·인디 LP 셀렉트 · 손글씨 해설 팝",
         "query": "Donato レコード 東京都千代田区神田神保町1-39-8",
         "source": "https://maps.google.com/?q=Donato+%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89+%E7%A5%9E%E4%BF%9D%E7%94%BA"
-      },
-      {
-        "id": "jinbocho-mandarake-opt",
-        "name": "만다라케 컴플렉스 (도보 25–35분)",
-        "area": "소토칸다 3-11-12 · 아키바 북쪽",
-        "tag": "빈티지 만화·인쇄물·레트로 토이",
-        "query": "まんだらけ コンプレックス 東京都千代田区外神田3-11-12",
-        "source": "https://www.mandarake.co.jp/dir/cmp/",
-        "photo": "mandarake"
       }
     ]
   },

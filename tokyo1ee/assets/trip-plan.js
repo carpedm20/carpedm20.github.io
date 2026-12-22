@@ -17,7 +17,7 @@ function attachPlanPanel(){const panel=document.querySelector('#tripPlanPanel');
 const shopAreaPhotos={'jinbocho-books':'discover-cow','shimokita-indie':'discover-flotsam','okushibuya-select':'shibuya','harajuku-vintage':'catstreet','shibuya-vintage':'shibuya','aoyama-design':'discover-yoke','hatagaya-local':'discover-bullpen','ebisu-books':'discover-cow','east-art':'discover-skac','akiba-culture':'akihabara','akiba-adult':'akihabara'};
 function shopActivityStop(id,t){const c=shopClusters[id];return {t,title:c.title,cat:'골목 탐방',desc:c.note||'마음에 드는 2–3곳만 천천히 걸어봐요.',shopCluster:id,photo:shopAreaPhotos[id],hideScenePhoto:true,checkId:'browse-'+id}}
 function shoppingMapRoute(di){const base=routeDays[di],hotel=mapBaseHotel(),shoppingNote='동네 간 매끄러운 도보 흐름 기준입니다. 모든 후보를 돌지 않고 끌리는 2–3곳만 여유롭게 즐겨요.';
- if(di===0)return {...base,name:'12/30 · 진보초 고서·만다라케 → 구라마에 밤',note:shoppingNote,flexibleShopping:true,shopActivityId:'jinbocho-books'};
+ if(di===0)return {...base,name:base.name,note:'16:00 진보초에서 출발해 전자상가를 남쪽부터 북쪽으로 걸어요. 18:30 스에히로초역으로 출발해요.',flexibleShopping:true,shopActivityId:'jinbocho-books'};
  const id=planChoices.shops;
  if(id==='base')return {...base,name:'01/02 · 시모키타자와 → 아사쿠사 료칸과 저녁',note:shoppingNote,flexibleShopping:true,shopActivityId:'shimokita-indie'};
  const areas={
