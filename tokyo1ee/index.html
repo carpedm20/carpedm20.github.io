@@ -134,7 +134,7 @@
 <article class="ess-card"><h3>♨️ 1/2–1/3 · 료칸 카모가와 아사쿠사</h3><ul>
 <li class="ess-big">旅館 加茂川 · 東京都台東区浅草1-30-10</li>
 <li>체크인 15:00–<b>21:00 마감</b> · 체크아웃 10:00 · 화실 이코노미</li>
-<li>짐 접수 10:00부터 · 10:15 출발 · 전세탕 30분 배정 시간 확인</li>
+<li>짐 접수 10:00부터 · 10:15 출발 · 전세탕 21:30–22:00 예약 확정</li>
 <li>체크아웃 후 짐 보관 · 15:50 픽업 · 숙박세 1인 ¥200 현장 결제</li>
 <li>무료 취소: 12/30 23:59 전 (일본 시간)</li></ul>
 <div class="ess-actions"><button type="button" class="ess-primary" data-taxi="東京都台東区浅草1-30-10" data-name="旅館 加茂川" data-tel="03-3843-2681">🚕 택시용 주소</button><a href="tel:+81338432681">☎ 전화</a><a href="https://www.google.com/maps/search/?api=1&query=Ryokan+Kamogawa+Asakusa" target="_blank" rel="noopener">지도 ↗</a></div></article>
@@ -1154,7 +1154,7 @@ const days=[
   "crowdText": "보통~높음",
   "transit": "약 80~95분",
   "tip": "09:45 APA 출발 → 10:00–10:15 짐 보관 → 11:10 시모키타자와. 북쪽 골목과 바루세븐을 먼저 보고 역 남서쪽 BONUS TRACK으로 걸어요.",
-  "warning": "PATH는 18:00부터 19:15까지 식사를 마칠 수 있다고 확인한 경우에만 방문해요. 19:20 출발, 21:00 체크인 마감. 전세탕은 회신 대기 중이에요.",
+  "warning": "PATH는 18:00부터 19:15까지 식사를 마칠 수 있다고 확인한 경우에만 방문해요. 19:20 출발, 21:00 체크인 마감. 전세탕은 21:30–22:00 예약 확정. 료칸에서는 식사를 제공하지 않아 포장 음식을 가져가도 돼요.",
   "stops": [
    {
     "t": "09:30",
@@ -1162,7 +1162,7 @@ const days=[
     "cat": "숙소",
     "place": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
     "end": "10:15",
-    "desc": "09:30 체크아웃 준비, 09:45 APA 출발. 약 15분 걸어 10:00부터 짐을 맡기고 전세탕 배정 여부를 확인해요. 10:15 료칸 출발.",
+    "desc": "09:30 체크아웃 준비, 09:45 APA 출발. 약 15분 걸어 10:00부터 프런트에 짐을 맡겨요. 10:15 료칸 출발.",
     "checkId": "move-ryokan",
     "leg": {
      "from": "APA Hotel Asakusa Kuramaekita, 2-4-10 Komagata, Taito, Tokyo",
@@ -1378,13 +1378,21 @@ const days=[
     ]
    },
    {
-    "t": "21:00",
-    "end": "21:30",
-    "title": "전세탕 · 배정 시간 확인",
-    "desc": "21:00은 희망 시간이에요. 20:30–23:00 사이 30분을 요청했고 실제 이용은 료칸 회신에 따라요.",
+    "t": "21:30",
+    "end": "22:00",
+    "title": "카모가와 전세탕 · 예약 확정",
+    "desc": "21:30 시작으로 료칸에서 예약을 확정했어요. 1층에서 30분간 이용해요.",
     "cat": "숙소",
     "place": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
     "checkId": "bath-slot"
+   },
+   {
+    "t": "22:05",
+    "end": "22:25",
+    "title": "TW238 온라인 체크인 · 내일 일정 확인",
+    "desc": "귀국편 체크인 후 고탄다 플리마켓과 16:23 나리타행 열차를 확인해요.",
+    "cat": "준비",
+    "checkId": "flight-checkin-return"
    }
   ]
  },
@@ -1629,7 +1637,7 @@ const hotels=[
   desc:'스탠다드 더블(140cm) 금연 · 체크인 15:00 / 레이트 체크아웃 12:00. 공항 액세스 특급·エアポート快特 모두 아사쿠사역(A18) 정차 → A2b 엘리베이터로 3분!',
   booking:'아고다 예약 · 12/28 자동 결제', address:'2-4-10 Komagata, Taito, Tokyo'},
  {name:'Ryokan Kamogawa Asakusa', ja:'旅館 加茂川', nights:'1/2–1/3 · 1박', area:'아사쿠사역(A18 A2b 엘리베이터 · G19 1번 출구) 도보 5분 · 센소지 도보 3분',
-  desc:'화실 이코노미(이불 2) · 10:00부터 짐 보관 · 전세탕 30분 요청 중 · 체크인 15:00–21:00 · 체크아웃 10:00 · 체크아웃 후 짐 보관.',
+  desc:'화실 이코노미(이불 2) · 10:00부터 짐 보관 · 전세탕 21:30–22:00 확정 · 체크인 15:00–21:00 · 체크아웃 10:00 · 체크아웃 후 짐 보관.',
   booking:'트립닷컴 예약 · 결제 완료', address:'1-30-10 Asakusa, Taito, Tokyo'}
 ];
 
