@@ -1,25 +1,98 @@
 /* Lunch and dinner choices shared by the daily cards and timeline. */
 const mealPlans = [
-  {
-    lunch: {time:'14:00', end:'14:55', ids:['kyoeido-jinbocho','kanda-matsuya'], note:'진보초 고서점 거리 도착 후 늦은 점심. 1924년 수마트라 카레(교에이도) 또는 도보 8분 노포 수타 소바(간다 마츠야) 중 한 곳을 골라요.'},
-    dinner: {time:'18:30', end:'20:00', ids:['cloudy-kuramae','dochaku-asakusa'], note:'구라마에 숙소 도보권 저녁! 공원 앞 타코·내추럴 와인 바(cloudy, 호텔 8분) 또는 고민가 내추럴 와인 비스트로(Dochaku). 밤에 전철 안 타고 걸어 귀가해요.'}
+ {
+  "lunch": {
+   "time": "14:00",
+   "end": "14:50",
+   "ids": [
+    "ethiopia-main"
+   ],
+   "note": "12/30 10:00–21:30, 주문 마감 21:00. 진보초역 A7에서 오가와마치 쪽으로 5–7분. 치킨 카레를 먹고 스즈란도리 서점가로 돌아와요."
   },
-  {
-    lunch: {time:'10:30', end:'11:10', ids:['nui-kuramae','butadaigaku-shimbashi'], note:'코미케(11:30 출발) 전 든든히 챙기기. APA 도보 5분 Nui.에서 아침 커피·브런치를 먹거나, 유리카모메 환승역 신바시 바로 앞 부타다이가쿠에서 빠르게 부타동 한 그릇.'},
-    dinner: {time:'18:30', end:'20:15', ids:['kamiya-bar-asakusa','namiki-yabusoba'], note:'신바시로 다시 나가지 않고 숙소 옆 아사쿠사에서 송년! 1880년 일본 최초 바(가미야 바 · 덴키브란+양식) 또는 오미소카 토시코시 소바(나미키 야부소바, 조기 마감 주의).'}
-  },
-  {
-    lunch: {time:'12:30', end:'14:00', ids:['madei-asakusa','harmony'], note:'1/1 정월 점심. 오쿠아사쿠사 조용한 가정식(madei, 정월 영업 실적) 또는 확실한 신년 호텔 런치를 원하면 오에도선 직통 시오도메 HARMONY(예약).'},
-    dinner: {time:'18:30', end:'20:00', ids:['nui-kuramae','montblanc-asakusa'], note:'우에노 킷사텐 뒤 숙소 동네에서 느긋한 새해 저녁. 구라마에 Nui. 라운지 바(도보 5분) 또는 1/1 영업 실적 확실한 아사쿠사 철판 함박(몬블랑).'}
-  },
-  {
-    lunch: {time:'점심', ids:['dialogue-shimokita','cheese-stand-shibuya'], note:'시모키타자와 빕구르망 비스트로(DIALOGUE) 또는 오쿠시부야 수제 부라타·화덕피자(SHIBUYA CHEESE STAND). 1/2 신년 영업 확인 후 한 곳을 골라요.'},
-    dinner: {time:'17:45', end:'19:15', ids:['path-tomigaya','soffitta-shibuya'], note:'료칸 카모가와 체크인(21:00 마감) 전에 여유 있게 먹는 이른 저녁! 오쿠시부야 비스트로 PATH 또는 시부야역 5분 화덕피자 라 소피타 → 19:30 긴자선 직통으로 아사쿠사 복귀.'}
-  },
-  {
-    lunch: {time:'13:25', end:'14:25', ids:['yuwaeru-kuramae','sugita-kuramae'], note:'고탄다 플리마켓에서 돌아와 구라마에역 도보 3분 점심. 부드러운 네카세 현미 정식(유와에루) 또는 미쉐린 빕구르망 돈카츠(스기타). 1/3 영업 확인해요.'},
-    dinner: {time:'17:30', end:'18:40', ids:['sojibo-narita','ganso-sushi-narita'], note:'나리타 T2 도착 → 트리니티 체크인·수하물 먼저 → 4층(보안검색 전)에서 소바 또는 초밥으로 마무리.'}
+  "dinner": {
+   "time": "18:40",
+   "end": "20:10",
+   "ids": [
+    "cloudy-kuramae",
+    "dragon-kuramae"
+   ],
+   "note": "cloudy는 평소 수요일 17:00–22:00. 12/30 특별영업 미확인. APA를 나서기 전에 확인하고, 불확실하면 같은 구라마에의 드래곤(17:00–23:00)으로 가요."
   }
+ },
+ {
+  "lunch": {
+   "time": "13:15",
+   "end": "13:50",
+   "ids": [],
+   "note": "현장 안내에 따라 식사 가능한 휴식 공간에서 먹어요."
+  },
+  "dinner": {
+   "time": "18:30",
+   "end": "20:15",
+   "ids": [
+    "zanmai-kaminarimon",
+    "sushi-no-wa"
+   ],
+   "note": "12/31 10:00–22:30, 주문 마감 22:00. 관광센터에서 가미나리몬 쪽으로 건너가요. 줄이 길면 도보 약 8분 스시노와 다와라마치점(23:00 마감, 연말 10% 추가)으로."
+  }
+ },
+ {
+  "lunch": {
+   "time": "12:30",
+   "end": "14:00",
+   "ids": [
+    "madei-asakusa"
+   ],
+   "note": "1/1–3 정월 특별 메뉴로 영업해요. 평소 11:30–18:00, 정월 세부 시간은 미공개. 14:00에 우에노로 출발해요."
+  },
+  "dinner": {
+   "time": "18:30",
+   "end": "20:15",
+   "ids": [
+    "nui-kuramae",
+    "montblanc-asakusa"
+   ],
+   "note": "Nui. 바는 평소 18:00–다음 날 00:30. 1/1 영업이 불확실하면 아사쿠사 몬블랑 본점의 정월 메뉴로 바꿔요. 아즈마바시점은 휴무예요."
+  }
+ },
+ {
+  "lunch": {
+   "time": "12:30",
+   "end": "13:45",
+   "ids": [
+    "bar-seven"
+   ],
+   "note": "1/2 12:00–22:00 영업. 이치방가이에서 피자나 파스타를 나눠 먹고 역 남서쪽으로 걸어요."
+  },
+  "dinner": {
+   "time": "18:00",
+   "end": "19:15",
+   "ids": [
+    "path-tomigaya",
+    "zanmai-shibuya"
+   ],
+   "note": "PATH는 1/2 영업과 19:15 식사 종료가 확인될 때만 방문해요. 미확인 시 17:15 FUGLEN에서 출발해 우다가와초 스시잔마이 시부야 도큐본점앞점으로 걸어요. 이 경우 19:05 식사를 마치고 시부야역에서 긴자선을 타요."
+  }
+ },
+ {
+  "lunch": {
+   "time": "13:25",
+   "end": "14:20",
+   "ids": [
+    "dragon-kuramae"
+   ],
+   "note": "1/3 11:30–23:00 브레이크 없이 영업해요. 구운 샤오룽바오를 먹고 단델리온으로 걸어가요. 유와에루와 스기타는 신년 영업 미확인."
+  },
+  "dinner": {
+   "time": "18:00",
+   "end": "18:55",
+   "ids": [
+    "sojibo-narita",
+    "ganso-sushi-narita"
+   ],
+   "note": "T2 본관 4층 보안검색 전. 소지보 주문 마감 20:30, 간소즈시 20:45. 수속이 늦어지면 식사보다 보안검색을 먼저 해요."
+  }
+ }
 ];
 const mealLabels = {lunch:'점심', dinner:'저녁'};
 function mealsForDay(di) {
@@ -29,11 +102,11 @@ function mealsForDay(di) {
       plan.lunch.ids = ['harakado','ohno-harajuku'];
       plan.lunch.note = '하라주쿠·아오야마 동선 점심. 하라카도 5층 브랜드 돈카츠 또는 로스트비프 오노 중 줄이 짧은 곳으로.';
     } else if(planChoices.shops==='local') {
-      plan.lunch.ids = ['lug-hatagaya','cheese-stand-shibuya'];
-      plan.lunch.note = '하타가야 로컬 카페·비스트로 LUG 또는 오쿠시부야 SHIBUYA CHEESE STAND에서 점심.';
+      plan.lunch.ids = ['lug-hatagaya'];
+      plan.lunch.note = '하타가야 로컬 카페·비스트로 LUG(1/2 영업 확인 후 방문)에서 점심.';
     } else if(['books','east'].includes(planChoices.shops)) {
-      plan.lunch.ids = ['cheese-stand-shibuya','kabenoana-shibuya'];
-      plan.lunch.note = '시부야·오쿠시부야에서 점심 후 선택한 탐방 동네로 이동해요.';
+      plan.lunch.ids = planChoices.shops==='east'?['dragon-kuramae']:['zanmai-shibuya'];
+      plan.lunch.note = planChoices.shops==='east'?'구라마에 드래곤에서 점심을 먹어요.':'시부야를 지날 때 우다가와초에서 점심을 먹어요.';
     }
   }
   return plan;
@@ -43,36 +116,11 @@ function mealStop(di,key,previous={}) {
   return {...previous,t:meal.time,end:meal.end,title:mealLabels[key]+' · '+food.name.split(' · ')[0],cat:'식사',desc:meal.note,place:food.query,book:previous.foodId===food.id&&previous.book?previous.book:food.menu,foodId:food.id,meal:key,mealCandidates:meal.ids,checkId:previous.checkId||'meal-'+key,hideScenePhoto:false};
 }
 function applyDailyMeals(di,d) {
-  const replace=(id,key)=>{const i=d.stops.findIndex(s=>s.foodId===id);if(i>=0)d.stops[i]=mealStop(di,key,d.stops[i]);};
-  if(di===0) {
-    if(d.stops.some(s=>s.foodId==='kyoeido-jinbocho')) replace('kyoeido-jinbocho','lunch');
-    else d.stops.splice(4,0,mealStop(di,'lunch'));
-    replace('cloudy-kuramae','dinner');
-  }
-  if(di===1) {
-    if(d.stops[0] && d.stops[0].end>'10:30') d.stops[0].end='10:20';
-    if(!d.stops.some(s=>s.meal==='lunch')) d.stops.splice(1,0,mealStop(di,'lunch'));
-    replace('kamiya-bar-asakusa','dinner');
-  }
-  if(di===2) {
-    replace('madei-asakusa','lunch');
-    if(d.stops.some(s=>s.foodId==='nui-kuramae')) replace('nui-kuramae','dinner');
-    else d.stops.push(mealStop(di,'dinner'));
-  }
-  if(di===3) {
-    const i=d.stops.findIndex(s=>s.t==='점심'||s.meal==='lunch'||s.foodId==='dialogue-shimokita');
-    if(i>=0) d.stops[i]=mealStop(di,'lunch',d.stops[i]);
-    replace('path-tomigaya','dinner');
-  }
-  if(di===4) {
-    const lunch=d.stops.findIndex(s=>s.title.startsWith('구라마에') && s.cat==='식사');
-    if(lunch>=0) d.stops[lunch]=mealStop(di,'lunch',{...d.stops[lunch],checkId:'meal-lunch'});
-    const check=d.stops.findIndex(s=>s.title.startsWith('체크인·수하물'));
-    if(check>=0){
-      d.stops[check]={...d.stops[check],title:'체크인·수하물',end:'17:30',desc:'트리니티 카운터에서 체크인·위탁수하물 먼저. 쇼핑 짐은 위탁으로.'};
-      d.stops.splice(check+1,0,mealStop(di,'dinner'));
-    }
-  }
+  d.stops=d.stops.map(stop=>{
+    if(stop.checkId==='meal-lunch' && di!==1) return mealStop(di,'lunch',stop);
+    if(['meal-dinner','dinner-day4'].includes(stop.checkId)) return mealStop(di,'dinner',stop);
+    return stop;
+  });
   return d;
 }
 function renderMealCandidateLinks(stop) {

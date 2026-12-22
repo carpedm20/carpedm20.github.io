@@ -15,7 +15,7 @@
 
   const PLACES = [
     // --- Day 1: 12/30 진보초 & 구라마에 나이트
-    { name: 'cloudy · 타코 & 내추럴 와인', ja: 'cloudy 蔵前', area: '구라마에 · APA 호텔 도보 8분', day: 0, pop: 2, hip: 5, inPlan: true, why: '2025년 10월 오픈. 공원 앞 카운터에서 즐기는 비스트로 타코와 내추럴 와인.', addr: '台東区蔵前1-4-8' },
+    { name: 'cloudy · 타코 & 내추럴 와인', ja: 'cloudy 蔵前', area: '구라마에 · APA 호텔 도보 15–20분', day: 0, pop: 2, hip: 5, inPlan: true, why: '2025년 10월 오픈. 공원 앞 카운터에서 즐기는 비스트로 타코와 내추럴 와인.', addr: '台東区蔵前1-4-8' },
     { name: 'KITAZAWA · PASSAGE · ECHO RECORDS', ja: '神保町 古書店・レコード', area: '진보초 스즈란도리 도보 5분 루프', day: 0, pop: 3, hip: 5, inPlan: true, why: '양서·공유독립서점·재즈 바이닐 숍이 촘촘히 붙은 도쿄 지성+인디 골목.', addr: '千代田区神田神保町2-5' },
     { name: 'Dochaku · 고민가 와인 비스트로', ja: 'Dochaku 浅草', area: '니시아사쿠사 · APA 도보 12분', day: 0, pop: 2, hip: 5, inPlan: true, why: '오래된 목조 주택 개조 3층 내추럴 와인 바. 1층 스탠딩·2층 유기농 채소 오븐요리.', addr: '台東区西浅草2-17-11' },
 
@@ -23,14 +23,13 @@
 
     // --- Day 2: 12/31 코미케 뒤 & 아사쿠사 송년
     { name: '아사쿠사 문화관광센터 8F', ja: '浅草文化観光センター', area: '가미나리몬 맞은편 · APA 8분', day: 1, pop: 4, hip: 4, inPlan: true, why: '구마 겐고 설계의 무료 전망 테라스. 송년 저녁 전 짧게 보는 야경.', addr: '台東区雷門2-18-9' },
-    { name: '가미야 바 · 덴키브란', ja: '神谷バー', area: '아사쿠사 · APA 호텔 도보 10분', day: 1, pop: 4, hip: 5, inPlan: true, why: '1880년 일본 최초의 바. 식권 끊어 덴키브란+생맥주로 맞는 아사쿠사 송년의 밤.', addr: '台東区浅草1-1-1' },
     { name: '나미키 야부소바', ja: '並木藪蕎麦', area: '아사쿠사 가미나리몬 · APA 8분', day: 1, pop: 4, hip: 4, inPlan: true, why: '에도 3대 야부소바 본산. 12/31 오미소카에 따뜻한 사케와 토시코시 소바.', addr: '台東区雷門2-11-9' },
 
     // --- Day 3: 1/1 스미다강 · 우에노 건축 · 쇼와 킷사텐
     { name: '도쿄국립박물관 법륭사보물관', ja: '法隆寺宝物館', area: '우에노 공원 · 1/1 12:00 개관', day: 2, pop: 3, hip: 5, inPlan: true, why: '다니구치 요시오 설계. 수공간과 트래버틴 빛이 압도적인 정월 건축 성지.', addr: '台東区上野公園13-9' },
     { name: '🚬 Coffee Shop 갤런', ja: 'コーヒーショップ ギャラン', area: '우에노 · 박물관 도보 10분', day: 2, pop: 4, hip: 5, inPlan: true, why: '1977년 네온·벨벳·가요곡 전석 지류흡연 순킷사. 정월 영업 확률 높음!', addr: '台東区上野6-14-4' },
     { name: 'Nui. HOSTEL & BAR LOUNGE', ja: 'ヌイ ホステル', area: '구라마에 · APA 호텔 도보 5분', day: 2, pop: 3, hip: 5, inPlan: true, why: '여행자와 도쿄 로컬이 섞이는 오픈 라운지 바. 1/1 밤에도 가장 힙한 아지트.', addr: '台東区蔵前2-14-13' },
-    { name: 'LUCENT COFFEE', ja: 'ルーセントコーヒー', area: '구라마에 · APA 도보 5분', day: 2, pop: 2, hip: 4, inPlan: true, why: '07:30 오픈 라이트 로스트 로스터리. 호텔 바로 앞 아침 커피 루틴.', addr: '台東区寿1-17-12' },
+    { name: 'LUCENT COFFEE', ja: 'ルーセントコーヒー', area: '구라마에 · APA 도보 약 10분', day: 1, pop: 2, hip: 4, inPlan: true, why: '07:30 오픈 라이트 로스트 로스터리. 호텔 바로 앞 아침 커피 루틴.', addr: '台東区寿1-17-12' },
 
     // --- Day 4: 1/2 시모키타자와 & 오쿠시부야 (로컬 분위기 MAX)
     { name: '시모키타자와 BONUS TRACK', ja: 'ボーナストラック', area: '시모키타자와 · 시부야에서 4분', day: 3, pop: 3, hip: 5, inPlan: true, why: '선로 위 독립 상점가. 本屋B&B · 일기서점 · pianola records · 가장 인디스러운 곳.', addr: '世田谷区代田2-36-15' },
@@ -39,8 +38,6 @@
     { name: 'SPBS 본점 · FUGLEN · CAMELBACK', ja: '奥渋谷 カルチャー', area: '오쿠시부야 가미야마초·도미가야', day: 3, pop: 3, hip: 5, inPlan: true, why: '편집부 서점, 오슬로 커피&칵테일, 스시 장인 달걀 샌드가 도보 5분 안에!', addr: '渋谷区神山町17-3' },
 
     // --- Day 5: 1/3 아사쿠사 · 구라마에 크래프트 루프
-    { name: '菓子屋シノノメ · 喫茶半月', ja: '菓子屋シノノメ・喫茶半月', area: '구라마에 · 도보 루프', day: 4, pop: 2, hip: 5, inPlan: true, why: '구라마에 4초메 골목의 시크한 찻집(2023년 우구이스 빌딩 1층으로 이전)과 도보 거리 구움과자점. 제철 슈와 레어 치즈케이크 맛 최상.', addr: '台東区蔵前4-14-11' },
-    { name: 'KONCENT · Leaves Coffee Roasters', ja: 'KONCENT・リーブスコーヒー', area: '구라마에 · 스미다강변', day: 4, pop: 3, hip: 4, inPlan: true, why: 'h concept 직영 디자인 잡화 + 다리 건너 통유리 스페셜티 로스터리 산책 루프.', addr: '台東区駒形2-6-10' },
 
     // --- 확장 코스 (1/2 동네 변경 또는 여유 시)
     { name: 'Kindal 하라주쿠 · SULLEN TOKYO', ja: '原宿・渋谷 アーカイブ', area: '하라주쿠·신난 (1/2 하라주쿠 코스)', day: 'opt', pop: 3, hip: 4, inPlan: false, why: '꼼데·요지·마르지엘라 아카이브 빈티지 집중 코스. 시모키타 대신 선택 가능.', addr: '渋谷区神宮前4-29-3' },
