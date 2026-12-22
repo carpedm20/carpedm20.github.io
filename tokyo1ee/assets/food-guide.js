@@ -2,6 +2,7 @@ const foods=[{"id":"spice-palette","name":"스파이스 팔레트 · スパイ�
 foods.push(...extraFoodOptions);
 // Holiday service for the Dec 30, 2026 – Jan 3, 2027 itinerary.
 const unavailableForTrip=new Set([
+ "path-tomigaya", "sojibo-narita", "ganso-sushi-narita",
  "kyoeido-jinbocho",
  "kamiya-bar-asakusa",
  "dialogue-shimokita",
@@ -38,7 +39,7 @@ const holidayService={
  ],
  "path-tomigaya": [
   "평소 저녁 18:00부터 · 1/2 특별영업 미확인",
-  "19:15 이전 식사 종료가 가능할 때만 선택해요. 17:15까지 미확인 시 시부야 스시잔마이로 이동해요.",
+  "이번 일정에서는 제외했어요.",
   "https://www.instagram.com/path_tokyo/"
  ],
  "ohno-harajuku": [
@@ -53,18 +54,19 @@ const holidayService={
  ],
  "sojibo-narita": [
   "공항 안내 07:00–20:30 주문 마감",
-  "T2 본관 4층 보안검색 전. 18:55에 이동해요.",
+  "T2 본관 4층 보안검색 전. 이번에는 출국 후 식사해요.",
   "https://www.narita-airport.jp/ko/shop/shop-search/t2mn04_t000a1/"
  ],
  "ganso-sushi-narita": [
   "공항 안내 09:00–20:45 주문 마감",
-  "T2 본관 4층 보안검색 전. 18:55에 이동해요.",
+  "T2 본관 4층 보안검색 전. 이번에는 출국 후 식사해요.",
   "https://www.narita-airport.jp/ja/shop/shop-search/t2mn04_t0004h/"
  ]
 };
 for(const f of foods){
   if(unavailableForTrip.has(f.id)) f.days=[];
   if(f.id==='nui-kuramae') f.days=[0,2];
+  if(f.id==='montblanc-asakusa') f.days=[2,3];
   if(!f.days.length) continue;
   if(f.id==='cloudy-kuramae') f.area='구라마에 1초메 · APA 도보 15–20분';
   if(f.id==='yuwaeru-kuramae') { f.area='구라마에 2초메'; f.why='현미 정식이 먹고 싶을 때 영업을 먼저 확인해요.'; }
@@ -202,14 +204,14 @@ foods.push(...[
   "url": "https://www.kiyomura.co.jp/",
   "badge": "영업 안내",
   "hours": "연중무휴 11:00–다음 날 06:00 · 1/1만 단축",
-  "why": "PATH에서 일찍 식사를 마치기 어렵다면 이곳에서 먹고 긴자선으로 돌아가요.",
+  "why": "에비스 코스에서 시부야를 지날 때만 고려해요.",
   "orders": [
    {
     "jp": "にぎり",
     "ko": "쥔 초밥"
    }
   ],
-  "portion": "19:05까지 계산하고 긴자선 승강장으로 이동해요.",
+  "portion": "점심에 먹을 만큼만 주문해요.",
   "note": "방문 전 대기 시간과 메뉴를 확인해요."
  },
  {
@@ -234,6 +236,62 @@ foods.push(...[
   ],
   "portion": "바쁘면 포장하고 15:00에 출발해요.",
   "note": "방문 전 대기 시간과 메뉴를 확인해요."
+ }
+]);
+foods.push(...[
+ {
+  "id": "sansada-asakusa",
+  "name": "산사다 · 雷門 三定",
+  "area": "아사쿠사 1-2-2 · 가미나리몬 옆",
+  "kind": "덴푸라·덴동",
+  "days": [
+   3
+  ],
+  "query": "天ぷら 三定 東京都台東区浅草1-2-2",
+  "menu": "https://tempura-sansada.co.jp/index.html",
+  "url": "https://tempura-sansada.co.jp/shop.html",
+  "badge": "연말연시 안내",
+  "hours": "1/2 토요일 11:00–21:30 · 주문 마감 21:00",
+  "why": "료칸에서 걸어서 가는 덴푸라 노포. 먹고 나면 바로 가미나리몬이에요.",
+  "orders": [
+   {
+    "jp": "天丼",
+    "ko": "덴동"
+   },
+   {
+    "jp": "天ぷら盛り合わせ",
+    "ko": "모둠 덴푸라"
+   }
+  ],
+  "portion": "덮밥 한 그릇씩 또는 튀김을 나눠 먹어요.",
+  "note": "조기 마감 가능. 03-3841-3200으로 확인하고 대기가 길면 아사쿠사 몬블랑 본점 또는 포장으로 바꿔요."
+ },
+ {
+  "id": "otaki-narita",
+  "name": "오타키 소바와 타유타후 우동 · 大瀧／たゆたふ",
+  "area": "나리타 T2 본관 2층 · 국제선 출국심사 후",
+  "kind": "소바·우동",
+  "days": [
+   4
+  ],
+  "query": "石臼挽き二八そば 大瀧 うどん たゆたふ 成田空港第2ターミナル 本館2F 国際線出国後",
+  "menu": "https://www.narita-airport.jp/ja/shop/shop-search/t2mn02_sobaotakiudontayuto_j9/",
+  "url": "https://www.narita-airport.jp/ja/shop/shop-search/t2mn02_sobaotakiudontayuto_j9/",
+  "badge": "공항 공식 안내",
+  "hours": "07:30–22:00 주문 마감",
+  "why": "보안검색과 출국심사를 마친 뒤 탑승구까지 시간이 남을 때 들러요.",
+  "orders": [
+   {
+    "jp": "二八そば",
+    "ko": "니하치 소바"
+   },
+   {
+    "jp": "うどん",
+    "ko": "우동"
+   }
+  ],
+  "portion": "한 사람당 한 그릇.",
+  "note": "19:15까지 식사를 마쳐요. 탑승구가 멀거나 줄이 길면 바로 이동해요."
  }
 ]);
 const dailyFoodPlans=[
@@ -261,7 +319,7 @@ const dailyFoodPlans=[
   ]
  },
  {
-  "intro": "1/1–3 정월 특별 메뉴로 영업해요. 평소 11:30–18:00, 정월 세부 시간은 미공개. 14:00에 우에노로 출발해요. Nui. 바는 평소 18:00–다음 날 00:30. 1/1 영업이 불확실하면 아사쿠사 몬블랑 본점의 정월 메뉴로 바꿔요. 아즈마바시점은 휴무예요.",
+  "intro": "1/1–3 정월 특별 메뉴로 영업해요. 평소 11:30–18:00, 정월 세부 시간은 미공개. 13:40에 우에노로 출발해요. Nui. 바는 평소 18:00–다음 날 00:30. 1/1 영업이 불확실하면 아사쿠사 몬블랑 본점의 정월 메뉴로 바꿔요. 아즈마바시점은 휴무예요.",
   "ids": [
    "madei-asakusa",
    "nui-kuramae"
@@ -273,22 +331,22 @@ const dailyFoodPlans=[
   ]
  },
  {
-  "intro": "1/2 12:00–22:00 영업. 이치방가이에서 피자나 파스타를 나눠 먹고 역 남서쪽으로 걸어요. PATH는 1/2 영업과 19:15 식사 종료가 확인될 때만 방문해요. 미확인 시 17:15 FUGLEN에서 출발해 우다가와초 스시잔마이 시부야 도큐본점앞점으로 걸어요. 이 경우 19:05 식사를 마치고 시부야역에서 긴자선을 타요.",
+  "intro": "1/2 12:00–22:00 영업. 이치방가이에서 피자나 파스타를 나눠 먹고 역 남서쪽으로 걸어요. 가미나리몬 옆 산사다에서 덴동이나 덴푸라를 먹어요. 토요일 11:00–21:30, 주문 마감 21:00. 조기 마감·긴 줄이면 몬블랑 아사쿠사 본점 또는 포장으로 바꿔요.",
   "ids": [
    "bar-seven",
-   "path-tomigaya"
+   "sansada-asakusa"
   ],
-  "snack": "료칸 카모가와 전세탕 마치고 아사쿠사 편의점 → 따뜻한 치즈 피자만 + 딸기 과육 우유.",
+  "snack": "료칸 복귀 전에 내일 아침과 간식을 사요. 피자만과 딸기 우유는 전세탕 후 방에서 즐겨요.",
   "snackPhotos": [
    "snack-family-pizza",
    "snack-family-strawberry"
   ]
  },
  {
-  "intro": "1/3 11:30–23:00 브레이크 없이 영업해요. 구운 샤오룽바오를 먹고 단델리온으로 걸어가요. 유와에루와 스기타는 신년 영업 미확인. T2 본관 4층 보안검색 전. 소지보 주문 마감 20:30, 간소즈시 20:45. 수속이 늦어지면 식사보다 보안검색을 먼저 해요.",
+  "intro": "1/3 11:30–23:00 브레이크 없이 영업해요. 구운 샤오룽바오를 먹고 단델리온으로 걸어가요. 유와에루와 스기타는 신년 영업 미확인. 국제선 출국심사 후 T2 본관 2층에서 소바나 우동. 줄이 길거나 탑승구가 멀면 포장 간식으로 바꿔요. 늦어도 19:15에 출발해 19:35까지 탑승구 도착. 탑승권 안내가 우선이에요.",
   "ids": [
    "dragon-kuramae",
-   "sojibo-narita"
+   "otaki-narita"
   ],
   "snack": "LAWSON → 모치 식감 생크림 롤 + 따뜻한 카페라테. 나리타 가는 길 당 충전!",
   "snackPhotos": [
@@ -304,9 +362,9 @@ const restaurantKinds={
   cafe:{label:'초콜릿·카페',ids:['dandelion-kuramae']},
   taiwan:{label:'대만 요리',ids:['dragon-kuramae']},
   curry:{label:'카레',ids:['ethiopia-main','spice-palette']},
-  noodles:{label:'소바·라멘',ids:['kanda-matsuya','tanaka-soba-akihabara','namiki-yabusoba','sojibo-narita']},
+  noodles:{label:'소바·라멘',ids:['otaki-narita','kanda-matsuya','tanaka-soba-akihabara','namiki-yabusoba','sojibo-narita']},
   rice:{label:'정식·덮밥',ids:['butadaigaku-shimbashi','kamasho-kiyosumi','madei-asakusa','ohno-harajuku','yuwaeru-kuramae']},
-  fried:{label:'돈카츠·튀김',ids:['harakado','sugita-kuramae','lion-ginza-seven','oshio-hibiya']},
+  fried:{label:'돈카츠·튀김',ids:['sansada-asakusa','harakado','sugita-kuramae','lion-ginza-seven','oshio-hibiya']},
   japanese:{label:'노포·일식',ids:['kanda-matsuya','namiki-yabusoba','otakou-shimbashi','hidebo-shimbashi','kamasho-kiyosumi','kisoji-shimbashi','madei-asakusa','yuwaeru-kuramae']},
   sushi:{label:'초밥',ids:['zanmai-kaminarimon','sushi-no-wa','zanmai-shibuya','ganso-sushi-narita']},
   bistro:{label:'비스트로·와인',ids:['bar-seven','cloudy-kuramae','dochaku-asakusa','dialogue-shimokita','path-tomigaya','cheese-stand-shibuya','soffitta-shibuya','galettoria-shoto','oshio-hibiya']},
@@ -394,7 +452,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-konbini-clear-category]')){categoryFilter='all';renderKonbini();document.querySelector('#konbiniCategory').focus({preventScroll:true});}
 });
-const mealThemes=['진보초 카레 → 구라마에 와인','코미케 → 가미나리몬 초밥','오쿠아사쿠사 · Nui. 라운지','시모키타 → 오쿠시부야','구라마에 → 나리타 T2'];
+const mealThemes=['진보초 카레 → 구라마에 와인','코미케 → 가미나리몬 초밥','오쿠아사쿠사 · Nui. 라운지','시모키타 → 아사쿠사','구라마에 → 나리타 T2'];
 function renderMealOverview(){const el=$('#mealOverview');if(el)el.innerHTML=mealThemes.map((title,i)=>`<button type="button" data-food-filter="${i}" class="meal-theme ${foodFilter===i?'active':''}" aria-pressed="${foodFilter===i}"><small>${days[i].date.split(' ')[0]}</small><strong>${title}</strong><span>${i===3?'점심과 저녁을 다르게':'날짜별 메뉴 보기'} ↗</span></button>`).join('')}
 function renderOrderHelp(f){
   const mainOrder=f.orders?.[0]?.jp||'おすすめ';
@@ -418,5 +476,5 @@ function renderTimelineSnacks(){const p=dailyFoodPlans[day];return `<aside class
 
 function plannedFoodVisible(f){return !!f&&(f.id!=='harakado'||['harajuku','fashion'].includes(planChoices.shops))}
 
-function foodListDescription(count){const routes=['진보초 고서점 거리 점심 + 구라마에 숙소 도보권 내추럴 와인·타코','코미케 간편식 + 행사 후 아사쿠사 송년 저녁','1/1 정월 오쿠아사쿠사·구라마에·우에노 동선 (시오도메 호텔 옵션)','시모키타자와·오쿠시부야 비스트로 (하라주쿠 등 대안 코스 포함)','구라마에 점심 + 나리타 T2 체크인 후 저녁'];return `<strong>${foodFilter===-1?'5일 동안 식당 '+count+'곳':days[foodFilter].date.split(' ')[0]+' · '+count+'가지 선택지'}</strong><span>${restaurantKindFilter.size?[...restaurantKindFilter].map(id=>restaurantKinds[id].label).join(' / ')+' · ':''}${foodFilter===-1?'날짜를 누르면 그날의 동선 후보만 볼 수 있어요.':routes[foodFilter]} · 한 끼에 한 곳만 골라 여유롭게 걸어요.</span>`}
+function foodListDescription(count){const routes=['진보초 고서점 거리 점심 + 구라마에 숙소 도보권 내추럴 와인·타코','코미케 간편식 + 행사 후 아사쿠사 송년 저녁','1/1 정월 오쿠아사쿠사·구라마에·우에노 동선 (시오도메 호텔 옵션)','시모키타자와 점심·아사쿠사 덴푸라 (하라주쿠 등 대안 코스 포함)','구라마에 점심 + 나리타 T2 체크인 후 저녁'];return `<strong>${foodFilter===-1?'5일 동안 식당 '+count+'곳':days[foodFilter].date.split(' ')[0]+' · '+count+'가지 선택지'}</strong><span>${restaurantKindFilter.size?[...restaurantKindFilter].map(id=>restaurantKinds[id].label).join(' / ')+' · ':''}${foodFilter===-1?'날짜를 누르면 그날의 동선 후보만 볼 수 있어요.':routes[foodFilter]} · 한 끼에 한 곳만 골라 여유롭게 걸어요.</span>`}
 function foodRouteHint(f){if(!f.days.includes(3))return '';const areas=f.id==='harakado'?['harajuku','fashion']:f.planAreas;if(!areas||areas.includes(planChoices.shops))return '';return '<p class="food-route-hint">선택한 탐방 코스와 다른 동네 · 이 식당을 고르면 추가 이동이 필요해요.</p>'}

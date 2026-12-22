@@ -634,10 +634,18 @@ const shopClusters={
   },
   "shimokita-indie": {
     "id": "shimokita-indie",
-    "title": "시모키타자와 · 빈티지·인디 풀코스",
+    "title": "시모키타자와 · 동쪽 출구에서 선로 산책로까지",
     "area": "BONUS TRACK · 동쪽/남서쪽 빈티지·바이닐 골목",
-    "note": "도쿄에서 가장 인디 감성이 짙은 동네! 선로 위 산책로 BONUS TRACK에서 독립서점·카세트·레코드를 구경하고, 골목 빈티지까지 이어지는 도보 루프예요.",
+    "note": "세컨드 스트리트 동쪽 출구점은 1/2 정상 영업. 나머지 작은 숍은 영업 중일 때만 들러요. NEW YORK JOE와 B&B는 쉬어요.",
     "stores": [
+      {
+        "id": "shimokita-second",
+        "name": "세컨드 스트리트 · 시모키타자와 동쪽 출구점",
+        "area": "미도키타 2층 · 기타자와 2-34-3",
+        "tag": "빈티지 전문 · 1/2 11:00–21:00",
+        "query": "セカンドストリート 下北沢東口店 東京都世田谷区北沢2-34-3 ミドキタ2F",
+        "source": "https://www.2ndstreet.jp/shop/details?shopsId=32144"
+      },
       {
         "id": "shimokita-bonus-track",
         "name": "BONUS TRACK · 보너스 트랙",
@@ -645,14 +653,6 @@ const shopClusters={
         "tag": "독립서점·갤러리·로컬 상점가",
         "query": "BONUS TRACK 東京都世田谷区代田2-36-15",
         "source": "https://bonus-track.net/"
-      },
-      {
-        "id": "shimokita-bb",
-        "name": "本屋 B&B · 서점 B&B",
-        "area": "BONUS TRACK 2층",
-        "tag": "맥주 마시며 책 고르는 독립서점",
-        "query": "本屋B&B 東京都世田谷区代田2-36-15 BONUS TRACK 2F",
-        "source": "https://bookandbeer.com/"
       },
       {
         "id": "shimokita-pianola",
@@ -685,22 +685,6 @@ const shopClusters={
         "tag": "리메이크·모드·유니크 빈티지",
         "query": "NOILL 下北沢 東京都世田谷区北沢2-33-11",
         "source": "https://maps.google.com/?q=NOILL+%E4%B8%8B%E5%8C%97%E6%B2%A2"
-      },
-      {
-        "id": "shimokita-nyjoe",
-        "name": "NEW YORK JOE EXCHANGE",
-        "area": "기타자와 3-26-4 · 옛 목욕탕 개조",
-        "tag": "목욕탕 빈티지 · 빠른 회전율",
-        "query": "NEW YORK JOE EXCHANGE 下北沢 東京都世田谷区北沢3-26-4",
-        "source": "https://newyorkjoeexchange.com/"
-      },
-      {
-        "id": "shimokita-jetset",
-        "name": "JET SET / Flash Disc Ranch",
-        "area": "시모키타자와 역 도보 4분",
-        "tag": "인디·얼터너티브·중고 바이닐",
-        "query": "JET SET 下北沢 東京都世田谷区北沢2-33-12",
-        "source": "https://www.jetsetrecords.net/"
       }
     ]
   },
@@ -806,4 +790,4 @@ const shopMoodExtraItems=[
     "check": "공식 온라인/룩북 사진 · 시부야 매장 재고 미확인"
   }
 ];
-function shopClustersForPlan(id){return ({base:['shimokita-indie','okushibuya-select'],harajuku:['harajuku-vintage','shibuya-vintage'],fashion:['aoyama-design'],local:['hatagaya-local'],books:['ebisu-books'],east:['east-art']})[id]||['shimokita-indie','okushibuya-select']}
+function shopClustersForPlan(id){return ({base:['shimokita-indie'],harajuku:['harajuku-vintage','shibuya-vintage'],fashion:['aoyama-design'],local:['hatagaya-local'],books:['ebisu-books'],east:['east-art']})[id]||['shimokita-indie','okushibuya-select']}

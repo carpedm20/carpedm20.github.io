@@ -536,7 +536,7 @@ const streetSnackStops=[
       }
     ],
     "why": "전직 스시 셰프가 만드는 촉촉한 달걀 샌드와 진한 에스프레소. 오쿠시부야 골목 걸으며 둘이 반씩 나눠 먹기 딱 좋아요.",
-    "placementKo": "1/2 오쿠시부야 SPBS · FUGLEN 산책 중 가볍게 당 충전.",
+    "placementKo": "별도 방문용 · 오쿠시부야 산책 중 간식.",
     "walkKo": "FUGLEN 도쿄에서 도보 약 3분",
     "source": "https://camelback.tokyo/",
     "menuSource": "https://camelback.tokyo/",
@@ -565,7 +565,7 @@ const streetSnackStops=[
       }
     ],
     "why": "오슬로 빈티지 가구로 채워진 도쿄 카페의 상징. 해 질 녘엔 칵테일 바로 바뀌어 저녁 전 한 잔 하기도 좋아요.",
-    "placementKo": "1/2 시모키타자와 → 오쿠시부야 복귀 후 PATH 저녁 전후.",
+    "placementKo": "별도 방문용 · 도미가야에 들를 때만.",
     "walkKo": "PATH에서 도보 3분 · 시부야역 도보 12분",
     "source": "https://fuglentokyo.com/",
     "menuSource": "https://fuglentokyo.com/",

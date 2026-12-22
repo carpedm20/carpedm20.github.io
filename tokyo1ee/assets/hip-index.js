@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  const DAY_LABEL = ['12/30 진보초·구라마에', '12/31 코미케·아사쿠사', '1/1 우에노·스미다', '1/2 시모키타·오쿠시부야', '1/3 아사쿠사·구라마에', '확장 코스'];
+  const DAY_LABEL = ['12/30 진보초·구라마에', '12/31 코미케·아사쿠사', '1/1 우에노·스미다', '1/2 시모키타·아사쿠사', '1/3 아사쿠사·구라마에', '확장 코스'];
   const dayIndex = (d) => (d === 'opt' ? 5 : d);
 
   const PLACES = [
@@ -32,10 +32,10 @@
     { name: 'LUCENT COFFEE', ja: 'ルーセントコーヒー', area: '구라마에 · APA 도보 약 10분', day: 1, pop: 2, hip: 4, inPlan: true, why: '07:30 오픈 라이트 로스트 로스터리. 호텔 바로 앞 아침 커피 루틴.', addr: '台東区寿1-17-12' },
 
     // --- Day 4: 1/2 시모키타자와 & 오쿠시부야 (로컬 분위기 MAX)
-    { name: '시모키타자와 BONUS TRACK', ja: 'ボーナストラック', area: '시모키타자와 · 시부야에서 4분', day: 3, pop: 3, hip: 5, inPlan: true, why: '선로 위 독립 상점가. 本屋B&B · 일기서점 · pianola records · 가장 인디스러운 곳.', addr: '世田谷区代田2-36-15' },
-    { name: 'CCX kitazawa · NOILL', ja: '下北沢 古着・アーカイブ', area: '시모키타자와 골목', day: 3, pop: 1, hip: 5, inPlan: true, why: '아파트 룸에 숨은 바이어 빈티지(CCX)와 리메이크·모드 빈티지(NOILL). 진짜 아는 사람만.', addr: '世田谷区北沢2-33-11' },
-    { name: 'PATH · 도미가야 비스트로', ja: 'PATH 富ヶ谷', area: '오쿠시부야 · FUGLEN 3분', day: 3, pop: 4, hip: 5, inPlan: true, why: '도쿄 크리에이티브 씬의 대표 비스트로 & 내추럴 와인. 료칸 체크인 전 이른 저녁.', addr: '渋谷区富ヶ谷1-44-2' },
-    { name: 'SPBS 본점 · FUGLEN · CAMELBACK', ja: '奥渋谷 カルチャー', area: '오쿠시부야 가미야마초·도미가야', day: 3, pop: 3, hip: 5, inPlan: true, why: '편집부 서점, 오슬로 커피&칵테일, 스시 장인 달걀 샌드가 도보 5분 안에!', addr: '渋谷区神山町17-3' },
+    { name: '시모키타자와 BONUS TRACK', ja: 'ボーナストラック', area: '시모키타자와 · 시부야에서 4분', day: 3, pop: 3, hip: 5, inPlan: true, why: '선로 위 독립 상점가. 광장은 개방, B&B는 휴무. 일기서점과 pianola는 영업 시 방문.', addr: '世田谷区代田2-36-15' },
+    { name: 'CCX kitazawa · NOILL', ja: '下北沢 古着・アーカイブ', area: '시모키타자와 골목', day: 3, pop: 1, hip: 5, inPlan: false, why: '아파트 룸에 숨은 바이어 빈티지(CCX)와 리메이크·모드 빈티지(NOILL). 진짜 아는 사람만.', addr: '世田谷区北沢2-33-11' },
+    { name: 'PATH · 도미가야 비스트로', ja: 'PATH 富ヶ谷', area: '오쿠시부야 · FUGLEN 3분', day: 3, pop: 4, hip: 5, inPlan: false, why: '도쿄 크리에이티브 씬의 대표 비스트로 & 내추럴 와인. 이번 일정 밖의 후보예요.', addr: '渋谷区富ヶ谷1-44-2' },
+    { name: 'SPBS 본점 · FUGLEN · CAMELBACK', ja: '奥渋谷 カルチャー', area: '오쿠시부야 가미야마초·도미가야', day: 3, pop: 3, hip: 5, inPlan: false, why: '편집부 서점, 오슬로 커피&칵테일, 스시 장인 달걀 샌드가 도보 5분 안에!', addr: '渋谷区神山町17-3' },
 
     // --- Day 5: 1/3 아사쿠사 · 구라마에 크래프트 루프
 
