@@ -469,7 +469,7 @@
 <script src="assets/tokyo-map-engine.js?v=d920dac663"></script>
 <script src="assets/route-clarity.js?v=45e950a9cb"></script>
 <script src="assets/kissaten-guide.js?v=chill1"></script>
-<script src="assets/hip-index.js?v=99c455f409"></script>
+<script src="assets/hip-index.js?v=185c2f2eee"></script>
 <script src="assets/mobile-qol.js?v=chill1"></script>
 <script src="assets/visuals.js?v=8ab27e653f"></script>
 <script src="assets/discovery-guide.js?v=237aa28258"></script>
@@ -489,10 +489,10 @@
 <script src="assets/map-options.js?v=6692b68e4e"></script>
 <script src="assets/food-options.js?v=zine1"></script>
 <script src="assets/konbini-nutrition.js?v=04a17708f0"></script>
-<script src="assets/street-snacks.js?v=c6f8b33a90"></script>
+<script src="assets/street-snacks.js?v=79958e0d64"></script>
 <script src="assets/cafe-menu-photos.js?v=bdd93a1b93"></script>
 <script src="assets/horse-culture.js?v=zine1"></script>
-<script src="assets/food-guide.js?v=afaf0eb1db"></script>
+<script src="assets/food-guide.js?v=53f3edcfa0"></script>
 <script src="assets/meal-plans.js?v=22922cb027"></script>
 <script>
 const GOOGLE_MAPS_API_KEY = 'AIzaSyB-K-mZmCrA5RYP1-lPNrtxvzrmCNhGQHk'; // Browser key restricted to carpedm20.github.io and Maps/Routes APIs.
@@ -1260,7 +1260,8 @@ const days=[
      "mode": "walking",
      "min": "약 10분",
      "how": "시모키타자와역 남서쪽 출구를 지나 선로 산책로로"
-    }
+    },
+    "book": "https://note.com/bonustrack_skz/n/nb2201514fb69"
    },
    {
     "checkId": "return-ryokan",
@@ -1352,12 +1353,12 @@ const days=[
     "end": "21:00",
     "title": "선택 · 센소지 야경과 료칸 복귀",
     "cat": "산책",
-    "place": "浅草寺 雷門 東京都台東区浅草",
+    "place": "浅草寺 東京都台東区浅草2-3-1",
     "desc": "가미나리몬과 오층탑 조명을 바깥에서 봐요. 참배 줄이나 통제가 있으면 생략해요. 전세탕은 21:30 예약 확정. 21:00까지 방으로 돌아와요.",
     "book": "https://www.senso-ji.jp/info/lightup.html",
     "leg": {
      "from": "天ぷら 三定 東京都台東区浅草1-2-2",
-     "to": "浅草寺 雷門 東京都台東区浅草",
+     "to": "浅草寺 東京都台東区浅草2-3-1",
      "min": "왕복 60분 이내",
      "mode": "walking",
      "how": "가미나리몬 → 센소지 외관 → 료칸"
@@ -1550,18 +1551,18 @@ const days=[
     }
    },
    {
-    "t": "16:20",
-    "title": "나리타공항 T2 직통 이동",
-    "desc": "16:23 아사쿠사(A18) 출발 → 17:29 공항 제2빌딩역 도착 목표. 승강장에서 成田空港·成田スカイアクセス線 표기를 확인해요.",
+    "t": "16:05",
+    "title": "승강장 대기 → 16:23 나리타 T2 직통",
+    "desc": "16:05에 승강장에서 행선지를 확인해요. 16:23 아사쿠사(A18) 출발 → 17:29 공항 제2빌딩역 도착 목표. 승강장에서 成田空港·成田スカイアクセス線 표기를 확인해요.",
     "cat": "교통",
     "place": "Narita International Airport",
     "end": "17:30",
     "checkId": "to-narita",
     "leg": {
-     "from": "Ryokan Kamogawa Asakusa, 1-30-10 Asakusa, Taito, Tokyo",
+     "from": "Asakusa Station A18 Toei Asakusa Line",
      "to": "Narita Airport Terminal 2 Station",
      "mode": "transit",
-     "min": "66분",
+     "min": "대기 18분 + 승차 66분",
      "how": "16:23 → 17:29 액세스 특급 직통"
     },
     "ride": [
@@ -1634,7 +1635,7 @@ const hotels=[
   desc:'스탠다드 더블(140cm) 금연 · 체크인 15:00 / 레이트 체크아웃 12:00. 공항 액세스 특급·エアポート快特 모두 아사쿠사역(A18) 정차 → A2b 엘리베이터로 3분!',
   booking:'아고다 예약 · 12/28 자동 결제', address:'2-4-10 Komagata, Taito, Tokyo'},
  {name:'Ryokan Kamogawa Asakusa', ja:'旅館 加茂川', nights:'1/2–1/3 · 1박', area:'아사쿠사역(A18 A2b 엘리베이터 · G19 1번 출구) 도보 5분 · 센소지 도보 3분',
-  desc:'화실 이코노미(이불 2) · 10:00부터 짐 보관 · 전세탕 21:30–22:00 확정 · 체크인 15:00–21:00 · 체크아웃 10:00 · 체크아웃 후 짐 보관.',
+  desc:'화실 이코노미(이불 2) · 10:00부터 짐 보관 · 전세탕 21:30–22:00 확정 · 체크인 15:00–21:00 중 자유(16시쯤 복귀) · 체크아웃 10:00 · 15:30 짐 회수. 식사 미제공, 포장 반입 가능.',
   booking:'트립닷컴 예약 · 결제 완료', address:'1-30-10 Asakusa, Taito, Tokyo'}
 ];
 
@@ -1950,7 +1951,7 @@ const routeDays=[
     35.6612,
     139.6652,
     "BONUS TRACK 東京都世田谷区代田2-36-15",
-    "독립서점"
+    "산책"
    ],
    [
     "료칸 체크인 · 유동적",

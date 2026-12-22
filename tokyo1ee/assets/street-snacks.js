@@ -18,7 +18,7 @@ const streetSnackStops=[
       }
     ],
     "why": "버터 향이 진한 작은 구움과자. 피낭시에와 마들렌을 하나씩 골라 숙소 간식으로 챙겨요. 시간 지정 판매인 카눌레 대신 집어 들기 쉬운 두 품목을 추천해요.",
-    "placementKo": "시부야 쇼핑을 마치거나 다른 코스에서 18:30 저녁을 위해 시부야로 돌아왔을 때.",
+    "placementKo": "신난 빈티지 코스를 고르고 여유가 있을 때만 들러요. 아사쿠사에서 저녁을 먹어요.",
     "walkKo": "시부야역 직결 · 역 안 이동 약 3–5분, 대기 별도",
     "slot": "shibuya",
     "source": "https://www.kataoka.com/echire/patisserieaubeurre/shibuya/",
@@ -32,7 +32,10 @@ const streetSnackStops=[
       "width": 750,
       "height": 450,
       "alt": "에시레 피낭시에 공식 제품 사진"
-    }
+    },
+    "planAreas": [
+      "harajuku"
+    ]
   },
   {
     "id": "chavaty-omotesando",
@@ -90,7 +93,7 @@ const streetSnackStops=[
       }
     ],
     "why": "역 남쪽에서 커피를 마시며 쉬는 카페. 공식 메뉴에 매장·포장 가격이 구분돼 있어요. 아포가토를 고르면 커피와 디저트를 한 번에 즐길 수 있어요.",
-    "placementKo": "시부야 쇼핑 뒤 또는 대체 코스에서 시부야로 돌아온 뒤, 18:30 저녁까지 여유가 있을 때.",
+    "placementKo": "신난 빈티지 코스를 고르고 여유가 있을 때만 들러요. 아사쿠사에서 저녁을 먹어요.",
     "walkKo": "시부야역 남쪽에서 약 8–10분 · 왕복 우회 시간을 넉넉히 잡기",
     "slot": "shibuya",
     "source": "https://whiteglasscoffee.com/",
@@ -104,7 +107,10 @@ const streetSnackStops=[
       "width": 800,
       "height": 530,
       "alt": "WHITE GLASS COFFEE 시부야점 실제 입구와 테라스"
-    }
+    },
+    "planAreas": [
+      "harajuku"
+    ]
   },
   {
     "id": "pierre-aoyama",
@@ -220,40 +226,6 @@ const streetSnackStops=[
     "planAreas": [
       "books"
     ]
-  },
-  {
-    "id": "hangetsu-kuramae",
-    "day": 4,
-    "name": "킷사 한게쓰 · 喫茶半月",
-    "query": "喫茶半月 東京都台東区蔵前4-14-11 103",
-    "area": "구라마에 · APA/KONCENT 도보 5분",
-    "category": "앉아서 쉬기",
-    "menu": [
-      {
-        "ko": "레어 치즈케이크",
-        "jp": "レアチーズケーキ"
-      },
-      {
-        "ko": "제철 과일 슈 · 종류는 당일 확인",
-        "jp": "季節の果物のシュー"
-      }
-    ],
-    "why": "공식적으로 디저트·음료 모두 매장 전용인 카페. 구라마에의 문구·생활도구 가게를 둘러본 뒤 접시 디저트와 커피를 두고 쉬어요.",
-    "placementKo": "1/3 구라마에 공방·디자인 산책 루프 중간에 쉬어가기.",
-    "walkKo": "구라마에역에서 공식 도보 3분 · 구라마에 구간에서만 가까움",
-    "slot": "kuramae",
-    "source": "https://www.fromafar-tokyo.com/kissahangetsu",
-    "menuSource": "https://www.fromafar-tokyo.com/kissahangetsu",
-    "holidayNote": "평소 11:30–19:00 · 1/3 신년 영업은 공식 인스타그램 확인.",
-    "photo": {
-      "src": "assets/photos/street-hangetsu-kuramae.webp",
-      "url": "https://images.squarespace-cdn.com/content/v1/558645fee4b04baa0307db5e/d5d6c77c-f91f-4d3d-91d2-5f92886402f3/underimage.jpg",
-      "source": "https://www.fromafar-tokyo.com/kissahangetsu",
-      "credit": "light source / 喫茶半月 공식 소개",
-      "width": 1100,
-      "height": 676,
-      "alt": "킷사 한게쓰 공식 사진의 층 케이크·커피와 카페 내부 · 케이크 종류 미확인"
-    }
   },
   {
     "id": "tullys-bigsight",
@@ -380,7 +352,7 @@ const streetSnackStops=[
       }
     ],
     "why": "쫀득한 화과자와 다른 맛을 원할 때 고르는 작은 초콜릿. 강변 바로 옆은 아니므로 동쪽 산책을 더 하고 싶을 때만 선택해요.",
-    "placementKo": "기요스미 산책을 동쪽으로 넓힐 때만 · 시오도메 이동 시간을 남기기",
+    "placementKo": "기요스미 산책을 동쪽으로 넓힐 때만 · 11:35에 madei로 출발",
     "walkKo": "미요시 4초메 쪽 추가 우회 · 강변 산책만 한다면 생략",
     "source": "https://www.artichoke.tokyo/contact-1",
     "menuSource": "https://www.artichoke.tokyo/products",
@@ -430,46 +402,12 @@ const streetSnackStops=[
     }
   },
   {
-    "id": "thebar-shiodome",
-    "day": 2,
-    "slot": "shiodome",
-    "name": "THE BAR · 로열파크 시오도메",
-    "query": "THE BAR ザ ロイヤルパークホテル アイコニック 東京汐留 24階",
-    "area": "시오도메 · HARMONY와 같은 호텔",
-    "category": "앉아서 쉬기",
-    "menu": [
-      {
-        "ko": "바스크 치즈케이크",
-        "jp": "バスクチーズケーキ"
-      },
-      {
-        "ko": "시로코 홍차 · 티포트",
-        "jp": "SIROCCO TEA ティーポット"
-      }
-    ],
-    "why": "기요스미 카페가 쉬거나 추울 때 옮겨 쉬기 좋은 호텔 라운지. HARMONY와 같은 24층이라 별도 동네 이동 없이 차 한 잔을 고를 수 있어요.",
-    "placementKo": "HARMONY 점심 전후 · 기요스미 카페를 생략했다면 이곳에서 휴식",
-    "walkKo": "로열파크 호텔 아이코닉 도쿄 시오도메 24층 · HARMONY와 같은 건물",
-    "source": "https://www.royalparkhotels.co.jp/ic/tokyoshiodome/dining/bar/",
-    "menuSource": "https://www.royalparkhotels.co.jp/ic/tokyoshiodome/news/eb0cvcszx/",
-    "holidayNote": "1/1 영업 확인 필요. 평소 10:00–24:00, 티타임 음식 11:30–17:30. 신년 메뉴·단품 이용·좌석은 호텔에 확인해요. 애프터눈티 세트는 별도 예약 상품이에요.",
-    "photo": {
-      "src": "assets/photos/street-thebar-shiodome.webp",
-      "url": "https://www.royalparkhotels.co.jp/ic/tokyoshiodome/assets/images/dining/bar/kv.png",
-      "source": "https://www.royalparkhotels.co.jp/ic/tokyoshiodome/dining/bar/",
-      "width": 800,
-      "height": 313,
-      "credit": "The Royal Park Hotel Iconic Tokyo Shiodome · 공식 매장 사진",
-      "alt": "THE BAR 라운지 내부 · 로열파크 호텔 공식 사진"
-    }
-  },
-  {
     "id": "lucent-kuramae",
-    "day": 0,
-    "slot": "kuramae-night",
+    "day": 1,
+    "slot": "kuramae-morning",
     "name": "LUCENT COFFEE · 루센트 커피",
     "query": "LUCENT COFFEE 東京都台東区寿1-17-12",
-    "area": "구라마에 · APA 호텔 도보 5분",
+    "area": "구라마에 · APA에서 도보 약 10분",
     "category": "라이트 로스트 스페셜티",
     "menu": [
       {
@@ -482,94 +420,11 @@ const streetSnackStops=[
       }
     ],
     "why": "아침 7:30부터 여는 구라마에 라이트 로스트 로스터리. 호텔 바로 근처라 체크인 전후나 다음 날 코미케 출발 전 모닝 커피로 최고예요.",
-    "placementKo": "APA 호텔 짐 맡긴 직후, 또는 12/31·1/1 아침 산책 출발 전.",
-    "walkKo": "APA 호텔 구라마에키타에서 도보 약 5분",
+    "placementKo": "12/31 연말 영업 확인 후 08:30 출발에 맞출 수 있을 때만 들러요.",
+    "walkKo": "고토부키 1초메 · 08:30 APA 출발 우선",
     "source": "https://www.instagram.com/lucentcoffee/",
     "menuSource": "https://www.instagram.com/lucentcoffee/",
     "holidayNote": "평소 07:30–17:00 · 연말연시 영업은 공식 인스타그램 확인."
-  },
-  {
-    "id": "leaves-kuramae",
-    "day": 4,
-    "slot": "kuramae",
-    "name": "Leaves Coffee Roasters · 리브스 커피",
-    "query": "Leaves Coffee Roasters 東京都墨田区本所1-8-8",
-    "area": "혼조 · 구라마에에서 우마야바시 다리 건너",
-    "category": "로스터리 커피 스탠드",
-    "menu": [
-      {
-        "ko": "싱글 오리진 필터 커피",
-        "jp": "フィルターコーヒー"
-      },
-      {
-        "ko": "에스프레소 토닉",
-        "jp": "エスプレッソトニック"
-      }
-    ],
-    "why": "스미다강 다리 하나 건너면 나오는 통유리 로스터리. 1/3 마지막 날 구라마에 루프 산책에 강바람과 스페셜티 커피를 더해요.",
-    "placementKo": "1/3 구라마에 디자인 산책 중 스미다강 건너 살짝 확장할 때.",
-    "walkKo": "KONCENT·구라마에역에서 도보 약 7분",
-    "source": "https://leavescoffee.jp/",
-    "menuSource": "https://leavescoffee.jp/",
-    "holidayNote": "평소 주말 중심 영업 · 1/3 영업 일정은 공식 인스타그램 확인."
-  },
-  {
-    "id": "camelback-okushibuya",
-    "day": 3,
-    "slot": "okushibuya",
-    "planAreas": [
-      "base",
-      "harajuku"
-    ],
-    "name": "CAMELBACK sandwich & espresso",
-    "query": "CAMELBACK sandwich & espresso 東京都渋谷区神山町42-2",
-    "area": "오쿠시부야 · 가미야마초",
-    "category": "테이크아웃 샌드 · 커피",
-    "menu": [
-      {
-        "ko": "스시 장인의 달걀 샌드",
-        "jp": "すしやの玉子サンド"
-      },
-      {
-        "ko": "라테 / 에스프레소",
-        "jp": "カフェラテ"
-      }
-    ],
-    "why": "전직 스시 셰프가 만드는 촉촉한 달걀 샌드와 진한 에스프레소. 오쿠시부야 골목 걸으며 둘이 반씩 나눠 먹기 딱 좋아요.",
-    "placementKo": "별도 방문용 · 오쿠시부야 산책 중 간식.",
-    "walkKo": "FUGLEN 도쿄에서 도보 약 3분",
-    "source": "https://camelback.tokyo/",
-    "menuSource": "https://camelback.tokyo/",
-    "holidayNote": "1/2 신년 영업 여부는 공식 인스타그램 확인."
-  },
-  {
-    "id": "fuglen-okushibuya",
-    "day": 3,
-    "slot": "okushibuya",
-    "planAreas": [
-      "base",
-      "harajuku"
-    ],
-    "name": "FUGLEN TOKYO · 푸글렌 도쿄",
-    "query": "FUGLEN TOKYO 東京都渋谷区富ヶ谷1-16-11",
-    "area": "오쿠시부야 · 도미가야",
-    "category": "노르딕 커피 & 칵테일 바",
-    "menu": [
-      {
-        "ko": "오늘의 노르딕 드립",
-        "jp": "トゥデイズコーヒー"
-      },
-      {
-        "ko": "저녁 칵테일",
-        "jp": "カクテル"
-      }
-    ],
-    "why": "오슬로 빈티지 가구로 채워진 도쿄 카페의 상징. 해 질 녘엔 칵테일 바로 바뀌어 저녁 전 한 잔 하기도 좋아요.",
-    "placementKo": "별도 방문용 · 도미가야에 들를 때만.",
-    "walkKo": "PATH에서 도보 3분 · 시부야역 도보 12분",
-    "source": "https://fuglentokyo.com/",
-    "menuSource": "https://fuglentokyo.com/",
-    "holidayNote": "연초 단축·휴무 여부는 공식 인스타그램 확인."
   }
 ];
 for(const snack of streetSnackStops){
@@ -589,16 +444,16 @@ function streetSnackStopIndex(snack,stops){
     if(index>=0)return index;
   }
   const match={
-    'kuramae-night':s=>s.foodId==='cloudy-kuramae'||s.title.includes('구라마에'),
+    'kuramae-morning':s=>s.checkId==='morning-day2',
     bigsight:s=>s.title.includes('코미케'),
-    shinbashi:s=>s.title.includes('신바시')||s.title.includes('긴자'),
+    shinbashi:s=>s.title.includes('빅사이트 → APA'),
     kiyosumi:s=>s.title.includes('강변 산책'),
     shiodome:s=>s.title.includes('점심'),
-    shibuya:s=>s.foodId==='path-tomigaya'||s.title.includes('저녁'),
+    shibuya:s=>s.checkId==='return-ryokan',
     kuramae:s=>s.title.includes('구라마에')&&!s.title.includes('점심')
   }[snack.slot];
   if(match)index=stops.findIndex(match);
-  return index>=0?index:stops.length-1;
+  return index;
 }
 function renderStreetSnackStops(stop,index,stops){
   const picks=streetSnacksForDay().filter(snack=>streetSnackStopIndex(snack,stops)===index);
